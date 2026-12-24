@@ -48,6 +48,7 @@
 |---|---|
 | `score` | 按公式计算的当前分（`score.py --check` 可审计） |
 | `host` | 站点域名 |
+| `target_site` | 本次提交服务于哪个站（多站点时一行一目标） |
 | `category` | `launch` / `directory` / `profile` / `comment` |
 | `fee` | `free` / `free_upsell` / `paid` |
 | `login` | `none`（免注册）/ `email`（仅邮箱验证）/ `account`（需建账号） |
@@ -97,7 +98,7 @@ Candidate queue: **1094** hosts (pending: 1094); by source — bluescorpio: 1094
 
 <!-- END CANDIDATES -->
 
-候选池字段：`host, source, added_date, status, suggested_category, suggested_submit_url, suggested_fee, suggested_login, notes`。来源（`source`）：
+候选池字段：`host, source, added_date, status, suggested_category, suggested_submit_url, suggested_fee, suggested_login, notes` + 探测字段 `probe_status, probe_http, probe_title, ai_signal, submit_probe, probed_date`（由 `scripts/triage.py` 礼貌探测回填：存活、标题、AI 主题信号、页面内找到的疑似提交入口——**探测不是提交**）。来源（`source`）：
 
 - `bluescorpio`——2026-12-24 从公开仓库 bluescorpio/seo-backlinks 提取的**站点域名名单**（826 条主清单 ∪ 其 verified 集净增 host）。该仓库**无 LICENSE**，因此我们只提取了事实性的域名本身作为待实测候选：它的实测字段（提交入口、fee、rel、验证日期等）一概未搬运，一切都以我们自己的实测为准。仓库转公开前会对这批数据再行取舍。
 - `issue`——通过「New site suggestion」issue 模板提交的建议站。
@@ -121,6 +122,15 @@ python3 scripts/score.py --check
 python3 scripts/render.py
 python3 scripts/render.py --check   # CI 里校验 README 是否与 CSV 同步
 
+# 数据护栏：schema / 枚举 / live 必有 evidence / host 唯一 / 跨文件去重
+python3 scripts/validate.py
+
+# 候选池预筛：礼貌探测（存活、标题、AI 信号、疑似提交入口），可断点续跑
+python3 scripts/triage.py [--limit 50]
+
+# 存活监测：重测 backlinks.csv，live 的复验 rel，submitted 的查入口，漂移即报警
+python3 scripts/check.py
+
 # 维护者处理「新站点建议」issue：解析 issue 表单体 → 追加候选行
 gh issue view 42 --json body -q .body | python3 scripts/intake.py --issue 42
 ```
@@ -130,6 +140,10 @@ gh issue view 42 --json body -q .body | python3 scripts/intake.py --issue 42
 ## 贡献
 
 欢迎补充新站点或更新状态，但**必须附实测证据**：提交日期、live 链接、实测的 rel 值。无证据不合并。详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+## Agent 提交协议
+
+想让你的 agent（OpenClaw / Claude Code / 任何浏览器 agent）按纪律执行提交？看 [docs/AGENT-PROTOCOL.md](docs/AGENT-PROTOCOL.md)：数据与协议开放，执行留在用户侧——**本项目不做、也不售卖代提交**。已实测成功的站点沉淀 `data/submit-flows/<host>.json`（机器可读的提交流程记录），agent 读流程执行，回报按贡献证据标准。协议内置纪律：日上限、间隔、captcha 即停、永不批量。
 
 ## 免责声明
 
@@ -187,6 +201,7 @@ One row per site in `data/backlinks.csv`:
 |---|---|
 | `score` | current computed score (auditable via `score.py --check`) |
 | `host` | site domain |
+| `target_site` | which of your sites this submission serves (one row per target) |
 | `category` | `launch` / `directory` / `profile` / `comment` |
 | `fee` | `free` / `free_upsell` / `paid` |
 | `login` | `none` / `email` (email verification only) / `account` |
@@ -206,7 +221,7 @@ See the table above (generated between the BEGIN/END markers).
 
 Measured sites live in `data/backlinks.csv` (table above). **Unmeasured candidates live in `data/candidates.csv`** — a queue that is not scored and never rendered into the table.
 
-Fields: `host, source, added_date, status, suggested_category, suggested_submit_url, suggested_fee, suggested_login, notes`. Sources:
+Fields: `host, source, added_date, status, suggested_category, suggested_submit_url, suggested_fee, suggested_login, notes`, plus probe columns `probe_status, probe_http, probe_title, ai_signal, submit_probe, probed_date` filled by the polite recon in `scripts/triage.py` (liveness, title, AI-topic signal, likely submit entry found on the page — **probing is not submitting**). Sources:
 
 - `bluescorpio` — 2026-12-24: the list of **domain names** extracted from the public repo bluescorpio/seo-backlinks (826-entry main list ∪ net-new hosts from its verified sets). That repo has **no LICENSE**, so only the factual domain names were extracted as candidates: none of its measured fields (submit URLs, fee, rel, dates) were copied — every measurement is ours. This batch will be revisited before this repo goes public.
 - `issue` — suggestions submitted via the "New site suggestion" issue template.
@@ -224,12 +239,19 @@ python3 scripts/score.py           # recompute + rank
 python3 scripts/score.py --check   # audit stored scores against the formula
 python3 scripts/render.py          # regenerate the README table from the CSV
 python3 scripts/render.py --check  # verify README is in sync with the CSV
+python3 scripts/validate.py        # schema/enum/cross-file integrity guards
+python3 scripts/triage.py          # polite recon of the candidate queue (resumable)
+python3 scripts/check.py           # drift monitor: live rel re-measure, entry-point liveness
 
 # maintainer handling a "New site suggestion" issue:
 gh issue view 42 --json body -q .body | python3 scripts/intake.py --issue 42
 ```
 
 Requires Python 3.8+, no third-party dependencies.
+
+## Agent submission protocol
+
+Want your agent (OpenClaw / Claude Code / any browser agent) to execute submissions with discipline? See [docs/AGENT-PROTOCOL.md](docs/AGENT-PROTOCOL.md): data and protocols are open, execution stays on the user side — **this project never submits on anyone's behalf, and never will sell that**. Sites successfully submitted by humans are recorded as machine-readable flows in `data/submit-flows/<host>.json`; agents read the flow, act for their own operator, and report back per the evidence standard. Discipline is built in: daily caps, intervals, stop-at-captcha, no bulk mode.
 
 ## Contributing
 

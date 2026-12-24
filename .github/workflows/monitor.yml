@@ -1,0 +1,17 @@
+name: monitor
+
+on:
+  schedule:
+    - cron: "0 20 * * 6"  # Sat 04:00 Asia/Shanghai
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Re-probe measured rows (live rel / entry-point drift)
+        run: python3 scripts/check.py
