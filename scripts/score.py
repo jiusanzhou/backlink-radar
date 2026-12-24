@@ -27,6 +27,8 @@ import csv
 import sys
 from pathlib import Path
 
+from radar_utils import field
+
 ROOT = Path(__file__).resolve().parent.parent
 CSV_PATH = ROOT / "data" / "backlinks.csv"
 
@@ -38,17 +40,38 @@ FEE_POINTS = {"free": 5, "free_upsell": 3, "paid": 0}
 
 
 def score_row(row: dict) -> int:
-    score = CATEGORY_POINTS.get(row["category"].strip().lower(), 0)
-    score += STATUS_POINTS.get(row["status"].strip().lower(), 0)
-    rel = row["rel"].strip().lower()
+    score = CATEGORY_POINTS.get(field(row, "category").lower(), 0)
+    score += STATUS_POINTS.get(field(row, "status").lower(), 0)
+    rel = field(row, "rel").lower()
     score += REL_POINTS.get(rel, 0) if rel else 0
-    if row["submit_url"].strip():
+    if field(row, "submit_url"):
         score += 10
-    score += LOGIN_POINTS.get(row["login"].strip().lower(), 0)
-    if row.get("ai_related", "yes").strip().lower() in ("yes", "true", "1"):
+    score += LOGIN_POINTS.get(field(row, "login").lower(), 0)
+    if field(row, "ai_related").lower() in ("yes", "true", "1"):
         score += 12
-    score += FEE_POINTS.get(row["fee"].strip().lower(), 0)
+    score += FEE_POINTS.get(field(row, "fee").lower(), 0)
     return score
+
+
+def audit_scores(rows: list[dict]) -> list[str]:
+    """Return readable stored-score errors while always recomputing each row."""
+    errors = []
+    for row in rows:
+        host = field(row, "host") or "<unknown>"
+        computed = score_row(row)
+        row["_computed"] = computed
+        stored = field(row, "score")
+        if not stored:
+            errors.append(f"MISSING {host}: stored score is empty (computed={computed})")
+            continue
+        try:
+            stored_score = int(stored)
+        except (TypeError, ValueError):
+            errors.append(f"INVALID {host}: stored score {stored!r} is not an integer (computed={computed})")
+            continue
+        if stored_score != computed:
+            errors.append(f"MISMATCH {host}: stored={stored} computed={computed}")
+    return errors
 
 
 def load_rows() -> list[dict]:
@@ -63,30 +86,23 @@ def main() -> int:
         print("data/backlinks.csv is empty")
         return 0
 
-    mismatches = []
-    for row in rows:
-        computed = score_row(row)
-        stored = row.get("score", "").strip()
-        if stored and int(stored) != computed:
-            mismatches.append((row["host"], stored, computed))
-        row["_computed"] = computed
-
+    errors = audit_scores(rows)
     if check_only:
-        if mismatches:
-            for host, stored, computed in mismatches:
-                print(f"MISMATCH {host}: stored={stored} computed={computed}")
+        if errors:
+            for error in errors:
+                print(error)
             return 1
         print(f"OK: all {len(rows)} stored scores match the formula")
         return 0
 
-    rows.sort(key=lambda r: r["_computed"], reverse=True)
-    width = max(len(r["host"]) for r in rows)
+    rows.sort(key=lambda r: (-r["_computed"], field(r, "host")))
+    width = max(len(field(r, "host")) for r in rows)
     print(f"{'score':>5}  {'host':<{width}}  {'category':<10} {'status':<10} {'rel':<10} fee")
     print("-" * (width + 46))
     for r in rows:
         print(
-            f"{r['_computed']:>5}  {r['host']:<{width}}  {r['category']:<10} "
-            f"{r['status']:<10} {r['rel'] or '-':<10} {r['fee']}"
+            f"{r['_computed']:>5}  {field(r, 'host'):<{width}}  {field(r, 'category'):<10} "
+            f"{field(r, 'status'):<10} {field(r, 'rel') or '-':<10} {field(r, 'fee')}"
         )
     return 0
 

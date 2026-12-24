@@ -15,6 +15,8 @@ import datetime
 import sys
 from pathlib import Path
 
+from radar_utils import field, host_key, text, valid_host, valid_url
+
 ROOT = Path(__file__).resolve().parent.parent
 BACKLINKS = ROOT / "data" / "backlinks.csv"
 CANDIDATES = ROOT / "data" / "candidates.csv"
@@ -45,21 +47,36 @@ CAND_ENUMS = {
 }
 
 
-def valid_date(s: str) -> bool:
+def valid_date(value) -> bool:
+    value = text(value)
+    if not value:
+        return False
     try:
-        datetime.date.fromisoformat(s)
+        datetime.date.fromisoformat(value)
         return True
-    except ValueError:
+    except (TypeError, ValueError):
         return False
 
 
-def valid_host(h: str) -> bool:
-    import re
-    return bool(re.fullmatch(r"[a-z0-9][a-z0-9.\-]*\.[a-z0-9\-]{2,}", h.strip().lower()))
+def _structural_error(row: dict, columns: list[str]) -> str:
+    """Describe extra or missing CSV fields before accessing their values."""
+    problems = []
+    if None in row:
+        problems.append("extra field(s)")
+    missing = [col for col in columns if row.get(col) is None]
+    if missing:
+        problems.append("missing field(s): " + ", ".join(missing))
+    return "; ".join(problems)
 
 
-def valid_url(u: str) -> bool:
-    return u.startswith(("http://", "https://")) and " " not in u
+def _valid_probe_http(value: str, status: str) -> bool:
+    try:
+        code = int(value)
+    except (TypeError, ValueError):
+        return False
+    if code == 0:
+        return status == "error"
+    return 100 <= code <= 599
 
 
 def check_rows(path: Path, columns: list[str], enums: dict, label: str, errors: list[str]) -> set[str]:
@@ -72,58 +89,116 @@ def check_rows(path: Path, columns: list[str], enums: dict, label: str, errors: 
             errors.append(
                 f"{label}: columns mismatch\n  expected: {columns}\n  actual:   {reader.fieldnames}"
             )
+            return set()
         hosts = set()
         for i, row in enumerate(reader, start=2):
             where = f"{label} line {i}"
-            host = row.get("host", "").strip().lower()
-            if not valid_host(host):
+            structural = _structural_error(row, columns)
+            if structural:
+                errors.append(f"{where}: {structural}")
+                continue
+
+            raw_host = field(row, "host").lower()
+            host = host_key(raw_host)
+            if not valid_host(raw_host):
                 errors.append(f"{where}: invalid host {row.get('host')!r}")
             elif host in hosts:
                 errors.append(f"{where}: duplicate host {host}")
-            hosts.add(host)
+            else:
+                hosts.add(host)
 
             for col, allowed in enums.items():
-                val = (row.get(col) or "").strip().lower()
+                val = field(row, col).lower()
                 if val not in allowed:
                     errors.append(f"{where}: {col}={val!r} not in {sorted(allowed)}")
 
             date_col = "verified_date" if label == "backlinks" else "added_date"
-            if not valid_date(row.get(date_col, "")):
+            if not valid_date(row.get(date_col)):
                 errors.append(f"{where}: {date_col}={row.get(date_col)!r} not ISO YYYY-MM-DD")
+
+            if label == "backlinks":
+                score = field(row, "score")
+                if not score:
+                    errors.append(f"{where}: score is required")
+                else:
+                    try:
+                        int(score)
+                    except (TypeError, ValueError):
+                        errors.append(f"{where}: score={score!r} is not an integer")
+                target = field(row, "target_site")
+                if not target:
+                    errors.append(f"{where}: target_site is required")
+                elif not valid_host(target) and not valid_url(target):
+                    errors.append(f"{where}: target_site={target!r} is not a valid host or URL")
+            else:
+                if not field(row, "source"):
+                    errors.append(f"{where}: source is required")
+                for url_col in ("suggested_submit_url", "submit_probe"):
+                    url = field(row, url_col)
+                    if url and not valid_url(url):
+                        errors.append(f"{where}: {url_col} invalid")
+
+                probe_status = field(row, "probe_status").lower()
+                probed_date = field(row, "probed_date")
+                if probed_date and not valid_date(probed_date):
+                    errors.append(f"{where}: probed_date={probed_date!r} not ISO YYYY-MM-DD")
+                if probe_status != "error" and probe_status and not probed_date:
+                    errors.append(f"{where}: probe_status={probe_status!r} requires probed_date")
+                if not probe_status and probed_date:
+                    errors.append(f"{where}: probed_date requires probe_status")
+                probe_http = field(row, "probe_http")
+                if probe_http and not _valid_probe_http(probe_http, probe_status):
+                    errors.append(f"{where}: probe_http={probe_http!r} is invalid for probe_status={probe_status!r}")
     return hosts
 
 
-def main() -> int:
+def validate_files(backlinks_path: Path = BACKLINKS, candidates_path: Path = CANDIDATES) -> list[str]:
     errors: list[str] = []
+    bl_hosts = check_rows(backlinks_path, BL_COLUMNS, ENUMS, "backlinks", errors)
+    cand_hosts = check_rows(candidates_path, CAND_COLUMNS, CAND_ENUMS, "candidates", errors)
 
-    bl_hosts = check_rows(BACKLINKS, BL_COLUMNS, ENUMS, "backlinks", errors)
-    cand_hosts = check_rows(CANDIDATES, CAND_COLUMNS, CAND_ENUMS, "candidates", errors)
+    # Cross-file identity remains host-only until multi-target semantics are decided.
+    for host in sorted(bl_hosts & cand_hosts):
+        errors.append(f"cross-file: host {host} exists in both backlinks.csv and candidates.csv")
 
-    # cross-file: no host may exist in both files
-    overlap = bl_hosts & cand_hosts
-    for h in sorted(overlap):
-        errors.append(f"cross-file: host {h} exists in both backlinks.csv and candidates.csv")
+    if backlinks_path.exists():
+        with backlinks_path.open(newline="", encoding="utf-8") as f:
+            reader = csv.DictReader(f)
+            if reader.fieldnames == BL_COLUMNS:
+                for i, row in enumerate(reader, start=2):
+                    if _structural_error(row, BL_COLUMNS):
+                        continue
+                    where = f"backlinks line {i}"
+                    status = field(row, "status").lower()
+                    rel = field(row, "rel").lower()
+                    if status == "live" and not field(row, "evidence_url"):
+                        errors.append(f"{where}: status=live requires evidence_url")
+                    if status == "live" and not rel:
+                        errors.append(f"{where}: status=live requires measured rel")
+                    if status == "dead" and not field(row, "notes"):
+                        errors.append(f"{where}: status=dead requires notes explaining the outcome")
+                    submit_url = field(row, "submit_url")
+                    if submit_url and not valid_url(submit_url):
+                        errors.append(f"{where}: submit_url invalid")
+                    evidence = field(row, "evidence_url")
+                    if evidence and not valid_url(evidence):
+                        errors.append(f"{where}: evidence_url invalid")
+    return errors
 
-    # backlinks-specific field rules
-    if BACKLINKS.exists():
-        with BACKLINKS.open(newline="", encoding="utf-8") as f:
-            for i, row in enumerate(csv.DictReader(f), start=2):
-                where = f"backlinks line {i}"
-                status = row.get("status", "").strip().lower()
-                if status == "live" and not row.get("evidence_url", "").strip():
-                    errors.append(f"{where}: status=live requires evidence_url")
-                if row.get("submit_url", "") and not valid_url(row["submit_url"]):
-                    errors.append(f"{where}: submit_url invalid")
-                ev = row.get("evidence_url", "")
-                if ev and not valid_url(ev):
-                    errors.append(f"{where}: evidence_url invalid")
 
+def _row_count(path: Path) -> int:
+    with path.open(newline="", encoding="utf-8") as f:
+        return sum(1 for _ in csv.DictReader(f))
+
+
+def main() -> int:
+    errors = validate_files()
     if errors:
         print(f"FAILED: {len(errors)} problem(s)")
-        for e in errors:
-            print(f"  - {e}")
+        for error in errors:
+            print(f"  - {error}")
         return 1
-    print(f"OK: backlinks.csv ({len(bl_hosts)}) + candidates.csv ({len(cand_hosts)}) valid")
+    print(f"OK: backlinks.csv ({_row_count(BACKLINKS)}) + candidates.csv ({_row_count(CANDIDATES)}) valid")
     return 0
 
 

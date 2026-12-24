@@ -23,6 +23,9 @@ import re
 import sys
 from pathlib import Path
 
+from radar_utils import field, host_key, text, valid_host, valid_url
+from validate import CAND_COLUMNS
+
 ROOT = Path(__file__).resolve().parent.parent
 CANDIDATES = ROOT / "data" / "candidates.csv"
 BACKLINKS = ROOT / "data" / "backlinks.csv"
@@ -44,20 +47,21 @@ def parse_issue_body(body: str) -> dict:
         elif current is not None:
             sections[current].append(line)
 
-    def value(*keys) -> str:
-        for k in keys:
+    def value(*keys, multiline: bool = False) -> str:
+        for key in keys:
             for title, lines in sections.items():
-                if k.lower() in title.lower():
+                if key.lower() in title.lower():
                     text = "\n".join(lines).strip()
                     if text:
-                        return text.splitlines()[0].strip()
+                        return text if multiline else text.splitlines()[0].strip()
         return ""
 
-    def first_checkbox(*keys) -> bool:
-        for k in keys:
+    def all_checkboxes(*keys) -> bool:
+        for key in keys:
             for title, lines in sections.items():
-                if k.lower() in title.lower():
-                    return any(re.match(r"-\s*\[[xX]\]", ln) for ln in lines)
+                if key.lower() in title.lower():
+                    boxes = [ln for ln in lines if re.match(r"-\s*\[[ xX]\]", ln)]
+                    return bool(boxes) and all(re.match(r"-\s*\[[xX]\]", ln) for ln in boxes)
         return False
 
     return {
@@ -66,34 +70,56 @@ def parse_issue_body(body: str) -> dict:
         "category": value("Category", "类型"),
         "fee": value("Fee", "费用"),
         "login": value("Login", "注册门槛"),
-        "evidence": value("Evidence", "证据"),
-        "declared": first_checkbox("Declaration", "声明"),
+        # Evidence is a textarea; later lines often contain the actual proof.
+        "evidence": value("Evidence", "证据", multiline=True),
+        "declared": all_checkboxes("Declaration", "声明"),
     }
 
 
 def norm_host(raw: str) -> str:
-    h = raw.strip().lower()
-    h = re.sub(r"^https?://", "", h)
-    h = h.split("/")[0]
-    h = h.split(":")[0]
-    if h.startswith("www."):
-        h = h[4:]
-    return h.rstrip(".")
-
-
-def valid_host(h: str) -> bool:
-    return bool(re.fullmatch(r"[a-z0-9][a-z0-9.\-]*\.[a-z0-9\-]{2,}", h))
+    host = text(raw).lower()
+    host = re.sub(r"^https?://", "", host)
+    host = host.split("/")[0].split(":")[0]
+    return host_key(host)
 
 
 def known_hosts() -> set[str]:
     hosts = set()
-    if CANDIDATES.exists():
-        with CANDIDATES.open(newline="", encoding="utf-8") as f:
-            hosts |= {r["host"].strip().lower() for r in csv.DictReader(f)}
-    if BACKLINKS.exists():
-        with BACKLINKS.open(newline="", encoding="utf-8") as f:
-            hosts |= {r["host"].strip().lower() for r in csv.DictReader(f)}
+    for path in (CANDIDATES, BACKLINKS):
+        if path.exists():
+            with path.open(newline="", encoding="utf-8") as f:
+                for row in csv.DictReader(f):
+                    host = host_key(row.get("host"))
+                    if host:
+                        hosts.add(host)
     return hosts
+
+
+def build_candidate_row(fields: dict, issue_number: int = 0, today=None) -> dict:
+    """Build a complete candidate row, including empty probe columns."""
+    row = {column: "" for column in CAND_COLUMNS}
+    category = field(fields, "category").lower()
+    fee = field(fields, "fee").lower()
+    login = field(fields, "login").lower()
+    notes = []
+    if issue_number:
+        notes.append(f"issue #{issue_number}")
+    evidence = field(fields, "evidence")
+    if evidence:
+        notes.append(f"evidence: {evidence}")
+
+    row.update({
+        "host": norm_host(fields.get("host", "")),
+        "source": "issue",
+        "added_date": (today or datetime.date.today()).isoformat(),
+        "status": "pending",
+        "suggested_category": category if category in CATEGORIES else "",
+        "suggested_submit_url": field(fields, "submit_url"),
+        "suggested_fee": fee if fee in FEES else "",
+        "suggested_login": login if login in LOGINS else "",
+        "notes": "; ".join(notes),
+    })
+    return row
 
 
 def main() -> int:
@@ -111,38 +137,40 @@ def main() -> int:
         print(f"ERROR: invalid or missing host: {fields['host']!r}")
         return 1
 
-    category = fields["category"].strip().lower()
-    if category not in CATEGORIES:
-        category = ""
-    fee = fields["fee"].strip().lower()
-    if fee not in FEES:
-        fee = ""
-    login = fields["login"].strip().lower()
-    if login not in LOGINS:
-        login = ""
+    submit_url = field(fields, "submit_url")
+    if submit_url and not valid_url(submit_url):
+        print(f"ERROR: invalid submit URL: {submit_url!r}")
+        return 1
 
-    notes = f"evidence: {fields['evidence']}" if fields["evidence"] else ""
-    if args.issue:
-        notes = (f"issue #{args.issue}; " + notes).strip("; ") if notes else f"issue #{args.issue}"
+    row = build_candidate_row(fields, issue_number=args.issue)
     if not fields["declared"]:
-        print("WARNING: submission declaration checkbox not ticked — verify before merging")
+        print("WARNING: not all submission declaration checkboxes are ticked — verify before merging")
 
-    dupes = known_hosts()
-    if host in dupes:
+    if host in known_hosts():
         print(f"SKIP: {host} already present in candidates/backlinks data")
         return 0
 
-    row = [host, "issue", datetime.date.today().isoformat(), "pending",
-           category, fields["submit_url"].strip(), fee, login, notes]
-    print("candidate row:", ",".join(row))
-
+    print("candidate row:", row)
     if args.dry_run:
         print("(dry run — nothing written)")
         return 0
 
+    write_header = not CANDIDATES.exists() or CANDIDATES.stat().st_size == 0
+    if not write_header:
+        with CANDIDATES.open(newline="", encoding="utf-8") as f:
+            if csv.DictReader(f).fieldnames != CAND_COLUMNS:
+                print(f"ERROR: {CANDIDATES} has an unexpected header; refusing to append")
+                return 1
     with CANDIDATES.open("a", newline="", encoding="utf-8") as f:
-        csv.writer(f).writerow(row)
-    print(f"appended to {CANDIDATES.relative_to(ROOT)}")
+        writer = csv.DictWriter(f, fieldnames=CAND_COLUMNS)
+        if write_header:
+            writer.writeheader()
+        writer.writerow(row)
+    try:
+        display_path = CANDIDATES.relative_to(ROOT)
+    except ValueError:
+        display_path = CANDIDATES
+    print(f"appended to {display_path}")
     print("next: measure the site (category/fee/login/rel/status), then move it into data/backlinks.csv")
     return 0
 

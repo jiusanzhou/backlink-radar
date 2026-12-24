@@ -10,7 +10,7 @@ Politeness rules:
 - serial requests, ~0.8s + jitter between requests
 - honours robots.txt Disallow: / (skips site, marks blocked)
 - identifies itself via a custom User-Agent with the repo URL
-- max 2 requests per host (homepage + one submit-link check)
+- max 3 requests per host (robots.txt + homepage + one submit-link check)
 
 Results are written back into data/candidates.csv columns:
     probe_status   ok | blocked | dead | error
@@ -18,12 +18,15 @@ Results are written back into data/candidates.csv columns:
     probe_title    <title> text, trimmed to 120 chars
     ai_signal      yes/no/"" (title/meta keywords heuristic)
     submit_probe   absolute URL of a likely submission entry
-    probed_date    date of the probe
+    probed_date    date of the completed probe; empty for retryable errors
 
-Resumable: rows with a non-empty probed_date are skipped.
+Resumable: rows with a non-empty probed_date are skipped by default.
+Retryable errors have no probed_date and are picked up on a later run.
+Use --retry-errors to include older error rows that already have a date.
 Usage:
     python3 scripts/triage.py                  # probe everything pending
     python3 scripts/triage.py --limit 50       # probe at most 50 rows
+    python3 scripts/triage.py --retry-errors   # also retry old error rows
     python3 scripts/triage.py --host example.com
 """
 
@@ -33,12 +36,18 @@ import argparse
 import csv
 import datetime
 import gzip
-import io
+import os
 import random
 import re
+import stat
+import tempfile
 import time
+from html import unescape
 from pathlib import Path
 from urllib import robotparser, request as urlreq
+from urllib.parse import urldefrag, urljoin, urlsplit
+
+from radar_utils import field, host_key, url_hostname, valid_url
 
 ROOT = Path(__file__).resolve().parent.parent
 CANDIDATES = ROOT / "data" / "candidates.csv"
@@ -88,52 +97,49 @@ def robots_allows(host: str, path: str = "/") -> bool:
 
 
 def extract_title(html: str) -> str:
-    m = re.search(r"<title[^>]*>(.*?)</title>", html, re.I | re.S)
-    if not m:
+    match = re.search(r"<title[^>]*>(.*?)</title>", html, re.I | re.S)
+    if not match:
         return ""
-    title = re.sub(r"\s+", " ", m.group(1)).strip()
+    title = unescape(re.sub(r"\s+", " ", match.group(1)).strip())
     return title[:120]
 
 
 def find_submit_link(html: str, base: str) -> str:
     """First internal link whose text/href smells like a submission entry."""
     seen: set[str] = set()
-    for m in re.finditer(r'<a\b[^>]*href=["\']([^"\'#]+)["\'][^>]*>(.*?)</a>', html, re.I | re.S):
-        href, text = m.group(1).strip(), re.sub(r"<[^>]+>", " ", m.group(2))
+    for match in re.finditer(r'<a\b[^>]*href=["\']([^"\'#]+)["\'][^>]*>(.*?)</a>', html, re.I | re.S):
+        href = unescape(match.group(1).strip())
+        text = unescape(re.sub(r"<[^>]+>", " ", match.group(2)))
         if href.lower().startswith(("mailto:", "javascript:", "tel:")):
             continue
         if href in seen:
             continue
         seen.add(href)
-        probe_text = f"{href} {text}"
-        if SUBMIT_HINTS.search(probe_text):
-            if href.startswith("//"):
-                href = "https:" + href
-            elif href.startswith("/"):
-                from urllib.parse import urljoin
-
-                href = urljoin(base, href)
-            elif not href.startswith("http"):
-                continue
-            # keep only same-site links
-            if urlparse_hostname(href) == urlparse_hostname(base):
-                return href
+        if not SUBMIT_HINTS.search(f"{href} {text}"):
+            continue
+        try:
+            absolute = urldefrag(urljoin(base, href))[0]
+            scheme = urlsplit(absolute).scheme.lower()
+        except ValueError:
+            continue
+        if scheme not in ("http", "https"):
+            continue
+        if valid_url(absolute) and url_hostname(absolute) == url_hostname(base):
+            return absolute
     return ""
 
 
 def urlparse_hostname(url: str) -> str:
-    from urllib.parse import urlparse
-
-    h = (urlparse(url).hostname or "").lower()
-    return h[4:] if h.startswith("www.") else h
+    """Backward-compatible name for the shared hostname helper."""
+    return url_hostname(url)
 
 
 def ai_signal(title: str, html: str) -> str:
     meta = ""
-    m = re.search(r'<meta[^>]+name=["\']description["\'][^>]+content=["\']([^"\']+)', html, re.I)
-    if m:
-        meta = m.group(1)
-    if AI_HINTS.search(title) or AI_HINTS.search(meta[:300]):
+    match = re.search(r'<meta[^>]+name=["\']description["\'][^>]+content=["\']([^"\']+)', html, re.I)
+    if match:
+        meta = unescape(match.group(1))
+    if AI_HINTS.search(unescape(title)) or AI_HINTS.search(meta[:300]):
         return "yes"
     return "no"
 
@@ -141,38 +147,78 @@ def ai_signal(title: str, html: str) -> str:
 def probe(host: str) -> dict:
     out = {
         "probe_status": "error", "probe_http": "", "probe_title": "",
-        "ai_signal": "", "submit_probe": "", "probed_date": datetime.date.today().isoformat(),
+        "ai_signal": "", "submit_probe": "", "probed_date": "",
     }
-    if not robots_allows(host, "/"):
-        out["probe_status"] = "blocked"
+    today = datetime.date.today().isoformat()
+
+    def complete(status: str) -> dict:
+        out["probe_status"] = status
+        if status in ("ok", "blocked", "dead"):
+            out["probed_date"] = today
         return out
+
+    if not robots_allows(host, "/"):
+        return complete("blocked")
 
     base = f"https://{host}/"
     status, html = fetch(base)
     out["probe_http"] = str(status)
 
-    if status in (401, 403, 429) or status == 0:
-        out["probe_status"] = "blocked" if status in (401, 403, 429) else "error"
-        return out
+    if status in (401, 403):
+        return complete("blocked")
+    if status in (408, 429) or status >= 500 or status == 0:
+        return complete("error")
     if status >= 400:
-        out["probe_status"] = "dead"
-        return out
+        return complete("dead")
+    # Redirects without a usable final page and empty 2xx pages are not
+    # successful content probes, and should be safe to retry later.
+    if not 200 <= status < 300 or not html.strip():
+        return complete("error")
 
-    out["probe_status"] = "ok"
     out["probe_title"] = extract_title(html)
     out["ai_signal"] = ai_signal(out["probe_title"], html)
 
     link = find_submit_link(html, base)
     if link:
-        s_status, _ = fetch(link)
-        out["submit_probe"] = link if s_status and s_status < 400 else ""
-    return out
+        submit_status, _ = fetch(link)
+        out["submit_probe"] = link if submit_status and submit_status < 400 else ""
+    return complete("ok")
+
+
+def save_rows(rows: list[dict], fieldnames: list[str]) -> None:
+    """Atomically save the queue so an interrupted write keeps the old CSV."""
+    temporary = None
+    try:
+        original_mode = stat.S_IMODE(CANDIDATES.stat().st_mode)
+    except FileNotFoundError:
+        original_mode = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w", newline="", encoding="utf-8",
+            dir=str(CANDIDATES.parent), prefix=CANDIDATES.name + ".",
+            suffix=".tmp", delete=False,
+        ) as f:
+            temporary = f.name
+            writer = csv.DictWriter(f, fieldnames=fieldnames)
+            writer.writeheader()
+            writer.writerows(rows)
+        if original_mode is not None:
+            os.chmod(temporary, original_mode)
+        os.replace(temporary, CANDIDATES)
+        temporary = None
+    finally:
+        if temporary:
+            try:
+                os.unlink(temporary)
+            except FileNotFoundError:
+                pass
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--limit", type=int, default=0, help="max rows to probe this run")
     ap.add_argument("--host", default="", help="probe a single host")
+    ap.add_argument("--retry-errors", action="store_true", help="also retry error rows with an old probe date")
     ap.add_argument("--delay", type=float, default=0.0, help="extra fixed delay (seconds)")
     args = ap.parse_args()
 
@@ -181,39 +227,40 @@ def main() -> int:
         fieldnames = reader.fieldnames or []
         rows = list(reader)
 
-    for col in ("probe_status", "probe_http", "probe_title", "ai_signal", "submit_probe", "probed_date"):
-        if col not in fieldnames:
-            fieldnames.append(col)
+    for column in ("probe_status", "probe_http", "probe_title", "ai_signal", "submit_probe", "probed_date"):
+        if column not in fieldnames:
+            fieldnames.append(column)
 
-    todo = []
     if args.host:
-        h = args.host.lower().removeprefix("www.")
-        todo = [r for r in rows if r["host"].lower().removeprefix("www.") == h]
+        wanted = host_key(args.host)
+        todo = [row for row in rows if host_key(row.get("host")) == wanted]
     else:
-        todo = [r for r in rows if (r.get("probed_date") or "").strip() == ""]
+        todo = [
+            row for row in rows
+            if not field(row, "probed_date")
+            or (args.retry_errors and field(row, "probe_status").lower() == "error")
+        ]
     if args.limit:
         todo = todo[: args.limit]
 
     print(f"{len(todo)} hosts to probe", flush=True)
     done = 0
     for i, row in enumerate(todo):
-        host = row["host"].strip()
+        host = field(row, "host")
         result = probe(host)
-        for k, v in result.items():
-            row[k] = v
+        for key, value in result.items():
+            row[key] = value
         done += 1
         print(
             f"[{i + 1}/{len(todo)}] {host:<40} {result['probe_status']:<8} "
             f"http={result['probe_http']:<4} ai={result['ai_signal']:<3} submit={result['submit_probe'] or '-'}",
             flush=True,
         )
-        # incremental save every 10 rows
+        # Incremental saves remain bounded without exposing a partial CSV.
         if done % 10 == 0 or done == len(todo):
-            with CANDIDATES.open("w", newline="", encoding="utf-8") as f:
-                w = csv.DictWriter(f, fieldnames=fieldnames)
-                w.writeheader()
-                w.writerows(rows)
-        time.sleep(random.uniform(*DELAY_RANGE) + args.delay)
+            save_rows(rows, fieldnames)
+        if i + 1 < len(todo):
+            time.sleep(random.uniform(*DELAY_RANGE) + args.delay)
 
     print(f"done: {done} probed")
     return 0

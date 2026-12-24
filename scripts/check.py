@@ -19,18 +19,34 @@ still made by humans (or by a human-approved PR).
 from __future__ import annotations
 
 import csv
-import re
-import sys
-import time
 import random
+import time
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib import request as urlreq
+from urllib.parse import urljoin, urlsplit
+
+from radar_utils import field, url_hostname
 
 ROOT = Path(__file__).resolve().parent.parent
 BACKLINKS = ROOT / "data" / "backlinks.csv"
 
 UA = "backlink-radar-check/0.1 (+https://github.com/jiusanzhou/backlink-radar; polite recon, no submissions)"
 TIMEOUT = 12
+
+
+class _AnchorParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.links: list[tuple[str, str]] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag.lower() != "a":
+            return
+        values = {name.lower(): value or "" for name, value in attrs}
+        href = values.get("href", "").strip()
+        if href:
+            self.links.append((href, values.get("rel", "")))
 
 
 def fetch(url: str) -> tuple[int, str]:
@@ -44,17 +60,31 @@ def fetch(url: str) -> tuple[int, str]:
         return 0, ""
 
 
-def rel_of(html: str, target_host: str) -> str | None:
-    """rel attribute of the first link pointing at target_host, or None if gone."""
-    for m in re.finditer(r"<a\b[^>]*href=[\"']([^\"']+)[\"'][^>]*>", html, re.I):
-        href = m.group(1)
-        if target_host.lower() in href.lower():
-            tag = m.group(0)
-            rel = re.search(r"rel=[\"']([^\"']*)[\"']", tag, re.I)
-            rel_val = (rel.group(1).lower() if rel else "").strip()
-            if "nofollow" in rel_val:
-                return "nofollow"
-            return "dofollow"
+def rel_of(html: str, target_host: str, base_url: str = "") -> str | None:
+    """Return rel of the first exact-host link to target_host, or None."""
+    target = url_hostname(target_host)
+    if not target:
+        return None
+    parser = _AnchorParser()
+    try:
+        parser.feed(html)
+        parser.close()
+    except Exception:
+        return None
+
+    for href, rel in parser.links:
+        try:
+            absolute = urljoin(base_url, href) if base_url else href
+            scheme = urlsplit(href).scheme
+        except ValueError:
+            continue
+        # Without a base URL, a bare href is a relative path, not a host.
+        if not base_url and not href.startswith("//") and not scheme:
+            continue
+        if url_hostname(absolute) != target:
+            continue
+        tokens = {token.lower() for token in rel.split()}
+        return "nofollow" if "nofollow" in tokens else "dofollow"
     return None
 
 
@@ -64,35 +94,44 @@ def main() -> int:
 
     drift: list[str] = []
     for row in rows:
-        host = row["host"].strip()
-        status = row["status"].strip().lower()
-        target = row.get("target_site", "").strip() or "wuma.dev"
+        host = field(row, "host")
+        status = field(row, "status").lower()
+        target = field(row, "target_site")
 
         if status == "live":
-            ev = row.get("evidence_url", "").strip()
-            if not ev:
+            evidence = field(row, "evidence_url")
+            if not evidence:
                 drift.append(f"{host}: live row has no evidence_url")
                 continue
-            code, html = fetch(ev)
-            if code == 0 or code >= 400:
+            if not target:
+                drift.append(f"{host}: live row has no target_site")
+                continue
+            code, html = fetch(evidence)
+            if code == 0:
+                drift.append(f"{host}: evidence_url is unreachable (HTTP 0; network failure is not confirmed link loss)")
+                continue
+            if code >= 400:
                 drift.append(f"{host}: evidence_url returns HTTP {code} (was live)")
                 continue
-            cur = rel_of(html, target)
-            if cur is None:
+            current = rel_of(html, target, evidence)
+            if current is None:
                 drift.append(f"{host}: evidence page no longer links to {target} — backlink gone")
                 continue
-            stored = row.get("rel", "").strip()
-            if stored and cur != stored:
-                drift.append(f"{host}: rel drift — stored={stored}, measured now={cur} (update CSV)")
+            stored = field(row, "rel")
+            if stored and current != stored:
+                drift.append(f"{host}: rel drift — stored={stored}, measured now={current} (update CSV)")
                 continue
-            print(f"OK   {host}: live, rel={cur}")
+            print(f"OK   {host}: live, rel={current}")
         elif status == "submitted":
-            su = row.get("submit_url", "").strip()
-            if not su:
+            submit_url = field(row, "submit_url")
+            if not submit_url:
                 print(f"SKIP {host}: submitted row without submit_url (nothing to re-probe)")
                 continue
-            code, _ = fetch(su)
-            if code == 0 or code >= 400:
+            code, _ = fetch(submit_url)
+            if code == 0:
+                drift.append(f"{host}: submit entry point is unreachable (HTTP 0; review before treating it as dead)")
+                continue
+            if code >= 400:
                 drift.append(f"{host}: submit entry point returns HTTP {code} — review this submission")
                 continue
             print(f"OK   {host}: submitted, entry point alive (HTTP {code})")
@@ -103,8 +142,8 @@ def main() -> int:
 
     if drift:
         print(f"\nDRIFT DETECTED ({len(drift)}):")
-        for d in drift:
-            print(f"  - {d}")
+        for item in drift:
+            print(f"  - {item}")
         return 1
     print("\nno drift")
     return 0
