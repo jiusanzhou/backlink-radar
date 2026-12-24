@@ -8,6 +8,6 @@
     "not_found_handling": "404-page"
   },
   "routes": [
-    { "pattern": "radar.zoe.im", "custom_domain": true }
+    { "pattern": "backlink.wencai.app", "custom_domain": true }
   ]
 }

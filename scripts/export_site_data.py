@@ -130,10 +130,10 @@ def build_llms(snapshot: dict) -> str:
         "submission: measured fee/login/rel, reproducible scores, weekly drift checks. The "
         "presentation is a static snapshot; candidate rows remain private and only aggregate "
         "queue statistics are exported.\n\n"
-        "- Home: https://radar.zoe.im\n"
+        "- Home: https://backlink.wencai.app\n"
         f"- Measured rows: {summary['total']} (live: {summary['live']})\n"
         f"- Candidate queue: {snapshot['candidates']['total']} aggregate-only rows\n"
-        "- Scoring formula: https://radar.zoe.im/#scoring\n"
+        "- Scoring formula: https://backlink.wencai.app/#scoring\n"
     )
 
 
