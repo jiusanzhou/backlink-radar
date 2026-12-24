@@ -2,6 +2,17 @@
 
 English below 中文.
 
+## 两条通道：Issue 建议 / PR 实测
+
+**通道一：开 issue 建议站点（不用实测也可以提）。**
+用 [New site suggestion 模板](https://github.com/jiusanzhou/backlink-radar/issues/new?template=new-site.yml)，填域名、提交入口、类型、费用、注册门槛。实测过的建议优先合并；没实测的也能提，维护者实测后晋升进正式清单。维护者处理 issue：
+
+```bash
+gh issue view <N> --json body -q .body | python3 scripts/intake.py --issue <N>   # → data/candidates.csv
+```
+
+**通道二：发 PR（要求实测证据）。** 规则如下——
+
 ## 核心原则：实测，不是转抄
 
 这个仓库的价值 = 每一行数据都经过真实提交验证。所以：
@@ -49,8 +60,19 @@ python3 scripts/render.py           # 重新生成 README 表格并提交
 The value of this repo = every row is backed by a real submission. Therefore:
 
 1. **Contributing a new site means you actually submitted to it** — include your outcome (accepted / pending / rejected / skipped and why).
-2. **Do not copy data from other lists**, especially unlicensed repos. Someone else's list has no submission record of yours and unclear licensing.
+2. **Do not copy data from other lists**, especially unlicensed repos. Someone else's list has no submission record of yours and unclear licensing. (Candidate host names from unlicensed sources are kept in `data/candidates.csv` for internal measurement only, with their measured fields stripped.)
 3. **rel must be measured**: once your entry is live, inspect the `<a>` tag pointing to your site on the target page and record `dofollow` (no nofollow) or `nofollow`. If you only verified the site's stated policy, say so in notes.
+
+## Two channels: Issue / PR
+
+**Channel 1 — open an issue to suggest a site (no measurement required to suggest).**
+Use the [New site suggestion template](https://github.com/jiusanzhou/backlink-radar/issues/new?template=new-site.yml): host, submit URL, category, fee, login barrier. Evidence-backed suggestions get priority; unverified ones are fine too — maintainers measure before promoting. Maintainer intake:
+
+```bash
+gh issue view <N> --json body -q .body | python3 scripts/intake.py --issue <N>   # → data/candidates.csv
+```
+
+**Channel 2 — send a PR (measured evidence required).** The rules below apply —
 
 ## Evidence required per row
 
