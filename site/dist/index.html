@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>backlink-radar — a living, measured database of backlink sites</title>
+<meta name="description" content="Backlink targets with scores computed from real, verified submissions. Measured, scored, monitored.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+<header>
+<h1>backlink-radar</h1>
+<p class="tag">A living, measured database of backlink sites.
+<span class="zh">实测 · 打分 · 监测</span></p>
+<p class="meta">Every row comes from a real submission. Unlicensed data is never copied in;
+rows without evidence are never accepted. Scores are recomputed from raw fields with a
+<a href="#formula">published formula</a> and evolve with verification state.</p>
+<p class="stats"><strong>5</strong> measured
+· <strong>1</strong> live
+· <strong>2</strong> pending review
+· queue: <strong>1094</strong> candidates (980 alive,
+263 with a discovered submit entry, 128 AI-related)</p>
+</header>
+
+<section>
+<h2>The measured list</h2>
+<h3>Launch boards</h3><table><thead><tr><th>Score</th><th>Host</th><th>Fee</th><th>Login</th><th>Status</th><th>rel</th><th>Verified</th><th>Evidence</th></tr></thead><tbody><tr><td class='num'>63</td><td><a href="https://aitoolscapital.com/submit-tool">aitoolscapital.com</a></td><td>free_upsell</td><td>none</td><td><span class="badge b-sub">submitted</span></td><td>—</td><td>2026-12-24</td><td>—</td></tr></tbody></table>
+<h3>Directories</h3><table><thead><tr><th>Score</th><th>Host</th><th>Fee</th><th>Login</th><th>Status</th><th>rel</th><th>Verified</th><th>Evidence</th></tr></thead><tbody><tr><td class='num'>58</td><td><a href="https://aisotools.com/submit">aisotools.com</a></td><td>free_upsell</td><td>none</td><td><span class="badge b-dead">dead</span></td><td>nofollow</td><td>2026-12-24</td><td>—</td></tr><tr><td class='num'>55</td><td><a href="https://www.aibrew.io/submit">aibrew.io</a></td><td>free</td><td>none</td><td><span class="badge b-sub">submitted</span></td><td>—</td><td>2026-12-24</td><td>—</td></tr><tr><td class='num'>33</td><td><a href="https://www.agman.app/submit">agman.app</a></td><td>free_upsell</td><td>account</td><td><span class="badge b-dead">dead</span></td><td>—</td><td>2026-12-24</td><td>—</td></tr></tbody></table>
+<h3>Profile pages</h3><table><thead><tr><th>Score</th><th>Host</th><th>Fee</th><th>Login</th><th>Status</th><th>rel</th><th>Verified</th><th>Evidence</th></tr></thead><tbody><tr><td class='num'>78</td><td><a href="https://yesaas.com/submit/">yesaas.com</a></td><td>free</td><td>none</td><td><span class="badge b-live">live</span></td><td>dofollow</td><td>2026-12-24</td><td><a href="https://yesaas.com/website/wuma.dev/">evidence</a></td></tr></tbody></table>
+<p class="meta">Data last verified 2026-12-24 · queue last probed 2026-12-24</p>
+</section>
+
+<section>
+<h2 id="formula">Scoring formula</h2>
+<table class="formula">
+<thead><tr><th>Dimension</th><th>Value → points</th></tr></thead>
+<tbody>
+<tr><td>Category</td><td>launch 30 · directory 20 · profile 10 · comment 2</td></tr>
+<tr><td>Status</td><td>live 25 · submitted/dead 0</td></tr>
+<tr><td>rel (measured)</td><td>dofollow 20 · nofollow 5 · unverified 0</td></tr>
+<tr><td>Submit entry</td><td>public entry point exists 10</td></tr>
+<tr><td>Login barrier</td><td>none 8 · email verification 4 · account 0</td></tr>
+<tr><td>AI-tools related</td><td>yes 12</td></tr>
+<tr><td>Fee</td><td>free 5 · free_upsell 3 · paid 0</td></tr>
+</tbody>
+</table>
+<p class="meta">Max 110. ≥60 is first tier. A submitted row that turns live with a measured
+dofollow link rises accordingly.</p>
+</section>
+
+<footer>
+<p>Discipline: submissions are manual, spaced out, never bulk — and so is everything we publish.
+No guarantee of indexing or rankings; the score is our own prioritization.</p>
+</footer>
+</main>
+</body>
+</html>

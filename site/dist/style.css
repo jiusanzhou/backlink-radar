@@ -1,0 +1,34 @@
+/* backlink-radar — clean, information-first. No framework. */
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: #111;
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+  "Helvetica Neue", Arial, sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 48px 20px 72px; }
+header h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.5px; margin: 0 0 4px; }
+.tag { font-size: 17px; color: #333; margin: 0 0 10px; }
+.tag .zh { color: #666; margin-left: 10px; font-size: 14px; }
+.meta { color: #555; font-size: 14px; max-width: 68ch; }
+.stats { margin: 14px 0 0; font-size: 15px; }
+.stats strong { color: #0a7d33; }
+section { margin-top: 44px; }
+h2 { font-size: 20px; margin: 0 0 14px; font-weight: 650; letter-spacing: -0.2px; }
+h3 { font-size: 15px; margin: 20px 0 8px; color: #444; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.4px; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid #e8e8e8; }
+th { color: #777; font-weight: 600; font-size: 12.5px; text-transform: uppercase;
+  letter-spacing: 0.4px; border-bottom: 1.5px solid #ccc; }
+td.num { font-variant-numeric: tabular-nums; font-weight: 650; color: #0a7d33; }
+td a { color: #0b57cf; text-decoration: none; }
+td a:hover { text-decoration: underline; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.b-live { background: #e6f6ec; color: #0a7d33; }
+.b-sub { background: #fdf1dd; color: #8a5a00; }
+.b-dead { background: #f0f0f0; color: #666; }
+table.formula td:last-child { color: #333; }
+footer { margin-top: 48px; border-top: 1px solid #e8e8e8; padding-top: 16px; }
+footer p { color: #777; font-size: 13.5px; margin: 0; }
+@media (max-width: 640px) {
+  th, td { padding: 6px 6px; font-size: 13px; }
+  main { padding: 32px 14px 56px; }
+}
