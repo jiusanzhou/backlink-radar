@@ -1,0 +1,8 @@
+# backlink-radar
+
+A living, measured database of backlink sites. Every published row comes from a real submission: measured fee/login/rel, reproducible scores, weekly drift checks. The presentation is a static snapshot; candidate rows remain private and only aggregate queue statistics are exported.
+
+- Home: https://radar.zoe.im
+- Measured rows: 5 (live: 1)
+- Candidate queue: 1094 aggregate-only rows
+- Scoring formula: https://radar.zoe.im/#scoring

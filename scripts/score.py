@@ -37,6 +37,10 @@ STATUS_POINTS = {"live": 25, "submitted": 0, "dead": 0}
 REL_POINTS = {"dofollow": 20, "nofollow": 5}
 LOGIN_POINTS = {"none": 8, "email": 4, "account": 0}
 FEE_POINTS = {"free": 5, "free_upsell": 3, "paid": 0}
+SUBMIT_POINTS = 10
+AI_POINTS = 12
+MAX_SCORE = 110
+TIER_THRESHOLD = 60
 
 
 def score_row(row: dict) -> int:
@@ -45,10 +49,10 @@ def score_row(row: dict) -> int:
     rel = field(row, "rel").lower()
     score += REL_POINTS.get(rel, 0) if rel else 0
     if field(row, "submit_url"):
-        score += 10
+        score += SUBMIT_POINTS
     score += LOGIN_POINTS.get(field(row, "login").lower(), 0)
     if field(row, "ai_related").lower() in ("yes", "true", "1"):
-        score += 12
+        score += AI_POINTS
     score += FEE_POINTS.get(field(row, "fee").lower(), 0)
     return score
 

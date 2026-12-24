@@ -129,6 +129,17 @@ python3 scripts/render.py --check   # CI 里校验 README 是否与 CSV 同步
 # 数据护栏：schema / 枚举 / live 必有 evidence / host 唯一 / 跨文件去重
 python3 scripts/validate.py
 
+# 导出用于 radar.zoe.im 的公开 JSON 与文本快照（不含候选行级数据）
+python3 scripts/export_site_data.py
+python3 scripts/export_site_data.py --check
+
+# 前端展示应用：Node 22 + pnpm 10，React/Vite/Tailwind/shadcn/ui
+pnpm --dir site install --frozen-lockfile
+pnpm --dir site dev
+pnpm --dir site test
+pnpm --dir site build    # 部署前执行，产物输出到 site/dist
+pnpm --dir site deploy   # 使用 site/wrangler.jsonc 发布到 Cloudflare
+
 # 离线回归测试：不访问网络，不读取或修改真实数据
 python3 -m unittest discover -s tests -p 'test_*.py' -v
 
@@ -144,7 +155,15 @@ python3 scripts/check.py
 gh issue view 42 --json body -q .body | python3 scripts/intake.py --issue 42
 ```
 
-依赖：Python 3.8+，无第三方库。测试使用合成 fixture 和临时目录，不访问网络，也不读取或修改真实 CSV。
+核心脚本依赖 Python 3.8+，无第三方库。展示应用使用 Node 22 与 pnpm 10；字体本地打包，构建为纯静态文件，无后端或运行时数据 API。`site/wrangler.jsonc` 指向 `site/dist`，部署前先构建。
+
+**公开边界：**核心 CSV 是唯一事实来源。`export_site_data.py` 只导出实测行、复算分数、评分公式和候选池聚合统计；候选 host、URL、title、notes 等行级信息不会进入 `site/data/radar.json`、前端 bundle 或公开静态产物。React 展示层不读取原始 CSV，也不复制评分逻辑。
+
+测试使用合成 fixture 和临时目录，不访问网络，也不读取或修改真实 CSV。
+
+## 展示站点
+
+`site/` 是独立静态展示应用：React + Vite + TypeScript + Tailwind CSS + shadcn/ui。Python 负责维护和导出数据，前端只是数据的一种呈现方式。公开站点为 [radar.zoe.im](https://radar.zoe.im)，另有机器可读的 `/llms.txt`。
 
 ## 贡献
 
@@ -258,11 +277,28 @@ python3 scripts/triage.py          # polite recon of the candidate queue (resuma
 python3 scripts/triage.py --retry-errors [--limit 50]  # retry old error rows only
 python3 scripts/check.py           # drift monitor: live rel re-measure, entry-point liveness
 
+# public site snapshot and static React presentation
+python3 scripts/export_site_data.py
+python3 scripts/export_site_data.py --check
+pnpm --dir site install --frozen-lockfile  # Node 22 + pnpm 10
+pnpm --dir site dev
+pnpm --dir site test
+pnpm --dir site build                     # outputs site/dist for deploy
+pnpm --dir site deploy                    # publish using site/wrangler.jsonc
+
 # maintainer handling a "New site suggestion" issue:
 gh issue view 42 --json body -q .body | python3 scripts/intake.py --issue 42
 ```
 
-Requires Python 3.8+, no third-party dependencies. Tests use synthetic fixtures and temporary directories; they never access the network or read/modify the real CSVs.
+Core scripts require Python 3.8+ with no third-party dependencies. The presentation requires Node 22 and pnpm 10, and builds to static files in `site/dist`; fonts are bundled locally and no backend or runtime data API is used. Build before deploying the existing Cloudflare assets configuration.
+
+**Public boundary:** the CSV files remain the source of truth. `export_site_data.py` exports measured rows, recomputed scores, formula metadata, and aggregate candidate statistics only. Candidate hosts, URLs, titles, notes, and every other row-level candidate field are excluded from the JSON, frontend bundle, and public artifacts. React never reads raw CSV data or reimplements the scoring formula.
+
+Tests use synthetic fixtures and temporary directories; they never access the network or read/modify the real CSVs.
+
+## Presentation site
+
+`site/` is a standalone React + Vite + TypeScript + Tailwind CSS + shadcn/ui application. Python maintains and exports the data; the frontend is only one way to present it. The public site is [radar.zoe.im](https://radar.zoe.im), with a machine-readable `/llms.txt` snapshot.
 
 ## Agent submission protocol
 
