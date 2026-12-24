@@ -129,7 +129,7 @@ python3 scripts/render.py --check   # CI 里校验 README 是否与 CSV 同步
 # 数据护栏：schema / 枚举 / live 必有 evidence / host 唯一 / 跨文件去重
 python3 scripts/validate.py
 
-# 导出用于 radar.zoe.im 的公开 JSON 与文本快照（不含候选行级数据）
+# 导出用于 backlink.wencai.app 的公开 JSON 与文本快照（不含候选行级数据）
 python3 scripts/export_site_data.py
 python3 scripts/export_site_data.py --check
 
@@ -163,7 +163,7 @@ gh issue view 42 --json body -q .body | python3 scripts/intake.py --issue 42
 
 ## 展示站点
 
-`site/` 是独立静态展示应用：React + Vite + TypeScript + Tailwind CSS + shadcn/ui。Python 负责维护和导出数据，前端只是数据的一种呈现方式。公开站点为 [radar.zoe.im](https://radar.zoe.im)，另有机器可读的 `/llms.txt`。
+`site/` 是独立静态展示应用：React + Vite + TypeScript + Tailwind CSS + shadcn/ui。Python 负责维护和导出数据，前端只是数据的一种呈现方式。公开站点为 [backlink.wencai.app](https://backlink.wencai.app)，另有机器可读的 `/llms.txt`。
 
 ## 贡献
 
@@ -298,7 +298,7 @@ Tests use synthetic fixtures and temporary directories; they never access the ne
 
 ## Presentation site
 
-`site/` is a standalone React + Vite + TypeScript + Tailwind CSS + shadcn/ui application. Python maintains and exports the data; the frontend is only one way to present it. The public site is [radar.zoe.im](https://radar.zoe.im), with a machine-readable `/llms.txt` snapshot.
+`site/` is a standalone React + Vite + TypeScript + Tailwind CSS + shadcn/ui application. Python maintains and exports the data; the frontend is only one way to present it. The public site is [backlink.wencai.app](https://backlink.wencai.app), with a machine-readable `/llms.txt` snapshot.
 
 ## Agent submission protocol
 
