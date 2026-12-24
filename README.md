@@ -138,7 +138,7 @@ pnpm --dir site install --frozen-lockfile
 pnpm --dir site dev
 pnpm --dir site test
 pnpm --dir site build    # 部署前执行，产物输出到 site/dist
-pnpm --dir site deploy   # 使用 site/wrangler.jsonc 发布到 Cloudflare
+pnpm --dir site run deploy   # 使用 site/wrangler.jsonc 发布到 Cloudflare
 
 # 离线回归测试：不访问网络，不读取或修改真实数据
 python3 -m unittest discover -s tests -p 'test_*.py' -v
@@ -284,7 +284,7 @@ pnpm --dir site install --frozen-lockfile  # Node 22 + pnpm 10
 pnpm --dir site dev
 pnpm --dir site test
 pnpm --dir site build                     # outputs site/dist for deploy
-pnpm --dir site deploy                    # publish using site/wrangler.jsonc
+pnpm --dir site run deploy                    # publish using site/wrangler.jsonc
 
 # maintainer handling a "New site suggestion" issue:
 gh issue view 42 --json body -q .body | python3 scripts/intake.py --issue 42
