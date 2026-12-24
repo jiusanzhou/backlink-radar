@@ -26,10 +26,33 @@ jobs:
         run: python3 scripts/score.py --check
       - name: README table in sync with CSV
         run: python3 scripts/render.py --check
-      - name: Static site in sync with CSV
-        run: python3 scripts/site.py --check
+      - name: Public presentation data in sync with CSV
+        run: python3 scripts/export_site_data.py --check
       - name: Data validation
         run: python3 scripts/validate.py
       - name: JSON submit-flows are valid
         run: |
           for f in data/submit-flows/*.json; do python3 -m json.tool "$f" > /dev/null; done
+
+  site:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.29.2
+          run_install: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: site/pnpm-lock.yaml
+      - name: Install frontend dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Frontend interaction tests
+        run: pnpm test
+      - name: Type-check and build the static presentation
+        run: pnpm build

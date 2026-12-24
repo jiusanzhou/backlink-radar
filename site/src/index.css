@@ -1,0 +1,113 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  --background: #F6F7F8;
+  --foreground: #1E1B19;
+  --card: #FFFFFF;
+  --card-foreground: #1E1B19;
+  --popover: #FFFFFF;
+  --popover-foreground: #1E1B19;
+  --primary: #305E7E;
+  --primary-foreground: #F6F7F8;
+  --secondary: #E3E7EA;
+  --secondary-foreground: #1E1B19;
+  --muted: #E3E7EA;
+  --muted-foreground: #71655B;
+  --accent: #E3E7EA;
+  --accent-foreground: #1E1B19;
+  --destructive: #973535;
+  --border: #D6DCE1;
+  --input: #D6DCE1;
+  --ring: #305E7E;
+  --well: #E3E7EA;
+  --glow: #7494AB;
+  --success: #3D7B3E;
+  --radius: 0.75rem;
+  --font-instrument: "Instrument Sans Variable", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-plex: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-well: var(--well);
+  --color-glow: var(--glow);
+  --color-success: var(--success);
+  --font-sans: var(--font-instrument);
+  --font-mono: var(--font-plex);
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 18px;
+}
+
+* { border-color: var(--border); }
+html { scroll-behavior: smooth; scroll-padding-top: 7rem; }
+body {
+  min-width: 320px;
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-instrument);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+button, a, [role="combobox"] { -webkit-tap-highlight-color: transparent; }
+::selection { background: #C8D6E0; color: var(--foreground); }
+
+.workspace { width: min(100% - 2.5rem, 1180px); margin-inline: auto; }
+.section-space { padding-block: clamp(4rem, 7vw, 6.5rem); }
+.micro-label {
+  color: var(--muted-foreground);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.hero-number {
+  font-family: var(--font-instrument);
+  font-size: clamp(7rem, 13vw, 10.5rem);
+  font-variant-numeric: proportional-nums;
+  font-weight: 520;
+  letter-spacing: -0.085em;
+}
+.instrument-panel { box-shadow: 6px 6px 0 var(--well); }
+.registration-mark { position: absolute; width: 14px; height: 14px; pointer-events: none; }
+.registration-mark::before, .registration-mark::after { content: ""; position: absolute; background: var(--glow); }
+.registration-mark::before { width: 14px; height: 1px; top: 0; left: 0; }
+.registration-mark::after { width: 1px; height: 14px; top: 0; left: 0; }
+.registration-mark-top { top: 14px; right: 14px; transform: rotate(45deg); }
+.record-card { transition: border-color 160ms ease, box-shadow 160ms ease; }
+.record-card:has([data-state="open"]) { border-color: color-mix(in srgb, var(--primary) 35%, var(--border)); box-shadow: inset 3px 0 0 var(--primary); }
+.collapsible-content[data-state="open"] > div { animation: detail-enter 180ms cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes detail-enter { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+.skip-link { position: fixed; top: 8px; left: 8px; z-index: 100; display: flex; min-height: 44px; align-items: center; transform: translateY(-160%); border-radius: 6px; background: var(--primary); color: var(--primary-foreground); padding: 12px 18px; }
+.skip-link:focus { transform: translateY(0); }
+
+@media (max-width: 639px) {
+  .workspace { width: min(100% - 2rem, 1180px); }
+  .section-space { padding-block: 3.75rem; }
+  html { scroll-padding-top: 8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

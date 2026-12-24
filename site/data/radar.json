@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "host": "yesaas.com",
+      "target_site": "wuma.dev",
+      "category": "profile",
+      "fee": "free",
+      "login": "none",
+      "status": "live",
+      "rel": "dofollow",
+      "submit_url": "https://yesaas.com/submit/",
+      "verified_date": "2026-12-24",
+      "evidence_url": "https://yesaas.com/website/wuma.dev/",
+      "ai_related": "no",
+      "notes": "Profile page published instantly with no account. Outbound link carries rel=noopener only (no nofollow) — dofollow.",
+      "score": 78
+    },
+    {
+      "host": "aitoolscapital.com",
+      "target_site": "wuma.dev",
+      "category": "launch",
+      "fee": "free_upsell",
+      "login": "none",
+      "status": "submitted",
+      "rel": "",
+      "submit_url": "https://aitoolscapital.com/submit-tool",
+      "verified_date": "2026-12-24",
+      "evidence_url": "",
+      "ai_related": "yes",
+      "notes": "Free tier joins The Capital leaderboard immediately (entry live) but the outbound link appears after review (typ. 24h). Paid tiers pitched inside the submit form.",
+      "score": 63
+    },
+    {
+      "host": "aisotools.com",
+      "target_site": "wuma.dev",
+      "category": "directory",
+      "fee": "free_upsell",
+      "login": "none",
+      "status": "dead",
+      "rel": "nofollow",
+      "submit_url": "https://aisotools.com/submit",
+      "verified_date": "2026-12-24",
+      "evidence_url": "",
+      "ai_related": "yes",
+      "notes": "Vercel firewall 403 (x-vercel-mitigated: deny) from our network — submission impossible. Fee/rel taken from the site's own submit page (via Wayback 2026-12-20): free listing with a permanent nofollow backlink; $99 verified badge upsell.",
+      "score": 58
+    },
+    {
+      "host": "aibrew.io",
+      "target_site": "wuma.dev",
+      "category": "directory",
+      "fee": "free",
+      "login": "none",
+      "status": "submitted",
+      "rel": "",
+      "submit_url": "https://www.aibrew.io/submit",
+      "verified_date": "2026-12-24",
+      "evidence_url": "",
+      "ai_related": "yes",
+      "notes": "Free with no account; the email field is for review feedback only. Hand review within 3-5 business days.",
+      "score": 55
+    },
+    {
+      "host": "agman.app",
+      "target_site": "wuma.dev",
+      "category": "directory",
+      "fee": "free_upsell",
+      "login": "account",
+      "status": "dead",
+      "rel": "",
+      "submit_url": "https://www.agman.app/submit",
+      "verified_date": "2026-12-24",
+      "evidence_url": "",
+      "ai_related": "no",
+      "notes": "Quick Add drafts a page from your URL (draft completed) but publishing requires account creation plus email verification. Grow Pass $20 upsell.",
+      "score": 33
+    }
+  ],
+  "summary": {
+    "total": 5,
+    "live": 1,
+    "submitted": 2,
+    "dead": 2,
+    "categories": [
+      "directory",
+      "launch",
+      "profile"
+    ]
+  },
+  "candidates": {
+    "total": 1094,
+    "reachable": 980,
+    "submit_entry": 263,
+    "ai_submit": 128,
+    "pending": 1094
+  },
+  "snapshots": {
+    "measured": "2026-12-24",
+    "candidates": "2026-12-24"
+  },
+  "formula": [
+    {
+      "dimension": "category",
+      "values": [
+        {
+          "value": "launch",
+          "points": 30
+        },
+        {
+          "value": "directory",
+          "points": 20
+        },
+        {
+          "value": "profile",
+          "points": 10
+        },
+        {
+          "value": "comment",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "dimension": "status",
+      "values": [
+        {
+          "value": "live",
+          "points": 25
+        },
+        {
+          "value": "submitted",
+          "points": 0
+        },
+        {
+          "value": "dead",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "dimension": "rel",
+      "values": [
+        {
+          "value": "dofollow",
+          "points": 20
+        },
+        {
+          "value": "nofollow",
+          "points": 5
+        }
+      ]
+    },
+    {
+      "dimension": "submit_entry",
+      "values": [
+        {
+          "value": "public",
+          "points": 10
+        }
+      ]
+    },
+    {
+      "dimension": "login",
+      "values": [
+        {
+          "value": "none",
+          "points": 8
+        },
+        {
+          "value": "email",
+          "points": 4
+        },
+        {
+          "value": "account",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "dimension": "ai_related",
+      "values": [
+        {
+          "value": "yes",
+          "points": 12
+        }
+      ]
+    },
+    {
+      "dimension": "fee",
+      "values": [
+        {
+          "value": "free",
+          "points": 5
+        },
+        {
+          "value": "free_upsell",
+          "points": 3
+        },
+        {
+          "value": "paid",
+          "points": 0
+        }
+      ]
+    }
+  ],
+  "max_score": 110,
+  "tier_threshold": 60
+}
