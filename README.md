@@ -8,13 +8,17 @@
 
 ## 这是什么
 
-市面上的「外链资源清单」大多是静态导出的站点列表，没验证过提交入口是否还活着，也没有一个可复算的打分体系。这个仓库反其道而行：
+**一句话：backlink-radar 是一个「会呼吸」的外链站点实测数据库。**
 
-- **每一条数据都来自我们自己的真实提交**（含提交结果、实测的 fee / login / rel），不搬运任何第三方清单。
-- **分数不是拍脑袋**：由 `scripts/score.py` 按公开公式从原始字段复算，README 表格由 `scripts/render.py` 从 CSV 生成，改数据不改表、改表必须改数据。
-- **状态会更新**：一条记录 submitted → live 后分数会随之增长，何时验证、何时收录都有日期可查。
+- **实测**——每行数据都来自我们自己的真实提交或礼貌探测；无许可证的数据不搬、无证据的行不收。
+- **打分**——分数由 `scripts/score.py` 按公开公式从原始字段复算，随验证状态演化；README 表格由 `scripts/render.py` 从 CSV 生成，改数据不改表、改表必须改数据。
+- **监测**——候选池持续预筛（`triage.py`）、已有记录每周复测（`check.py`）：数据是活的，死链和 rel 漂移会被揪出来。
+
+市面上的「外链资源清单」大多是静态导出的站点列表，没验证过提交入口是否还活着，也没有一个可复算的打分体系。这个仓库反其道而行——静态清单会腐烂，数据库不会。
 
 > 数据红线：我们不用、也不搬运无许可证仓库的清单数据。首发的每一行都来自 2026-12-24 为 [wuma.dev](https://wuma.dev) 实际提交的记录。
+
+> 取舍标准：一个新能力值不值得做，就看它是否让数据**更实测、更可信、更结构化**。所以本仓库做数据与协议，不做代提交，也永远不做提交 SaaS。
 
 ## 评分公式
 
@@ -161,13 +165,17 @@ gh issue view 42 --json body -q .body | python3 scripts/intake.py --issue 42
 
 ## What this is
 
-Most "backlink resource lists" floating around are static exports — nobody verified the submit forms still work, and there is no reproducible scoring. This repo is the opposite:
+**In one line: backlink-radar is a *living, measured* database of backlink sites.**
 
-- **Every row comes from our own real submissions** (including outcomes and measured `fee` / `login` / `rel`). Nothing is copied from third-party lists.
-- **Scores are computed, not vibes**: `scripts/score.py` recomputes every score from the raw fields using a published formula; `scripts/render.py` regenerates the README table from the CSV.
-- **Rows evolve**: when a `submitted` entry turns `live`, its score rises — with dates to prove when it was verified.
+- **Measured** — every row comes from our own real submissions or polite probes. Unlicensed data is never copied in; rows without evidence are never accepted.
+- **Scored** — `scripts/score.py` recomputes every score from raw fields with a published formula, and scores evolve with verification state; `scripts/render.py` regenerates the README table from the CSV.
+- **Monitored** — candidates are continuously triaged (`triage.py`), measured rows are re-checked weekly (`check.py`): the data breathes; dead links and rel drift get caught.
+
+Most "backlink resource lists" are static exports — nobody verified the submit forms still work, and there is no reproducible scoring. This repo is the opposite — static lists rot; databases don't.
 
 > Data red line: we do not use or rehost data from unlicensed repos. Every row in the first batch comes from submissions made for [wuma.dev](https://wuma.dev) on 2026-12-24.
+
+> Decision rule: a new capability earns its place only if it makes the data **more measured, more trustworthy, or more structured**. That's why this repo ships data and protocols — never a submission service, never a submission SaaS.
 
 ## Scoring formula
 
