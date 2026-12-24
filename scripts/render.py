@@ -18,6 +18,7 @@ from collections import Counter
 from pathlib import Path
 
 from score import score_row  # noqa: E402  (same directory)
+from radar_utils import field
 
 ROOT = Path(__file__).resolve().parent.parent
 CSV_PATH = ROOT / "data" / "backlinks.csv"
@@ -48,7 +49,7 @@ def render_table() -> str:
     out = []
     for cat in CATEGORY_ORDER:
         cat_rows = sorted(
-            (r for r in rows if r["category"] == cat),
+            (r for r in rows if field(r, "category").lower() == cat),
             key=lambda r: (-r["_score"], r["host"]),
         )
         if not cat_rows:

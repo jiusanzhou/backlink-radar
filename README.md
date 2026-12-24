@@ -129,8 +129,13 @@ python3 scripts/render.py --check   # CI 里校验 README 是否与 CSV 同步
 # 数据护栏：schema / 枚举 / live 必有 evidence / host 唯一 / 跨文件去重
 python3 scripts/validate.py
 
+# 离线回归测试：不访问网络，不读取或修改真实数据
+python3 -m unittest discover -s tests -p 'test_*.py' -v
+
 # 候选池预筛：礼貌探测（存活、标题、AI 信号、疑似提交入口），可断点续跑
 python3 scripts/triage.py [--limit 50]
+# 仅重试历史 error 行（不会重测已成功的行）
+python3 scripts/triage.py --retry-errors [--limit 50]
 
 # 存活监测：重测 backlinks.csv，live 的复验 rel，submitted 的查入口，漂移即报警
 python3 scripts/check.py
@@ -139,7 +144,7 @@ python3 scripts/check.py
 gh issue view 42 --json body -q .body | python3 scripts/intake.py --issue 42
 ```
 
-依赖：Python 3.8+，无第三方库。
+依赖：Python 3.8+，无第三方库。测试使用合成 fixture 和临时目录，不访问网络，也不读取或修改真实 CSV。
 
 ## 贡献
 
@@ -248,14 +253,16 @@ python3 scripts/score.py --check   # audit stored scores against the formula
 python3 scripts/render.py          # regenerate the README table from the CSV
 python3 scripts/render.py --check  # verify README is in sync with the CSV
 python3 scripts/validate.py        # schema/enum/cross-file integrity guards
+python3 -m unittest discover -s tests -p 'test_*.py' -v  # offline regression tests
 python3 scripts/triage.py          # polite recon of the candidate queue (resumable)
+python3 scripts/triage.py --retry-errors [--limit 50]  # retry old error rows only
 python3 scripts/check.py           # drift monitor: live rel re-measure, entry-point liveness
 
 # maintainer handling a "New site suggestion" issue:
 gh issue view 42 --json body -q .body | python3 scripts/intake.py --issue 42
 ```
 
-Requires Python 3.8+, no third-party dependencies.
+Requires Python 3.8+, no third-party dependencies. Tests use synthetic fixtures and temporary directories; they never access the network or read/modify the real CSVs.
 
 ## Agent submission protocol
 

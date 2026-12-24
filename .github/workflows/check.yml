@@ -6,12 +6,22 @@ on:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - python-version: "3.8"
+            os: ubuntu-22.04
+          - python-version: "3.12"
+            os: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python-version }}
+      - name: Offline regression tests
+        run: python3 -m unittest discover -s tests -p 'test_*.py' -v
       - name: Scores match the formula
         run: python3 scripts/score.py --check
       - name: README table in sync with CSV
