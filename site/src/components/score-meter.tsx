@@ -1,4 +1,5 @@
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { useI18n } from '@/i18n/locale';
 
 type ScoreMeterProps = {
   score: number;
@@ -8,8 +9,9 @@ type ScoreMeterProps = {
 };
 
 export function ScoreMeter({ score, maxScore, threshold, host }: ScoreMeterProps) {
+  const { t } = useI18n();
   const percentage = maxScore > 0 ? Math.min(100, Math.max(0, (score / maxScore) * 100)) : 0;
-  const tier = score >= threshold ? 'First-tier submission priority' : 'Below the first-tier threshold';
+  const tier = score >= threshold ? t('score.firstTier') : t('score.belowTier');
   const color = score >= threshold ? '#4f7a3d' : '#8a6247';
 
   return (
@@ -17,7 +19,7 @@ export function ScoreMeter({ score, maxScore, threshold, host }: ScoreMeterProps
       <TooltipTrigger asChild>
         <div
           role="progressbar"
-          aria-label={`${host}: ${score} out of ${maxScore}. ${tier}.`}
+          aria-label={t('score.aria', { host, score, maxScore, tier })}
           aria-valuemin={0}
           aria-valuemax={maxScore}
           aria-valuenow={score}
@@ -31,7 +33,7 @@ export function ScoreMeter({ score, maxScore, threshold, host }: ScoreMeterProps
           <span className="relative text-center font-mono text-sm font-semibold leading-none tabular-nums">{score}<span className="mt-0.5 block text-[9px] font-normal text-muted-foreground">/{maxScore}</span></span>
         </div>
       </TooltipTrigger>
-      <TooltipContent sideOffset={8}>{tier}. First-tier threshold: {threshold}. Submission priority, not search-engine strength.</TooltipContent>
+      <TooltipContent sideOffset={8}>{t('score.tooltip', { tier, threshold })}</TooltipContent>
     </Tooltip>
   );
 }

@@ -18,6 +18,16 @@ describe('public display helpers', () => {
     expect(formatLabel('free_upsell')).toBe('Free Upsell');
   });
 
+  it('localizes known labels and preserves unknown source tokens', () => {
+    expect(formatDate(null, 'zh-CN')).toBe('未实测');
+    expect(formatDate('2026-12-24', 'zh-CN')).toBe('2026年12月24日');
+    expect(formatDate('2026-02-31', 'zh-CN')).toBe('2026-02-31');
+    expect(formatLabel('free_upsell', 'zh-CN')).toBe('免费增值');
+    expect(formatLabel('live', 'zh-CN')).toBe('有效');
+    expect(formatLabel('', 'zh-CN')).toBe('未验证');
+    expect(formatLabel('upstream_custom_token', 'zh-CN')).toBe('upstream_custom_token');
+  });
+
   it.each([
     'javascript:alert(1)',
     'data:text/html,hello',

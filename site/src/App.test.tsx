@@ -1,11 +1,14 @@
-import { render, screen, within } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { renderWithLocale as render } from './test/render';
+import { describe, expect, it, vi } from 'vitest';
 import App from './App';
 import { Pipeline } from './components/pipeline';
 import { TooltipProvider } from './components/ui/tooltip';
 import rawSnapshot from '../data/radar.json';
 import type { RadarSnapshot } from './lib/types';
+import { render as baseRender } from '@testing-library/react';
+import { LocaleProvider } from './i18n/locale';
 import { formatNumber } from './lib/format';
 
 const data: RadarSnapshot = rawSnapshot;
@@ -50,6 +53,79 @@ describe('radar presentation', () => {
     expect(screen.getAllByRole('link', { name: /canonical full JSON snapshot|Full snapshot|Full JSON/ }).some((link) => link.getAttribute('href') === '/backlinks.json')).toBe(true);
     expect(screen.getByLabelText('Agent skill install command')).toHaveTextContent('mkdir -p ~/.claude/skills/backlink-radar && curl -fL https://backlink.wencai.app/skill/SKILL.md -o ~/.claude/skills/backlink-radar/SKILL.md');
     expect(screen.getByLabelText('Agent skill install command')).not.toHaveTextContent('npx');
+  });
+});
+
+describe('Chinese-first localization', () => {
+  it('defaults to Chinese and switches metadata and accessible names through a real round trip', async () => {
+    const user = userEvent.setup();
+    baseRender(<LocaleProvider><App /></LocaleProvider>);
+    expect(document.documentElement.lang).toBe('zh-CN');
+    expect(document.title).toBe('backlink-radar — 有证据的外链候选目录');
+    expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toContain('外链候选');
+    expect(screen.getByRole('radio', { name: `有效候选，${data.candidate_records.length} 条` })).toHaveAttribute('data-state', 'on');
+    expect(screen.getAllByText('无评分').length).toBeGreaterThan(0);
+
+    await user.selectOptions(screen.getByRole('combobox', { name: '界面语言' }), 'en');
+    expect(document.documentElement.lang).toBe('en');
+    expect(document.title).toBe('backlink-radar — measured backlink intelligence');
+    expect(screen.getByRole('radio', { name: `Eligible candidates, ${data.candidate_records.length}` })).toHaveAttribute('data-state', 'on');
+    expect(window.localStorage.getItem('backlink-radar.locale:v1')).toBe('en');
+
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Interface language' }), 'zh-CN');
+    expect(screen.getByRole('radio', { name: `有效候选，${data.candidate_records.length} 条` })).toHaveAttribute('data-state', 'on');
+    expect(window.localStorage.getItem('backlink-radar.locale:v1')).toBe('zh-CN');
+  });
+
+  it('preserves filters, selection and target details when switching the prompt language', async () => {
+    const user = userEvent.setup();
+    baseRender(<LocaleProvider><App /></LocaleProvider>);
+    const host = data.candidate_records[0].host;
+
+    await user.type(screen.getByRole('searchbox', { name: '搜索记录' }), host);
+    await user.click(screen.getByRole('checkbox', { name: `选择 ${host}` }));
+    await user.click(screen.getByRole('button', { name: `为 ${host} 准备 Agent prompt` }));
+    await user.type(screen.getByLabelText('目标 URL'), 'https://wuma.dev/path');
+    await user.type(screen.getByLabelText('显示名称'), 'Wuma');
+    await user.type(screen.getByLabelText('描述'), 'Independent developer notes.');
+    await user.click(screen.getByRole('button', { name: '生成单站 prompt' }));
+    expect((screen.getByLabelText('已生成 prompt') as HTMLTextAreaElement).value).toContain(`主机: ${host}`);
+
+    await user.selectOptions(screen.getByRole('combobox', { name: '界面语言' }), 'en');
+    expect(screen.getByRole('searchbox', { name: 'Search records', hidden: true })).toHaveValue(host);
+    expect(screen.getByRole('checkbox', { name: `Select ${host}`, hidden: true })).toBeChecked();
+    expect(screen.getByLabelText('Target URL')).toHaveValue('https://wuma.dev/path');
+    expect(screen.getByLabelText('Display name')).toHaveValue('Wuma');
+    expect(screen.getByLabelText('Description')).toHaveValue('Independent developer notes.');
+    expect(screen.queryByLabelText('Prepared prompt')).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Generate one-host prompt' }));
+    expect((screen.getByLabelText('Prepared prompt') as HTMLTextAreaElement).value).toContain(`Host: ${host}`);
+  });
+
+  it('restores an explicit language choice and falls back safely for unknown stored values', () => {
+    window.localStorage.setItem('backlink-radar.locale:v1', 'en');
+    const first = baseRender(<LocaleProvider><App /></LocaleProvider>);
+    expect(screen.getByRole('combobox', { name: 'Interface language' })).toHaveValue('en');
+    first.unmount();
+
+    window.localStorage.setItem('backlink-radar.locale:v1', 'invalid');
+    baseRender(<LocaleProvider><App /></LocaleProvider>);
+    expect(screen.getByRole('combobox', { name: '界面语言' })).toHaveValue('zh-CN');
+  });
+  it('falls back to Chinese when storage is unavailable and still switches visibly', async () => {
+    const user = userEvent.setup();
+    const getItem = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw new Error('Storage disabled'); });
+    const setItem = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('Storage disabled'); });
+    try {
+      baseRender(<LocaleProvider><App /></LocaleProvider>);
+      expect(screen.getByRole('combobox', { name: '界面语言' })).toHaveValue('zh-CN');
+      await user.selectOptions(screen.getByRole('combobox', { name: '界面语言' }), 'en');
+      expect(screen.getByRole('radio', { name: `Eligible candidates, ${data.candidate_records.length}` })).toHaveAttribute('data-state', 'on');
+    } finally {
+      getItem.mockRestore();
+      setItem.mockRestore();
+    }
   });
 });
 

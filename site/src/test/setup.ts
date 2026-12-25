@@ -2,7 +2,16 @@ import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/react';
 import { afterEach, vi } from 'vitest';
 
-afterEach(cleanup);
+// jsdom does not load index.html; provide the metadata element managed by LocaleProvider.
+const description = document.createElement('meta');
+description.name = 'description';
+document.head.append(description);
+
+afterEach(() => {
+  cleanup();
+  window.localStorage.removeItem('backlink-radar.locale:v1');
+  document.documentElement.lang = 'zh-CN';
+});
 
 class ResizeObserverMock {
   observe() {}
