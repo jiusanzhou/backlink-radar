@@ -12,6 +12,22 @@ export type MeasuredRecord = {
   ai_related: string;
   notes: string;
   score: number;
+  flow_url: string;
+};
+
+export type CandidateRecord = {
+  host: string;
+  added_date: string;
+  suggested_category: string;
+  suggested_fee: string;
+  suggested_login: string;
+  probe_status: string;
+  probe_http: string;
+  probe_title: string;
+  ai_signal: string;
+  submit_probe: string;
+  probed_date: string;
+  flow_url: string;
 };
 
 export type FormulaDimension = {
@@ -22,6 +38,7 @@ export type FormulaDimension = {
 export type RadarSnapshot = {
   schema_version: number;
   records: MeasuredRecord[];
+  candidate_records: CandidateRecord[];
   summary: {
     total: number;
     live: number;
@@ -31,14 +48,19 @@ export type RadarSnapshot = {
   };
   candidates: {
     total: number;
+    probed: number;
     reachable: number;
     submit_entry: number;
+    eligible: number;
+    withheld: number;
     ai_submit: number;
     pending: number;
+    status_counts: Record<string, number>;
   };
   snapshots: {
     measured: string | null;
     candidates: string | null;
+    candidates_oldest: string | null;
   };
   formula: FormulaDimension[];
   max_score: number;

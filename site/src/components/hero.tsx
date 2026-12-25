@@ -1,7 +1,6 @@
-import { ArrowDownRight } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Separator } from '@/components/ui/separator';
 import { formatDate, formatNumber } from '@/lib/format';
 import type { RadarSnapshot } from '@/lib/types';
 
@@ -9,56 +8,62 @@ type HeroProps = { data: RadarSnapshot };
 
 export function Hero({ data }: HeroProps) {
   return (
-    <section id="overview" className="scroll-mt-24 border-b border-border">
-      <div className="workspace grid gap-10 py-12 sm:py-16 lg:grid-cols-12 lg:items-end lg:gap-8 lg:py-24">
-        <div className="lg:col-span-7 lg:pr-10">
-          <div className="mb-7 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
-            <span className="h-px w-8 bg-primary" />
-            Field intelligence, not a link dump
-          </div>
-          <h1 className="max-w-3xl text-balance text-[clamp(3.5rem,8vw,7.25rem)] font-medium leading-[0.87] tracking-[-0.072em] text-foreground">
-            Backlinks,<br />under observation.
+    <section id="overview" className="scroll-mt-24">
+      <div className="workspace grid gap-8 py-8 sm:py-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(28rem,1.1fr)] lg:items-center lg:gap-12 lg:py-12">
+        <div>
+          <p className="flex items-center gap-2 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-primary"><span className="size-1.5 rounded-full bg-primary" />Public backlink research</p>
+          <h1 className="mt-4 max-w-xl text-balance text-[clamp(1.875rem,4vw,3.125rem)] font-medium leading-[1.08] tracking-[-0.045em] text-foreground">
+            Backlink candidates,<br className="hidden sm:block" /> with evidence.
           </h1>
-          <p className="mt-8 max-w-xl text-pretty text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
-            A living record of submission attempts—what worked, what stalled, and what the evidence actually says.
+          <p className="mt-4 max-w-md text-pretty text-[15px] leading-6 text-muted-foreground">
+            Explore reachable hosts with plausible submission entries, then inspect the separate measured set for observed outcomes and evidence.
           </p>
-          <div className="mt-9 flex flex-wrap items-center gap-3">
-            <Button asChild size="lg">
-              <a href="#records">Inspect the ledger <ArrowDownRight aria-hidden="true" /></a>
+          <div className="mt-6 flex flex-wrap items-center gap-2">
+            <Button asChild className="bg-lime text-forest hover:bg-lime/85">
+              <a href="#records">Explore directory <ArrowDownRight aria-hidden="true" /></a>
             </Button>
-            <Button asChild variant="ghost" size="lg">
-              <a href="#scoring">Read the method</a>
+            <Button asChild variant="ghost">
+              <a href="#scoring">Read the method <ArrowUpRight aria-hidden="true" /></a>
             </Button>
           </div>
         </div>
 
-        <Card className="instrument-panel relative overflow-hidden lg:col-span-5" aria-label="Measured record summary">
-          <span aria-hidden="true" className="registration-mark registration-mark-top" />
-          <CardContent className="p-6 sm:p-8">
-            <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-              <span>Measured records</span>
-              <span className="font-mono tracking-normal">SET / 001</span>
+        <Card className="overflow-hidden rounded-[14px] border-forest bg-forest text-primary-foreground shadow-none" aria-label="Directory and measured record summary">
+          <CardContent className="p-0">
+            <div className="flex items-center justify-between border-b border-white/10 px-5 py-4 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/60 sm:px-6">
+              <span>Discovery snapshot</span>
+              <span className="flex items-center gap-2"><span className="size-1.5 rounded-full bg-lime" />Public data</span>
             </div>
-            <div className="my-7 flex items-end justify-between gap-4 border-y border-border py-5">
-              <strong className="hero-number leading-none text-foreground">{String(data.summary.total).padStart(2, '0')}</strong>
-              <span className="mb-3 max-w-24 text-right text-xs leading-5 text-muted-foreground">independently verified entries</span>
-            </div>
-            <dl className="grid grid-cols-3 gap-4">
-              <div><dt className="micro-label">Live</dt><dd className="mt-1 font-mono text-lg tabular-nums">{data.summary.live}</dd></div>
-              <div><dt className="micro-label">Submitted</dt><dd className="mt-1 font-mono text-lg tabular-nums">{data.summary.submitted}</dd></div>
-              <div><dt className="micro-label">Dead ends</dt><dd className="mt-1 font-mono text-lg tabular-nums">{data.summary.dead}</dd></div>
+            <dl className="grid grid-cols-2 px-5 py-5 sm:px-6">
+              <div className="border-r border-white/10 pr-5">
+                <dt className="text-xs font-medium text-white/65">Reachable hosts</dt>
+                <dd className="mt-2 font-mono text-[clamp(2rem,4vw,2.75rem)] font-medium leading-none tabular-nums">{formatNumber(data.candidates.reachable)}</dd>
+                <dd className="mt-2 text-xs leading-5 text-white/65">Homepage probe returned OK</dd>
+              </div>
+              <div className="pl-5">
+                <dt><p className="text-xs font-medium text-lime">Eligible candidates</p></dt>
+                <dd className="mt-2 font-mono text-[clamp(2rem,4vw,2.75rem)] font-medium leading-none tabular-nums text-lime">{formatNumber(data.candidates.eligible)}</dd>
+                <dd className="mt-2 text-xs leading-5 text-white/65">Suspected entry · unmeasured · no score</dd>
+              </div>
             </dl>
+            <div className="mx-5 mb-5 rounded-[10px] bg-white/[0.065] p-4 sm:mx-6 sm:mb-6">
+              <div className="flex items-center gap-4">
+                <strong className="font-mono text-3xl font-medium tabular-nums">{data.summary.total}</strong>
+                <div><p className="text-sm font-medium">Measured records</p><p className="mt-0.5 text-xs text-white/65">A separate verification set, not a candidate conversion stage.</p></div>
+              </div>
+              <dl className="mt-4 grid grid-cols-3 border-t border-white/10 pt-3 text-xs">
+                <div><dt className="text-white/65">Live observed</dt><dd className="mt-1 font-mono text-white/90">{data.summary.live}</dd></div>
+                <div><dt className="text-white/65">Submitted</dt><dd className="mt-1 font-mono text-white/90">{data.summary.submitted}</dd></div>
+                <div><dt className="text-white/65">Dead ends</dt><dd className="mt-1 font-mono text-white/90">{data.summary.dead}</dd></div>
+              </dl>
+            </div>
           </CardContent>
         </Card>
       </div>
-
-      <div className="workspace pb-8">
-        <Separator />
-        <div className="grid gap-5 pt-5 text-xs leading-5 text-muted-foreground sm:grid-cols-3">
-          <p><span className="micro-label mr-2">Measured snapshot</span><time>{formatDate(data.snapshots.measured)}</time></p>
-          <p><span className="micro-label mr-2">Candidate probe</span><time>{formatDate(data.snapshots.candidates)}</time></p>
-          <p className="sm:text-right"><span className="micro-label mr-2">Candidate pool</span><span className="font-mono tabular-nums text-foreground">{formatNumber(data.candidates.total)}</span> hosts</p>
-        </div>
+      <div className="workspace flex flex-wrap gap-x-5 gap-y-1 pb-5 text-[11px] leading-5 text-muted-foreground">
+        <p><span className="font-medium text-foreground">Measured snapshot</span> · <time>{formatDate(data.snapshots.measured)}</time></p>
+        <p><span className="font-medium text-foreground">Candidate probe</span> · <time>{formatDate(data.snapshots.candidates)}</time></p>
+        <p><span className="font-medium text-foreground">Discovered</span> · <span className="font-mono tabular-nums">{formatNumber(data.candidates.total)}</span> hosts</p>
       </div>
     </section>
   );

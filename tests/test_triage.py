@@ -1,3 +1,4 @@
+import datetime
 import io
 import sys
 from contextlib import redirect_stdout
@@ -64,7 +65,7 @@ class TriageTests(OfflineTestCase):
             with self.subTest(response=response):
                 result = self.run_probe([response])
                 self.assertEqual(result["probe_status"], "error")
-                self.assertEqual(result["probed_date"], "")
+                self.assertTrue(result["probed_date"])
                 self.assertEqual(result["ai_signal"], "")
 
     def test_blocked_and_dead_are_terminal_probe_results(self):
@@ -92,6 +93,15 @@ class TriageTests(OfflineTestCase):
         self.assertEqual(path.read_bytes(), original)
         self.assertEqual(list(self.tmp.glob("*.tmp")), [])
 
+    def test_atomic_save_uses_lf_line_endings(self):
+        path = self.path("candidates.csv")
+        path.write_bytes(b"host,source\r\nold.example,issue\r\n")
+        with mock.patch.object(triage, "CANDIDATES", path):
+            triage.save_rows([{"host": "new.example", "source": "issue"}], ["host", "source"])
+        data = path.read_bytes()
+        self.assertNotIn(b"\r\n", data)
+        self.assertEqual(data, b"host,source\nnew.example,issue\n")
+
     def test_retry_errors_selects_old_errors_and_unprobed_rows_only(self):
         path = self.write_csv(self.path("candidates.csv"), CAND_COLUMNS, [
             candidate_row(host="old-error.example", probe_status="error", probe_http="0", probed_date="2026-12-24"),
@@ -106,4 +116,91 @@ class TriageTests(OfflineTestCase):
             triage, "probe", return_value=result
         ) as probe, mock.patch.object(sys, "argv", ["triage.py", "--retry-errors"]), redirect_stdout(io.StringIO()):
             self.assertEqual(triage.main(), 0)
-        self.assertEqual([call.args[0] for call in probe.call_args_list], ["old-error.example", "new.example"])
+        self.assertEqual([call.args[0] for call in probe.call_args_list], ["new.example", "old-error.example"])
+
+    def test_refresh_all_includes_dated_rows_and_excludes_skipped(self):
+        path = self.write_csv(self.path("candidates.csv"), CAND_COLUMNS, [
+            candidate_row(host="done.example", probe_status="ok", probe_http="200", probed_date="2026-12-24"),
+            candidate_row(host="failure.example", probe_status="error", probe_http="0", probed_date="2026-12-23"),
+            candidate_row(host="new.example"),
+            candidate_row(host="skipped.example", status="skipped"),
+        ])
+        result = {"probe_status": "ok", "probe_http": "200", "probe_title": "", "ai_signal": "no", "submit_probe": "", "probed_date": datetime.date.today().isoformat()}
+        with mock.patch.object(triage, "CANDIDATES", path), mock.patch.object(
+            triage, "probe", return_value=result
+        ) as probe, mock.patch.object(triage.time, "sleep"), mock.patch.object(
+            sys, "argv", ["triage.py", "--refresh-all"]
+        ), redirect_stdout(io.StringIO()):
+            self.assertEqual(triage.main(), 0)
+        self.assertEqual([call.args[0] for call in probe.call_args_list], ["new.example", "failure.example", "done.example"])
+
+    def test_resume_refresh_skips_todays_successes_and_retries_errors(self):
+        today = datetime.date.today().isoformat()
+        path = self.write_csv(self.path("candidates.csv"), CAND_COLUMNS, [
+            candidate_row(host="done.example", probe_status="ok", probe_http="200", probed_date=today),
+            candidate_row(host="blocked.example", probe_status="blocked", probe_http="403", probed_date=today),
+            candidate_row(host="retry.example", probe_status="error", probe_http="0", probed_date=today),
+            candidate_row(host="old.example", probe_status="ok", probe_http="200", probed_date="2026-12-24"),
+            candidate_row(host="new.example"),
+            candidate_row(host="skipped.example", status="skipped", probe_status="error", probed_date=today),
+        ])
+        result = {"probe_status": "ok", "probe_http": "200", "probe_title": "", "ai_signal": "no", "submit_probe": "", "probed_date": today}
+        with mock.patch.object(triage, "CANDIDATES", path), mock.patch.object(
+            triage, "probe", return_value=result
+        ) as probe, mock.patch.object(
+            sys, "argv", ["triage.py", "--refresh-all", "--resume-refresh"]
+        ), redirect_stdout(io.StringIO()):
+            self.assertEqual(triage.main(), 0)
+        self.assertEqual([call.args[0] for call in probe.call_args_list], ["new.example", "old.example", "retry.example"])
+
+    def test_resume_refresh_aggregates_the_complete_checkpoint(self):
+        today = datetime.date.today().isoformat()
+        path = self.write_csv(self.path("candidates.csv"), CAND_COLUMNS, [
+            candidate_row(host=f"done-{index}.example", probe_status="ok", probe_http="200", probed_date=today)
+            for index in range(3)
+        ] + [candidate_row(host="old.example", probe_status="ok", probe_http="200", probed_date="2026-12-24")])
+        result = {"probe_status": "error", "probe_http": "0", "probe_title": "", "ai_signal": "", "submit_probe": "", "probed_date": today}
+        with mock.patch.object(triage, "CANDIDATES", path), mock.patch.object(
+            triage, "probe", return_value=result
+        ), mock.patch.object(
+            sys, "argv", ["triage.py", "--refresh-all", "--resume-refresh"]
+        ), redirect_stdout(io.StringIO()) as output:
+            self.assertEqual(triage.main(), 0)
+        self.assertIn("refresh coverage: 4/4", output.getvalue())
+        self.assertIn("done: 1 probed, 0 remaining, errors=1 (25.0%)", output.getvalue())
+
+    def test_resume_refresh_rejects_widespread_failure_across_checkpoint(self):
+        today = datetime.date.today().isoformat()
+        path = self.write_csv(self.path("candidates.csv"), CAND_COLUMNS, [
+            candidate_row(host=f"done-{index}.example", probe_status="ok", probe_http="200", probed_date=today)
+            for index in range(3)
+        ] + [candidate_row(host="old.example", probe_status="ok", probe_http="200", probed_date="2026-12-24")])
+        result = {"probe_status": "error", "probe_http": "0", "probe_title": "", "ai_signal": "", "submit_probe": "", "probed_date": today}
+        with mock.patch.object(triage, "CANDIDATES", path), mock.patch.object(
+            triage, "probe", return_value=result
+        ), mock.patch.object(
+            sys, "argv", ["triage.py", "--refresh-all", "--resume-refresh", "--max-error-rate", "0.2"]
+        ), redirect_stdout(io.StringIO()):
+            self.assertEqual(triage.main(), 2)
+
+    def test_refresh_time_budget_saves_completed_and_reports_remaining(self):
+        path = self.write_csv(self.path("candidates.csv"), CAND_COLUMNS, [
+            candidate_row(host="a.example"), candidate_row(host="b.example"),
+        ])
+        result = {"probe_status": "ok", "probe_http": "200", "probe_title": "", "ai_signal": "no", "submit_probe": "", "probed_date": datetime.date.today().isoformat()}
+        with mock.patch.object(triage, "CANDIDATES", path), mock.patch.object(
+            triage, "probe", return_value=result
+        ), mock.patch.object(triage.time, "monotonic", side_effect=[0, 100]), mock.patch.object(
+            triage.time, "sleep"
+        ), mock.patch.object(sys, "argv", ["triage.py", "--refresh-all", "--max-seconds", "1"]), redirect_stdout(io.StringIO()) as output:
+            self.assertEqual(triage.main(), 3)
+        self.assertIn("1 remaining", output.getvalue())
+        self.assertIn("do not publish", output.getvalue())
+
+    def test_full_refresh_rejects_widespread_network_failure(self):
+        path = self.write_csv(self.path("candidates.csv"), CAND_COLUMNS, [candidate_row(host="a.example")])
+        result = {"probe_status": "error", "probe_http": "0", "probe_title": "", "ai_signal": "", "submit_probe": "", "probed_date": datetime.date.today().isoformat()}
+        with mock.patch.object(triage, "CANDIDATES", path), mock.patch.object(
+            triage, "probe", return_value=result
+        ), mock.patch.object(sys, "argv", ["triage.py", "--refresh-all", "--max-error-rate", "0.1"]), redirect_stdout(io.StringIO()):
+            self.assertEqual(triage.main(), 2)

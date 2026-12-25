@@ -1,0 +1,133 @@
+name: candidate-refresh
+
+on:
+  schedule:
+    - cron: "23 3 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: candidate-refresh-main
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    outputs:
+      base_sha: ${{ steps.base.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: base
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Refresh every pending candidate without submitting forms
+        run: python3 scripts/triage.py --refresh-all --max-seconds 16800
+      - name: Validate source data and submit flows
+        run: |
+          python3 scripts/validate.py
+          python3 scripts/score.py --check
+      - name: Regenerate public snapshots
+        run: |
+          python3 scripts/render.py
+          python3 scripts/export_site_data.py
+      - name: Run offline Python checks
+        run: |
+          python3 -m unittest discover -s tests -p 'test_*.py' -v
+          python3 scripts/render.py --check
+          python3 scripts/export_site_data.py --check
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.29.2
+          run_install: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: site/pnpm-lock.yaml
+      - name: Test and build the static presentation
+        run: |
+          pnpm --dir site install --frozen-lockfile
+          pnpm --dir site test
+          pnpm --dir site build
+      - name: Package the exact files allowed for publication
+        run: |
+          mkdir -p .refresh-output/payload
+          cd .refresh-output/payload
+          mkdir -p data site/data site/public/flows site/public/skill
+          cp "$GITHUB_WORKSPACE/data/candidates.csv" data/
+          cp "$GITHUB_WORKSPACE/README.md" .
+          cp "$GITHUB_WORKSPACE/site/data/radar.json" site/data/
+          cp "$GITHUB_WORKSPACE/site/public/backlinks.json" "$GITHUB_WORKSPACE/site/public/llms.txt" "$GITHUB_WORKSPACE/site/public/agent-protocol.md" site/public/
+          cp "$GITHUB_WORKSPACE/site/public/skill/SKILL.md" site/public/skill/
+          if compgen -G "$GITHUB_WORKSPACE/site/public/flows/*.json" > /dev/null; then
+            cp "$GITHUB_WORKSPACE"/site/public/flows/*.json site/public/flows/
+          fi
+          find . -type f -print0 | sort -z | xargs -0 shasum -a 256 > ../checksums.txt
+          git -C "$GITHUB_WORKSPACE" rev-parse HEAD > ../base-sha.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: candidate-refresh-${{ github.run_id }}
+          path: .refresh-output
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 7
+
+  publish:
+    needs: probe
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: candidate-refresh-${{ github.run_id }}
+          path: .refresh-output
+      - name: Reject stale network results and verify artifact checksums
+        run: |
+          test "$(git rev-parse origin/main)" = "$(cat .refresh-output/base-sha.txt)"
+          cd .refresh-output/payload
+          shasum -a 256 -c ../checksums.txt
+      - name: Apply only generated refresh outputs
+        run: |
+          if [ -d site/public/flows ]; then
+            find site/public/flows -maxdepth 1 -type f -name '*.json' -delete
+          fi
+          cp -R .refresh-output/payload/. .
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Revalidate before writing main
+        run: |
+          python3 scripts/validate.py
+          python3 scripts/score.py --check
+          python3 scripts/render.py --check
+          python3 scripts/export_site_data.py --check
+          python3 -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Commit only allowlisted paths when changed
+        shell: bash
+        run: |
+          git add data/candidates.csv README.md site/data/radar.json site/public
+          unexpected=$(git diff --cached --name-only | grep -Ev '^(data/candidates\.csv|README\.md|site/data/radar\.json|site/public/(backlinks\.json|llms\.txt|agent-protocol\.md|skill/SKILL\.md|flows/[^/]+\.json))$' || true)
+          test -z "$unexpected" || { echo "Unexpected staged paths:"; echo "$unexpected"; exit 1; }
+          if git diff --cached --quiet; then
+            echo "No candidate changes to publish"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh candidate probes and public snapshots"
+          git push origin HEAD:main
+
+  deploy:
+    needs: publish
+    if: vars.CLOUDFLARE_DEPLOY_ENABLED == 'true'
+    secrets: inherit
+    uses: ./.github/workflows/deploy.yml
