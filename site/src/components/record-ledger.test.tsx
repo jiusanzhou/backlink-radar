@@ -1,8 +1,10 @@
-import { render, screen, within } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { renderWithLocale as render } from '../test/render';
 import { describe, expect, it, vi } from 'vitest';
 import rawSnapshot from '../../data/radar.json';
 import type { CandidateRecord, RadarSnapshot } from '@/lib/types';
+import { useI18n } from '@/i18n/locale';
 import { RecordLedger } from './record-ledger';
 import { TooltipProvider } from './ui/tooltip';
 
@@ -39,6 +41,11 @@ function fixture(overrides: Partial<RadarSnapshot> = {}): RadarSnapshot {
 function renderLedger(value = fixture()) {
   const rendered = render(<TooltipProvider><RecordLedger data={value} /></TooltipProvider>);
   return { ...rendered, section: document.getElementById('records') as HTMLElement };
+}
+
+function EnglishSwitch() {
+  const { setLocale } = useI18n();
+  return <button type="button" onClick={() => setLocale('en')}>English</button>;
 }
 
 function blobText(blob: Blob) {
@@ -122,6 +129,33 @@ describe('candidate directory', () => {
     click.mockRestore();
     delete (URL as unknown as Record<string, unknown>).createObjectURL;
     delete (URL as unknown as Record<string, unknown>).revokeObjectURL;
+  });
+
+  it('exports byte-identical canonical rows after switching from Chinese to English', async () => {
+    const user = userEvent.setup();
+    render(<TooltipProvider><EnglishSwitch /><RecordLedger data={fixture()} /></TooltipProvider>, 'zh-CN');
+    await user.type(screen.getByRole('searchbox', { name: '搜索记录' }), 'example');
+    await user.click(screen.getByRole('checkbox', { name: '选择 alpha.example' }));
+
+    const blobs: Blob[] = [];
+    Object.defineProperty(URL, 'createObjectURL', { configurable: true, value: vi.fn((blob: Blob) => { blobs.push(blob); return `blob:export-${blobs.length}`; }) });
+    Object.defineProperty(URL, 'revokeObjectURL', { configurable: true, value: vi.fn() });
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+    try {
+      vi.setSystemTime(new Date('2026-12-25T12:00:00Z'));
+      await user.click(screen.getByRole('button', { name: '导出筛选结果（3）' }));
+      await user.click(screen.getByRole('button', { name: 'English' }));
+      expect(screen.getByRole('searchbox', { name: 'Search records' })).toHaveValue('example');
+      expect(screen.getByRole('checkbox', { name: 'Select alpha.example' })).toBeChecked();
+      await user.click(screen.getByRole('button', { name: 'Export filtered (3)' }));
+      expect(blobs).toHaveLength(2);
+      expect(await blobText(blobs[0])).toBe(await blobText(blobs[1]));
+    } finally {
+      vi.useRealTimers();
+      click.mockRestore();
+      delete (URL as unknown as Record<string, unknown>).createObjectURL;
+      delete (URL as unknown as Record<string, unknown>).revokeObjectURL;
+    }
   });
 });
 
