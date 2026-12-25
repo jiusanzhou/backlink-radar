@@ -35,10 +35,10 @@ function PipelineBar({ label, value, total, note }: { label: string; value: numb
 export function Pipeline({ data }: { data: RadarSnapshot }) {
   const candidates = data.candidates;
   return (
-    <section id="pipeline" className="workspace section-space scroll-mt-20">
+    <section id="pipeline" className="workspace section-space scroll-mt-20 border-t border-border">
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-4">
-          <div className="mb-5 flex items-center gap-3"><span className="font-mono text-xs text-primary">/01</span><span className="micro-label">Discovery signal</span></div>
+          <div className="mb-5 flex items-center gap-3"><span className="font-mono text-xs text-primary">/02</span><span className="micro-label">Discovery signal</span></div>
           <h2 className="text-balance text-3xl font-medium leading-[1.08] tracking-[-0.04em] sm:text-4xl">A wide net.<br />A narrow claim.</h2>
           <p className="mt-5 text-pretty text-[15px] leading-7 text-muted-foreground">
             Candidate probes tell us where a submission route might exist. They do not manufacture evidence of a successful submission.
@@ -52,12 +52,12 @@ export function Pipeline({ data }: { data: RadarSnapshot }) {
           <CardContent className="p-6 sm:p-8">
             <div className="mb-8 flex flex-wrap items-end justify-between gap-3 border-b border-border pb-5">
               <div><p className="micro-label">Candidate discovery snapshot</p><p className="mt-2 text-sm text-muted-foreground">One denominator for each probe stage. No inferred submissions.</p></div>
-              <span className="font-mono text-xs text-muted-foreground">{data.candidates.pending} pending</span>
+              <span className="font-mono text-xs text-muted-foreground">{formatNumber(data.candidates.eligible)} eligible · {formatNumber(data.candidates.withheld)} withheld</span>
             </div>
             <div className="space-y-7">
-              <PipelineBar label="Discovered" value={candidates.total} total={candidates.total} note="Hosts currently held in the private candidate queue." />
+              <PipelineBar label="Discovered" value={candidates.total} total={candidates.total} note="Hosts in the latest discovery aggregate, including hosts withheld from the public row-level directory." />
               <PipelineBar label="Reachable" value={candidates.reachable} total={candidates.total} note="probe_status = ok. A live page, not a live backlink." />
-              <PipelineBar label="Submit entry discovered" value={candidates.submit_entry} total={candidates.total} note="A suspected entry was found; submission remains unverified." />
+              <PipelineBar label="Eligible candidates" value={candidates.eligible} total={candidates.total} note="Reachable hosts with a plausible entry. Published as unmeasured rows with no score." />
             </div>
             <div className="mt-8 border-t border-border pt-7">
               <PipelineBar label="AI signal within submit-entry candidates" value={candidates.ai_submit} total={candidates.submit_entry} note="An overlapping attribute of this subset, not a fourth pipeline stage." />

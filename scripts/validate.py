@@ -12,6 +12,8 @@ from __future__ import annotations
 
 import csv
 import datetime
+import json
+import re
 import sys
 from pathlib import Path
 
@@ -20,6 +22,11 @@ from radar_utils import field, host_key, text, valid_host, valid_url
 ROOT = Path(__file__).resolve().parent.parent
 BACKLINKS = ROOT / "data" / "backlinks.csv"
 CANDIDATES = ROOT / "data" / "candidates.csv"
+SUBMIT_FLOWS = ROOT / "data" / "submit-flows"
+FLOW_PLACEHOLDERS = {
+    "{{target.url}}", "{{target.host}}", "{{target.name}}",
+    "{{target.description}}", "{{target.email}}",
+}
 
 BL_COLUMNS = ["score", "host", "target_site", "category", "fee", "login", "status", "rel",
               "submit_url", "verified_date", "evidence_url", "ai_related", "notes"]
@@ -186,6 +193,62 @@ def validate_files(backlinks_path: Path = BACKLINKS, candidates_path: Path = CAN
     return errors
 
 
+def validate_submit_flows(flows_dir: Path = SUBMIT_FLOWS) -> list[str]:
+    errors: list[str] = []
+    if not flows_dir.exists():
+        return errors
+    for path in sorted(flows_dir.glob("*.json")):
+        where = f"submit-flow {path.name}"
+        try:
+            flow = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            errors.append(f"{where}: invalid JSON ({exc})")
+            continue
+        if not isinstance(flow, dict):
+            errors.append(f"{where}: root must be an object")
+            continue
+        host = flow.get("host")
+        if not isinstance(host, str) or not valid_host(host) or host_key(host) != path.stem.lower():
+            errors.append(f"{where}: host must match the filename")
+        if not valid_date(flow.get("measured_on")):
+            errors.append(f"{where}: measured_on must be ISO YYYY-MM-DD")
+        if not valid_url(flow.get("entry")):
+            errors.append(f"{where}: entry must be a valid HTTP(S) URL")
+        form = flow.get("form")
+        if not isinstance(form, list):
+            errors.append(f"{where}: form must be an array")
+            form = []
+        for index, item in enumerate(form):
+            prefix = f"{where} form[{index}]"
+            if not isinstance(item, dict):
+                errors.append(f"{prefix}: must be an object")
+                continue
+            if not text(item.get("field")):
+                errors.append(f"{prefix}: field is required")
+            if item.get("type") not in {"url", "text", "textarea", "email"}:
+                errors.append(f"{prefix}: unsupported type {item.get('type')!r}")
+            if not isinstance(item.get("required"), bool):
+                errors.append(f"{prefix}: required must be boolean")
+            if "limit_chars" in item and (not isinstance(item["limit_chars"], int) or item["limit_chars"] <= 0):
+                errors.append(f"{prefix}: limit_chars must be a positive integer")
+        verification = flow.get("verification")
+        if not isinstance(verification, dict):
+            errors.append(f"{where}: verification must be an object")
+        else:
+            for column in ("email_required", "account_required"):
+                if not isinstance(verification.get(column), bool):
+                    errors.append(f"{where}: verification.{column} must be boolean")
+        if not isinstance(flow.get("captcha"), dict) or not text(flow["captcha"].get("type")):
+            errors.append(f"{where}: captcha.type is required")
+        if not isinstance(flow.get("success"), dict):
+            errors.append(f"{where}: success must be an object")
+        serialized = json.dumps(flow)
+        for placeholder in re.findall(r"\{\{[^{}]+\}\}", serialized):
+            if placeholder not in FLOW_PLACEHOLDERS:
+                errors.append(f"{where}: unsupported placeholder {placeholder}")
+    return errors
+
+
 def _row_count(path: Path) -> int:
     with path.open(newline="", encoding="utf-8") as f:
         return sum(1 for _ in csv.DictReader(f))
@@ -193,6 +256,7 @@ def _row_count(path: Path) -> int:
 
 def main() -> int:
     errors = validate_files()
+    errors.extend(validate_submit_flows())
     if errors:
         print(f"FAILED: {len(errors)} problem(s)")
         for error in errors:

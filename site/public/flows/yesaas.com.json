@@ -1,0 +1,32 @@
+{
+  "host": "yesaas.com",
+  "measured_on": "2026-12-24",
+  "entry": "https://yesaas.com/submit/",
+  "form": [
+    {
+      "field": "website",
+      "type": "url",
+      "required": true,
+      "hint": "input with placeholder 'example.com'",
+      "fill": "{{target.host}}"
+    },
+    {
+      "field": "display_name",
+      "type": "text",
+      "required": false,
+      "fill": "{{target.name}}"
+    },
+    {
+      "field": "description",
+      "type": "textarea",
+      "required": true,
+      "limit_chars": 300,
+      "fill": "{{target.description}}"
+    }
+  ],
+  "captcha": { "type": "none" },
+  "verification": { "email_required": false, "account_required": false },
+  "success": { "redirect_contains": "/website/", "text_contains": "overview" },
+  "evidence_pattern": "https://yesaas.com/website/{{target.host}}/",
+  "notes": "Profile page is published instantly, no account, no email. Outbound link carries rel=noopener only (measured dofollow)."
+}

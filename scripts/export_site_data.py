@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Export the public, deterministic data snapshot used by presentation sites.
+"""Export deterministic public assets for the static backlink-radar site.
 
-Only measured backlink rows and aggregate candidate statistics cross this
-boundary. Candidate hosts and other row-level candidate fields never appear in
-the generated JSON or llms.txt.
+Measured rows and eligible, still-pending candidates are public. Every other
+candidate remains represented only by aggregate counts.
 
     python3 scripts/export_site_data.py
     python3 scripts/export_site_data.py --check
@@ -14,7 +13,9 @@ from __future__ import annotations
 import csv
 import datetime
 import json
+import os
 import sys
+import tempfile
 from pathlib import Path
 from typing import Optional
 
@@ -34,22 +35,25 @@ from score import (
 ROOT = Path(__file__).resolve().parent.parent
 BACKLINKS = ROOT / "data" / "backlinks.csv"
 CANDIDATES = ROOT / "data" / "candidates.csv"
+FLOWS = ROOT / "data" / "submit-flows"
+SKILL = ROOT / "skills" / "backlink-radar" / "SKILL.md"
+PROTOCOL = ROOT / "docs" / "AGENT-PROTOCOL.md"
 DATA_JSON = ROOT / "site" / "data" / "radar.json"
+PUBLIC_JSON = ROOT / "site" / "public" / "backlinks.json"
 LLMS_TXT = ROOT / "site" / "public" / "llms.txt"
+PUBLIC_SKILL = ROOT / "site" / "public" / "skill" / "SKILL.md"
+PUBLIC_PROTOCOL = ROOT / "site" / "public" / "agent-protocol.md"
+PUBLIC_FLOWS = ROOT / "site" / "public" / "flows"
+HOME = "https://backlink.wencai.app"
 
 PUBLIC_ROW_FIELDS = (
-    "host",
-    "target_site",
-    "category",
-    "fee",
-    "login",
-    "status",
-    "rel",
-    "submit_url",
-    "verified_date",
-    "evidence_url",
-    "ai_related",
-    "notes",
+    "host", "target_site", "category", "fee", "login", "status", "rel",
+    "submit_url", "verified_date", "evidence_url", "ai_related", "notes",
+)
+PUBLIC_CANDIDATE_FIELDS = (
+    "host", "added_date", "suggested_category", "suggested_fee",
+    "suggested_login", "probe_status", "probe_http", "probe_title",
+    "ai_signal", "submit_probe", "probed_date",
 )
 
 
@@ -58,9 +62,38 @@ def _read_csv(path: Path) -> list[dict]:
         return list(csv.DictReader(handle))
 
 
-def _latest_date(rows: list[dict], field: str) -> Optional[str]:
-    dates = [row[field] for row in rows if row.get(field)]
-    return max(datetime.date.fromisoformat(value) for value in dates).isoformat() if dates else None
+def _dates(rows: list[dict], column: str) -> list[str]:
+    return [row[column] for row in rows if row.get(column)]
+
+
+def _latest_date(rows: list[dict], column: str) -> Optional[str]:
+    values = _dates(rows, column)
+    return max(datetime.date.fromisoformat(value) for value in values).isoformat() if values else None
+
+
+def _oldest_date(rows: list[dict], column: str) -> Optional[str]:
+    values = _dates(rows, column)
+    return min(datetime.date.fromisoformat(value) for value in values).isoformat() if values else None
+
+
+def eligible_candidate(row: dict) -> bool:
+    return (
+        row.get("status") == "pending"
+        and row.get("probe_status") == "ok"
+        and bool((row.get("submit_probe") or "").strip())
+    )
+
+
+def _flow_hosts(flows_dir: Path) -> set[str]:
+    hosts = set()
+    if not flows_dir.exists():
+        return hosts
+    for path in flows_dir.glob("*.json"):
+        flow = json.loads(path.read_text(encoding="utf-8"))
+        if flow.get("host") != path.stem:
+            raise ValueError(f"submit flow host does not match filename: {path}")
+        hosts.add(path.stem)
+    return hosts
 
 
 def _formula() -> list[dict]:
@@ -74,29 +107,45 @@ def _formula() -> list[dict]:
         ("fee", FEE_POINTS),
     )
     return [
-        {
-            "dimension": dimension,
-            "values": [{"value": value, "points": points} for value, points in values.items()],
-        }
+        {"dimension": dimension, "values": [{"value": value, "points": points} for value, points in values.items()]}
         for dimension, values in dimensions
     ]
 
 
-def build_snapshot(backlinks_path: Optional[Path] = None, candidates_path: Optional[Path] = None) -> dict:
+def build_snapshot(
+    backlinks_path: Optional[Path] = None,
+    candidates_path: Optional[Path] = None,
+    flows_dir: Optional[Path] = None,
+) -> dict:
     source_rows = _read_csv(backlinks_path or BACKLINKS)
+    candidates = _read_csv(candidates_path or CANDIDATES)
+    flow_hosts = _flow_hosts(flows_dir or FLOWS)
+
     records = []
     for source in source_rows:
-        record = {field: source.get(field) or "" for field in PUBLIC_ROW_FIELDS}
+        record = {column: source.get(column) or "" for column in PUBLIC_ROW_FIELDS}
         record["score"] = score_row(source)
+        record["flow_url"] = f"/flows/{record['host']}.json" if record["host"] in flow_hosts else ""
         records.append(record)
     records.sort(key=lambda row: (-row["score"], row["host"]))
 
-    candidates = _read_csv(candidates_path or CANDIDATES)
+    candidate_records = []
+    for source in candidates:
+        if not eligible_candidate(source):
+            continue
+        record = {column: source.get(column) or "" for column in PUBLIC_CANDIDATE_FIELDS}
+        record["flow_url"] = f"/flows/{record['host']}.json" if record["host"] in flow_hosts else ""
+        candidate_records.append(record)
+    candidate_records.sort(key=lambda row: row["host"])
+
+    status_counts = {status: sum(1 for row in candidates if row.get("probe_status") == status)
+                     for status in ("ok", "blocked", "dead", "error")}
+    status_counts["unprobed"] = sum(1 for row in candidates if not row.get("probe_status"))
     total = len(candidates)
-    submit_entry = sum(1 for row in candidates if row.get("submit_probe"))
     snapshot = {
-        "schema_version": 1,
+        "schema_version": 2,
         "records": records,
+        "candidate_records": candidate_records,
         "summary": {
             "total": len(records),
             "live": sum(1 for row in records if row["status"] == "live"),
@@ -106,14 +155,19 @@ def build_snapshot(backlinks_path: Optional[Path] = None, candidates_path: Optio
         },
         "candidates": {
             "total": total,
-            "reachable": sum(1 for row in candidates if row.get("probe_status") == "ok"),
-            "submit_entry": submit_entry,
-            "ai_submit": sum(1 for row in candidates if row.get("submit_probe") and row.get("ai_signal") == "yes"),
+            "probed": sum(1 for row in candidates if row.get("probe_status")),
+            "reachable": status_counts["ok"],
+            "submit_entry": sum(1 for row in candidates if row.get("submit_probe")),
+            "eligible": len(candidate_records),
+            "withheld": total - len(candidate_records),
+            "ai_submit": sum(1 for row in candidate_records if row["ai_signal"] == "yes"),
             "pending": sum(1 for row in candidates if row.get("status") == "pending"),
+            "status_counts": status_counts,
         },
         "snapshots": {
             "measured": _latest_date(source_rows, "verified_date"),
             "candidates": _latest_date(candidates, "probed_date"),
+            "candidates_oldest": _oldest_date(candidates, "probed_date"),
         },
         "formula": _formula(),
         "max_score": MAX_SCORE,
@@ -124,29 +178,64 @@ def build_snapshot(backlinks_path: Optional[Path] = None, candidates_path: Optio
 
 def build_llms(snapshot: dict) -> str:
     summary = snapshot["summary"]
+    candidates = snapshot["candidates"]
     return (
         "# backlink-radar\n\n"
-        "A living, measured database of backlink sites. Every published row comes from a real "
-        "submission: measured fee/login/rel, reproducible scores, weekly drift checks. The "
-        "presentation is a static snapshot; candidate rows remain private and only aggregate "
-        "queue statistics are exported.\n\n"
-        "- Home: https://backlink.wencai.app\n"
+        "Measured backlink observations and eligible submission candidates. Candidate publication "
+        "requires status=pending, probe_status=ok, and a non-empty submit_probe. Eligible candidates "
+        "are unmeasured and unscored; probing is not submission. All other candidates remain aggregate-only.\n\n"
+        f"- Home: {HOME}\n"
+        f"- JSON: {HOME}/backlinks.json\n"
+        f"- Agent protocol: {HOME}/agent-protocol.md\n"
+        f"- Agent Skill: {HOME}/skill/SKILL.md\n"
         f"- Measured rows: {summary['total']} (live: {summary['live']})\n"
-        f"- Candidate queue: {snapshot['candidates']['total']} aggregate-only rows\n"
-        "- Scoring formula: https://backlink.wencai.app/#scoring\n"
+        f"- Eligible candidates: {candidates['eligible']} of {candidates['total']} queue rows\n"
+        f"- Scoring formula: {HOME}/#scoring\n"
     )
 
 
-def build_assets(snapshot: dict) -> dict[Path, str]:
-    return {
-        DATA_JSON: json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n",
+def build_assets(
+    snapshot: dict,
+    skill_path: Optional[Path] = None,
+    protocol_path: Optional[Path] = None,
+    flows_dir: Optional[Path] = None,
+) -> dict[Path, str]:
+    serialized = json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n"
+    assets = {
+        DATA_JSON: serialized,
+        PUBLIC_JSON: serialized,
         LLMS_TXT: build_llms(snapshot),
+        PUBLIC_SKILL: (skill_path or SKILL).read_text(encoding="utf-8"),
+        PUBLIC_PROTOCOL: (protocol_path or PROTOCOL).read_text(encoding="utf-8"),
     }
+    source_flows = flows_dir or FLOWS
+    if source_flows.exists():
+        for path in sorted(source_flows.glob("*.json")):
+            assets[PUBLIC_FLOWS / path.name] = path.read_text(encoding="utf-8")
+    return assets
+
+
+def _write_atomic(path: Path, content: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, prefix=path.name + ".", delete=False) as handle:
+            temporary = handle.name
+            handle.write(content)
+        os.replace(temporary, path)
+        temporary = None
+    finally:
+        if temporary:
+            try:
+                os.unlink(temporary)
+            except FileNotFoundError:
+                pass
 
 
 def main() -> int:
     check_only = "--check" in sys.argv
-    assets = build_assets(build_snapshot())
+    snapshot = build_snapshot()
+    assets = build_assets(snapshot)
 
     if check_only:
         stale = []
@@ -154,17 +243,23 @@ def main() -> int:
             current = path.read_text(encoding="utf-8") if path.exists() else None
             if current != expected:
                 stale.append(path.relative_to(ROOT))
+        for path in sorted(PUBLIC_FLOWS.glob("*.json")):
+            if path not in assets:
+                stale.append(path.relative_to(ROOT))
         if stale:
             for path in stale:
                 print(f"stale or missing: {path}")
             return 1
-        print("OK: public site data matches the CSV files")
+        print("OK: public site data matches the source files")
         return 0
 
     for path, content in assets.items():
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(content, encoding="utf-8")
+        _write_atomic(path, content)
         print(f"generated: {path.relative_to(ROOT)}")
+    for path in sorted(PUBLIC_FLOWS.glob("*.json")):
+        if path not in assets:
+            path.unlink()
+            print(f"removed stale: {path.relative_to(ROOT)}")
     return 0
 
 

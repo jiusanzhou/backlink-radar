@@ -26,13 +26,10 @@ jobs:
         run: python3 scripts/score.py --check
       - name: README table in sync with CSV
         run: python3 scripts/render.py --check
+      - name: Data and submit-flow validation
+        run: python3 scripts/validate.py
       - name: Public presentation data in sync with CSV
         run: python3 scripts/export_site_data.py --check
-      - name: Data validation
-        run: python3 scripts/validate.py
-      - name: JSON submit-flows are valid
-        run: |
-          for f in data/submit-flows/*.json; do python3 -m json.tool "$f" > /dev/null; done
 
   site:
     runs-on: ubuntu-latest

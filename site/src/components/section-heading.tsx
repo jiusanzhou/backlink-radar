@@ -13,7 +13,7 @@ export function SectionHeading({ index, eyebrow, title, description }: SectionHe
         <span className="mt-px text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{eyebrow}</span>
       </div>
       <div className="md:col-span-9">
-        <h2 className="max-w-2xl text-balance text-3xl font-medium leading-[1.08] tracking-[-0.04em] text-foreground sm:text-4xl">{title}</h2>
+        <h2 className="max-w-2xl text-balance text-3xl font-medium leading-[1.08] tracking-[-0.04em] text-foreground sm:text-[32px]">{title}</h2>
         <p className="mt-4 max-w-2xl text-pretty text-[15px] leading-7 text-muted-foreground">{description}</p>
       </div>
     </div>
