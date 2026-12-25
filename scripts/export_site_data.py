@@ -19,6 +19,11 @@ import tempfile
 from pathlib import Path
 from typing import Optional
 
+from candidate_score import (
+    CANDIDATE_MAX_SCORE,
+    CANDIDATE_SCORE_VERSION,
+    assess_candidate,
+)
 from score import (
     AI_POINTS,
     CATEGORY_POINTS,
@@ -53,7 +58,9 @@ PUBLIC_ROW_FIELDS = (
 PUBLIC_CANDIDATE_FIELDS = (
     "host", "added_date", "suggested_category", "suggested_fee",
     "suggested_login", "probe_status", "probe_http", "probe_title",
-    "ai_signal", "submit_probe", "probed_date",
+    "ai_signal", "submit_probe", "probed_date", "submit_http",
+    "submit_title", "submit_lang", "submit_form", "probe_category",
+    "probe_fee", "probe_login",
 )
 
 
@@ -134,6 +141,7 @@ def build_snapshot(
         if not eligible_candidate(source):
             continue
         record = {column: source.get(column) or "" for column in PUBLIC_CANDIDATE_FIELDS}
+        record.update(assess_candidate(source))
         record["flow_url"] = f"/flows/{record['host']}.json" if record["host"] in flow_hosts else ""
         candidate_records.append(record)
     candidate_records.sort(key=lambda row: row["host"])
@@ -143,7 +151,7 @@ def build_snapshot(
     status_counts["unprobed"] = sum(1 for row in candidates if not row.get("probe_status"))
     total = len(candidates)
     snapshot = {
-        "schema_version": 2,
+        "schema_version": 3,
         "records": records,
         "candidate_records": candidate_records,
         "summary": {
@@ -172,6 +180,12 @@ def build_snapshot(
         "formula": _formula(),
         "max_score": MAX_SCORE,
         "tier_threshold": TIER_THRESHOLD,
+        "candidate_formula": [
+            dimension for dimension in _formula()
+            if dimension["dimension"] not in ("status", "rel")
+        ],
+        "candidate_max_score": CANDIDATE_MAX_SCORE,
+        "candidate_score_version": CANDIDATE_SCORE_VERSION,
     }
     return snapshot
 
@@ -183,7 +197,8 @@ def build_llms(snapshot: dict) -> str:
         "# backlink-radar\n\n"
         "Measured backlink observations and eligible submission candidates. Candidate publication "
         "requires status=pending, probe_status=ok, and a non-empty submit_probe. Eligible candidates "
-        "are unmeasured and unscored; probing is not submission. All other candidates remain aggregate-only.\n\n"
+        "are unmeasured; their submission_priority is a probe-based estimate on a separate 65-point scale, "
+        "not evidence of a live backlink. Probing is not submission. All other candidates remain aggregate-only.\n\n"
         f"- Home: {HOME}\n"
         f"- JSON: {HOME}/backlinks.json\n"
         f"- Agent protocol: {HOME}/agent-protocol.md\n"

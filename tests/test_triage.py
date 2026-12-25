@@ -44,7 +44,9 @@ class TriageTests(OfflineTestCase):
         self.assertEqual(triage.ai_signal("AI &amp; Tools", html), "yes")
 
     def run_probe(self, responses, robots=True):
-        with mock.patch.object(triage, "robots_allows", return_value=robots), mock.patch.object(
+        rules = mock.Mock()
+        rules.can_fetch.return_value = robots
+        with mock.patch.object(triage, "robots_rules", return_value=rules), mock.patch.object(
             triage, "fetch", side_effect=responses
         ):
             return triage.probe("example.com")
@@ -80,6 +82,45 @@ class TriageTests(OfflineTestCase):
         dead = self.run_probe([(404, "")])
         self.assertEqual(dead["probe_status"], "dead")
         self.assertTrue(dead["probed_date"])
+
+    def test_submit_page_signals_use_the_existing_response(self):
+        with mock.patch.object(triage, "fetch", side_effect=[
+            (200, '<title>AI Tools Directory</title><a href="/submit">Submit</a>'),
+            (200, '''<html lang="zh-CN"><head><title>Submit to the directory</title>
+                <style>paid submission</style></head><body>Free submission with a featured listing.
+                Verify your email. No registration required.
+                <form><input type="email"><textarea></textarea></form></body></html>'''),
+        ]) as fetch:
+            rules = mock.Mock()
+            rules.can_fetch.return_value = True
+            with mock.patch.object(triage, "robots_rules", return_value=rules):
+                result = triage.probe("example.com")
+        self.assertEqual(fetch.call_count, 2)
+        self.assertEqual(result["submit_http"], "200")
+        self.assertEqual(result["submit_lang"], "zh-cn")
+        self.assertEqual(result["submit_form"], "yes")
+        self.assertEqual(result["probe_category"], "directory")
+        self.assertEqual(result["probe_fee"], "free_upsell")
+        self.assertEqual(result["probe_login"], "email")
+        self.assertEqual(rules.can_fetch.call_args_list, [mock.call(triage.UA, "/"), mock.call(triage.UA, "/submit")])
+
+    def test_page_signals_are_conservative_and_ignore_script_text(self):
+        signals = triage.page_signals("<script>paid submission</script><p>Independent notes</p>")
+        self.assertEqual(signals["probe_fee"], "")
+        self.assertEqual(signals["probe_login"], "")
+        self.assertEqual(signals["probe_category"], "")
+        self.assertEqual(signals["submit_form"], "no")
+        paid = triage.page_signals("Free submission available; paid submission required after review.")
+        self.assertEqual(paid["probe_fee"], "paid")
+
+    def test_submit_entry_network_errors_are_retryable(self):
+        result = self.run_probe([
+            (200, '<title>Directory</title><a href="/submit">Submit</a>'),
+            (500, "temporary"),
+        ])
+        self.assertEqual(result["probe_status"], "error")
+        self.assertEqual(result["submit_http"], "500")
+        self.assertEqual(result["submit_probe"], "")
 
     def test_atomic_save_preserves_original_when_writing_fails(self):
         path = self.path("candidates.csv")

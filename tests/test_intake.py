@@ -81,4 +81,4 @@ class IntakeTests(OfflineTestCase):
         fields = intake.parse_issue_body(ISSUE_BODY)
         row = intake.build_candidate_row(fields, issue_number=7, today=datetime.date(2026, 1, 2))
         self.assertEqual(row["added_date"], "2026-01-02")
-        self.assertEqual(len(row), 15)
+        self.assertEqual(len(row), 22)

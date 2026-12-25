@@ -70,9 +70,21 @@ function FlowLink({ value }: { value: string }) {
   return url ? <ExternalLink url={url}>{t('ledger.measuredFlow')}</ExternalLink> : <span className="flex min-h-11 items-center text-xs text-muted-foreground">{t('ledger.noMeasuredFlow')}</span>;
 }
 
-function NoScore() {
+function CandidatePriority({ record, maxScore }: { record: CandidateRecord; maxScore: number }) {
   const { t } = useI18n();
-  return <span className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-primary/20 bg-background px-2.5 py-1 text-[10px] font-medium text-muted-foreground"><span>{t('ledger.unmeasured')}</span><span aria-hidden="true">·</span><span>{t('ledger.noScore')}</span></span>;
+  const priority = record.submission_priority;
+  return (
+    <div className="flex items-end justify-between gap-3">
+      <div>
+        <p className="micro-label">{t('ledger.candidatePriority')}</p>
+        <p className="mt-1 font-mono leading-none"><strong className="text-2xl font-medium tabular-nums text-primary">{priority.score}</strong><span className="text-xs text-muted-foreground">/{maxScore}</span></p>
+      </div>
+      <div className="text-right">
+        <span className="rounded-full border border-primary/15 px-2 py-1 text-[10px] font-medium text-primary">{t('ledger.unmeasured')}</span>
+        <p className="mt-2 text-[11px] text-muted-foreground">{t('ledger.probeCoverage', { observed: priority.observed, total: priority.total })}</p>
+      </div>
+    </div>
+  );
 }
 
 function MeasuredRow({ record, selected, onSelect, onPrepare, maxScore, threshold }: {
@@ -143,11 +155,12 @@ function MeasuredRow({ record, selected, onSelect, onPrepare, maxScore, threshol
   );
 }
 
-function CandidateRow({ record, selected, onSelect, onPrepare }: {
+function CandidateRow({ record, selected, onSelect, onPrepare, maxScore }: {
   record: CandidateRecord;
   selected: boolean;
   onSelect: (checked: boolean) => void;
   onPrepare: () => void;
+  maxScore: number;
 }) {
   const [open, setOpen] = useState(false);
   const { locale, t } = useI18n();
@@ -164,12 +177,14 @@ function CandidateRow({ record, selected, onSelect, onPrepare }: {
             </div>
           </div>
           <p className="mt-3 font-mono text-[10px] uppercase tracking-wide text-muted-foreground">HTTP {record.probe_http || t('ledger.httpUnrecorded')} · {formatDate(record.probed_date, locale)}</p>
-          <div className="mt-4"><NoScore /></div>
-          <dl className="mt-4 grid grid-cols-3 gap-3 border-y border-border py-4">
-            <Fact label={t('ledger.aiSignal')}>{record.ai_signal === 'yes' ? t('common.yes') : record.ai_signal === 'no' ? t('common.no') : t('common.unknown')}</Fact>
-            <Fact label={t('ledger.fee')}>{record.suggested_fee ? formatLabel(record.suggested_fee, locale) : t('ledger.notSuggested')}</Fact>
-            <Fact label={t('ledger.login')}>{record.suggested_login ? formatLabel(record.suggested_login, locale) : t('ledger.notSuggested')}</Fact>
-          </dl>
+          <div className="mt-4 border-y border-border py-4">
+            <CandidatePriority record={record} maxScore={maxScore} />
+            <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+              <Fact label={t('ledger.aiSignal')}>{record.ai_signal === 'yes' ? t('common.yes') : record.ai_signal === 'no' ? t('ledger.aiNotDetected') : t('common.unknown')}</Fact>
+              <Fact label={t('ledger.fee')}>{record.probe_fee ? formatLabel(record.probe_fee, locale) : t('ledger.pendingSignal')}</Fact>
+              <Fact label={t('ledger.login')}>{record.probe_login ? formatLabel(record.probe_login, locale) : t('ledger.pendingSignal')}</Fact>
+            </dl>
+          </div>
           <div className="mt-4 flex items-center justify-between gap-2">
             <CollapsibleTrigger asChild>
               <Button type="button" variant="ghost" size="sm" className="rounded-md px-2.5 text-xs" aria-label={t(open ? 'ledger.hideDetails' : 'ledger.showDetails', { host: record.host })}>
@@ -181,16 +196,22 @@ function CandidateRow({ record, selected, onSelect, onPrepare }: {
         </div>
         <CollapsibleContent className="collapsible-content">
           <div className="border-t border-primary/10 bg-soft p-5">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-primary/10 pb-3"><div><p className="micro-label text-primary">{t('ledger.candidateReport')}</p><p className="mt-1 text-xs text-muted-foreground">{t('ledger.candidateEvidence')}</p></div><span className="rounded-full border border-primary/15 px-2 py-1 text-[10px] font-medium text-primary">{t('ledger.noScore')}</span></div>
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-primary/10 pb-3"><div><p className="micro-label text-primary">{t('ledger.candidateReport')}</p><p className="mt-1 text-xs text-muted-foreground">{t('ledger.candidateEvidence')}</p></div><span className="rounded-full border border-primary/15 px-2 py-1 font-mono text-[10px] font-medium text-primary">{record.submission_priority.score}/{maxScore}</span></div>
             <dl className="mt-4 grid grid-cols-2 gap-5">
               <Fact label={t('ledger.added')}>{formatDate(record.added_date, locale)}</Fact>
               <Fact label={t('ledger.probed')}>{formatDate(record.probed_date, locale)}</Fact>
               <Fact label={t('ledger.probeStatus')}>{formatLabel(record.probe_status, locale)}</Fact>
-              <Fact label={t('ledger.category')}>{record.suggested_category ? formatLabel(record.suggested_category, locale) : t('ledger.notSuggested')}</Fact>
+              <Fact label={t('ledger.category')}>{record.probe_category ? formatLabel(record.probe_category, locale) : t('ledger.pendingSignal')}</Fact>
+              <Fact label={t('ledger.homepageHttp')}>{record.probe_http || t('ledger.httpUnrecorded')}</Fact>
+              <Fact label={t('ledger.entryHttp')}>{record.submit_http || t('ledger.httpUnrecorded')}</Fact>
+              <Fact label={t('ledger.staticForm')}>{record.submit_form === 'yes' ? t('ledger.formDetected') : record.submit_form === 'no' ? t('ledger.formNotDetected') : t('ledger.pendingSignal')}</Fact>
+              <Fact label={t('ledger.pageLanguage')}>{record.submit_lang || t('ledger.pendingSignal')}</Fact>
+              <Fact label={t('ledger.feeSignal')}>{record.probe_fee ? formatLabel(record.probe_fee, locale) : t('ledger.pendingSignal')}</Fact>
+              <Fact label={t('ledger.loginSignal')}>{record.probe_login ? formatLabel(record.probe_login, locale) : t('ledger.pendingSignal')}</Fact>
             </dl>
-            <div className="mt-5 rounded-[8px] bg-background/75 p-3">
-              <p className="micro-label">{t('ledger.probeTitle')}</p>
-              <p className="mt-1.5 break-words text-xs leading-5 text-muted-foreground">{record.probe_title || t('ledger.noTitle')}</p>
+            <div className="mt-5 grid gap-3 rounded-[8px] bg-background/75 p-3">
+              <div><p className="micro-label">{t('ledger.probeTitle')}</p><p className="mt-1.5 break-words text-xs leading-5 text-muted-foreground">{record.probe_title || t('ledger.noTitle')}</p></div>
+              <div><p className="micro-label">{t('ledger.submitTitle')}</p><p className="mt-1.5 break-words text-xs leading-5 text-muted-foreground">{record.submit_title || t('ledger.pendingSignal')}</p></div>
             </div>
             <div className="flex flex-wrap gap-x-5">
               {record.submit_probe ? <ExternalLink url={record.submit_probe}>{t('ledger.suspectedEntry')}</ExternalLink> : <span className="text-xs text-muted-foreground">{t('ledger.noEntry')}</span>}
@@ -208,13 +229,13 @@ export function RecordLedger({ data }: { data: RadarSnapshot }) {
   const { locale, t } = useI18n();
   const [kind, setKind] = useState<LedgerKind>('candidate');
   const [filters, setFilters] = useState<LedgerFilters>({ ...DEFAULT_LEDGER_FILTERS });
-  const [sort, setSort] = useState<LedgerSort>('host-asc');
+  const [sort, setSort] = useState<LedgerSort>('priority-desc');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set());
   const [promptSelection, setPromptSelection] = useState<PromptSelection | null>(null);
   const promptTrigger = useRef<HTMLElement | null>(null);
   const records: LedgerRecord[] = kind === 'measured' ? data.records : data.candidate_records;
-  const defaultSort: LedgerSort = kind === 'measured' ? 'score-desc' : 'host-asc';
+  const defaultSort: LedgerSort = kind === 'measured' ? 'score-desc' : 'priority-desc';
 
   const filtered = useMemo(() => {
     const matching = kind === 'measured'
@@ -236,7 +257,7 @@ export function RecordLedger({ data }: { data: RadarSnapshot }) {
     const next = value as LedgerKind;
     setKind(next);
     setFilters({ ...DEFAULT_LEDGER_FILTERS });
-    setSort(next === 'measured' ? 'score-desc' : 'host-asc');
+    setSort(next === 'measured' ? 'score-desc' : 'priority-desc');
     setVisibleCount(PAGE_SIZE);
     setSelectedKeys(new Set());
   };
@@ -244,7 +265,6 @@ export function RecordLedger({ data }: { data: RadarSnapshot }) {
     setFilters({ ...DEFAULT_LEDGER_FILTERS });
     setSort(defaultSort);
     setVisibleCount(PAGE_SIZE);
-    setSelectedKeys(new Set());
   };
   const isFiltered = Object.entries(filters).some(([key, value]) => value !== DEFAULT_LEDGER_FILTERS[key as keyof LedgerFilters]) || sort !== defaultSort;
   const selectAll = (checked: boolean) => {
@@ -314,7 +334,7 @@ export function RecordLedger({ data }: { data: RadarSnapshot }) {
             <Select value={sort} onValueChange={(value) => { setSort(value as LedgerSort); setVisibleCount(PAGE_SIZE); }}>
               <SelectTrigger id="sort-records" aria-label={t('ledger.sortAria')} className="w-full rounded-md bg-background text-xs"><SelectValue /></SelectTrigger>
               <SelectContent>
-                {kind === 'measured' ? <SelectItem value="score-desc">{t('ledger.scoreHighLow')}</SelectItem> : null}
+                {kind === 'measured' ? <SelectItem value="score-desc">{t('ledger.scoreHighLow')}</SelectItem> : <SelectItem value="priority-desc">{t('ledger.priorityHighLow')}</SelectItem>}
                 <SelectItem value="host-asc">{t('ledger.hostAsc')}</SelectItem>
                 <SelectItem value="date-desc">{t(kind === 'measured' ? 'ledger.verifiedNewest' : 'ledger.probeNewest')}</SelectItem>
               </SelectContent>
@@ -348,7 +368,7 @@ export function RecordLedger({ data }: { data: RadarSnapshot }) {
         <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{visible.map((record) => {
           const key = rowKey(kind, record);
           const shared = { selected: selectedKeys.has(key), onSelect: (checked: boolean) => setSelectedKeys((current) => { const next = new Set(current); if (checked) next.add(key); else next.delete(key); return next; }), onPrepare: () => { promptTrigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null; setPromptSelection({ kind, record }); } };
-          return <li key={key}>{kind === 'measured' ? <MeasuredRow record={record as MeasuredRecord} {...shared} maxScore={data.max_score} threshold={data.tier_threshold} /> : <CandidateRow record={record as CandidateRecord} {...shared} />}</li>;
+          return <li key={key}>{kind === 'measured' ? <MeasuredRow record={record as MeasuredRecord} {...shared} maxScore={data.max_score} threshold={data.tier_threshold} /> : <CandidateRow record={record as CandidateRecord} {...shared} maxScore={data.candidate_max_score} />}</li>;
         })}</ol>
       ) : (
         <div className="rounded-[12px] border border-dashed border-border bg-card px-6 py-12 text-center">

@@ -1,6 +1,6 @@
 # backlink-radar
 
-Measured backlink observations and eligible submission candidates. Candidate publication requires status=pending, probe_status=ok, and a non-empty submit_probe. Eligible candidates are unmeasured and unscored; probing is not submission. All other candidates remain aggregate-only.
+Measured backlink observations and eligible submission candidates. Candidate publication requires status=pending, probe_status=ok, and a non-empty submit_probe. Eligible candidates are unmeasured; their submission_priority is a probe-based estimate on a separate 65-point scale, not evidence of a live backlink. Probing is not submission. All other candidates remain aggregate-only.
 
 - Home: https://backlink.wencai.app
 - JSON: https://backlink.wencai.app/backlinks.json

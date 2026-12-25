@@ -35,14 +35,15 @@ describe('one-host agent prompt', () => {
     expect(prompt).not.toContain('REMOTE PROSE');
   });
 
-  it('marks candidates unmeasured with no score and excludes remote probe titles', () => {
+  it('marks candidates unmeasured with a separate priority and excludes remote probe titles', () => {
     const record = { ...data.candidate_records[0], probe_title: 'UNTRUSTED REMOTE TITLE', flow_url: '' };
     const prompt = buildAgentPrompt({ kind: 'candidate', record, target });
-    expect(prompt).toContain('candidate (eligible, unmeasured, no score)');
-    expect(prompt).toContain('Candidate semantics: probe evidence only; unmeasured, unscored');
+    expect(prompt).toContain('candidate (eligible, unmeasured, separate probe priority)');
+    expect(prompt).toContain(`Probe priority: ${record.submission_priority.score}/65; dimensions probed: ${record.submission_priority.observed}/${record.submission_priority.total}.`);
+    expect(prompt).toContain('Candidate semantics: probe evidence only; unmeasured and not evidence of a live backlink.');
+    expect(prompt).toContain('not success probability or permission to submit');
     expect(prompt).toContain('None supplied; do not invent form mappings.');
     expect(prompt).not.toContain(record.probe_title);
-    expect(prompt).not.toContain('Score:');
   });
 
   it('rejects unsafe target and submission URLs', () => {
@@ -122,12 +123,13 @@ describe('localized agent prompts', () => {
     const prompt = buildAgentPrompt(input, 'zh-CN');
     const english = buildAgentPrompt(input, 'en');
 
-    expect(prompt).toContain('记录类型: 候选（符合条件、未实测、无评分）');
-    expect(prompt).toContain('候选语义：仅为探测证据；未实测、无评分，也不是有效外链的证据。');
+    expect(prompt).toContain('记录类型: 候选（符合条件、未实测、独立初探优先级）');
+    expect(prompt).toContain(`初探优先级: ${record.submission_priority.score}/65；已探测维度: ${record.submission_priority.observed}/${record.submission_priority.total}。`);
+    expect(prompt).toContain('候选语义：仅为探测证据；未实测，不是有效外链的证据。');
+    expect(prompt).toContain('不是成功概率或提交许可');
     expect(prompt).toContain('实测流程: 未提供；不要编造表单映射。');
     expect(prompt).toContain(`已验证提交入口: ${new URL(record.submit_probe).href}`);
     expect(prompt).not.toContain(record.probe_title);
-    expect(prompt).not.toContain('\n评分:');
     for (const url of [new URL(record.submit_probe).href, new URL(target.url).href]) {
       expect(prompt).toContain(url);
       expect(english).toContain(url);

@@ -33,32 +33,59 @@ export function Scoring({ data }: { data: RadarSnapshot }) {
           </div>
         </div>
 
-        <Card className="self-start lg:col-span-8">
-          <CardContent className="p-0">
-            <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-5 sm:px-7">
-              <div><p className="micro-label">{t('scoring.formula')}</p><p className="mt-2 text-xs text-muted-foreground">{t('scoring.formulaNote')}</p></div>
-              <span className="shrink-0 font-mono text-sm tabular-nums">MAX {data.max_score}</span>
-            </div>
-            <Table>
-              <TableHeader><TableRow className="hover:bg-transparent"><TableHead className="h-11 px-5 text-[11px] uppercase tracking-[0.14em] sm:px-7">{t('scoring.dimension')}</TableHead><TableHead className="h-11 px-5 text-[11px] uppercase tracking-[0.14em] sm:px-7">{t('scoring.values')}</TableHead></TableRow></TableHeader>
-              <TableBody>
-                {data.formula.map((dimension) => (
-                  <TableRow key={dimension.dimension} className="align-top hover:bg-background">
-                    <TableHead scope="row" className="h-auto whitespace-normal px-5 py-4 text-sm font-medium sm:px-7">{formatLabel(dimension.dimension, locale)}</TableHead>
-                    <TableCell className="whitespace-normal px-5 py-4 leading-6 sm:px-7">
-                      <div className="flex flex-wrap gap-x-4 gap-y-1">
-                        {dimension.values.map((item) => <span key={item.value} className="text-xs text-muted-foreground sm:text-sm">{item.value} <strong className="font-mono font-medium tabular-nums text-foreground">+{item.points}</strong></span>)}
-                      </div>
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-            <div className="border-t border-border bg-background px-5 py-4 text-xs leading-5 text-muted-foreground sm:px-7">
-              {firstTierParts.map((part, index) => <Fragment key={index}>{part}{index < firstTierParts.length - 1 && <strong className="font-mono text-foreground">{data.tier_threshold}</strong>}</Fragment>)}
-            </div>
-          </CardContent>
-        </Card>
+        <div className="self-start space-y-6 lg:col-span-8">
+          <Card>
+            <CardContent className="p-0">
+              <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-5 sm:px-7">
+                <div><p className="micro-label">{t('scoring.formula')}</p><p className="mt-2 text-xs text-muted-foreground">{t('scoring.formulaNote')}</p></div>
+                <span className="shrink-0 font-mono text-sm tabular-nums">MAX {data.max_score}</span>
+              </div>
+              <Table>
+                <TableHeader><TableRow className="hover:bg-transparent"><TableHead className="h-11 px-5 text-[11px] uppercase tracking-[0.14em] sm:px-7">{t('scoring.dimension')}</TableHead><TableHead className="h-11 px-5 text-[11px] uppercase tracking-[0.14em] sm:px-7">{t('scoring.values')}</TableHead></TableRow></TableHeader>
+                <TableBody>
+                  {data.formula.map((dimension) => (
+                    <TableRow key={dimension.dimension} className="align-top hover:bg-background">
+                      <TableHead scope="row" className="h-auto whitespace-normal px-5 py-4 text-sm font-medium sm:px-7">{formatLabel(dimension.dimension, locale)}</TableHead>
+                      <TableCell className="whitespace-normal px-5 py-4 leading-6 sm:px-7">
+                        <div className="flex flex-wrap gap-x-4 gap-y-1">
+                          {dimension.values.map((item) => <span key={item.value} className="text-xs text-muted-foreground sm:text-sm">{item.value} <strong className="font-mono font-medium tabular-nums text-foreground">+{item.points}</strong></span>)}
+                        </div>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+              <div className="border-t border-border bg-background px-5 py-4 text-xs leading-5 text-muted-foreground sm:px-7">
+                {firstTierParts.map((part, index) => <Fragment key={index}>{part}{index < firstTierParts.length - 1 && <strong className="font-mono text-foreground">{data.tier_threshold}</strong>}</Fragment>)}
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardContent className="p-0">
+              <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-5 sm:px-7">
+                <div><p className="micro-label">{t('scoring.candidateFormula')}</p><p className="mt-2 text-xs text-muted-foreground">{t('scoring.candidateFormulaNote')}</p></div>
+                <span className="shrink-0 font-mono text-sm tabular-nums">MAX {data.candidate_max_score}</span>
+              </div>
+              <Table>
+                <TableHeader><TableRow className="hover:bg-transparent"><TableHead className="h-11 px-5 text-[11px] uppercase tracking-[0.14em] sm:px-7">{t('scoring.dimension')}</TableHead><TableHead className="h-11 px-5 text-[11px] uppercase tracking-[0.14em] sm:px-7">{t('scoring.values')}</TableHead></TableRow></TableHeader>
+                <TableBody>
+                  {data.candidate_formula.map((dimension) => (
+                    <TableRow key={dimension.dimension} className="align-top hover:bg-background">
+                      <TableHead scope="row" className="h-auto whitespace-normal px-5 py-4 text-sm font-medium sm:px-7">{formatLabel(dimension.dimension, locale)}</TableHead>
+                      <TableCell className="whitespace-normal px-5 py-4 leading-6 sm:px-7">
+                        <div className="flex flex-wrap gap-x-4 gap-y-1">
+                          {dimension.values.map((item) => <span key={item.value} className="text-xs text-muted-foreground sm:text-sm">{item.value} <strong className="font-mono font-medium tabular-nums text-foreground">+{item.points}</strong></span>)}
+                        </div>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+              <div className="border-t border-border bg-background px-5 py-4 text-xs leading-5 text-muted-foreground sm:px-7">{t('scoring.candidateFormulaFoot')}</div>
+            </CardContent>
+          </Card>
+        </div>
       </div>
     </section>
   );

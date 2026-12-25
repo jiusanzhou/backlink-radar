@@ -27,7 +27,7 @@ class ExportSiteDataTests(OfflineTestCase):
             candidate_row(host="review.example", probe_status="ok", probe_http="200", probed_date="2026-12-22"),
         ])
         snapshot = exporter.build_snapshot(backlinks, candidates)
-        self.assertEqual(snapshot["schema_version"], 2)
+        self.assertEqual(snapshot["schema_version"], 3)
         self.assertEqual([row["host"] for row in snapshot["records"]], ["alpha.example", "zeta.example"])
         self.assertEqual([row["score"] for row in snapshot["records"]], [110, 65])
         self.assertEqual([row["host"] for row in snapshot["candidate_records"]], ["reachable.example"])
@@ -41,6 +41,27 @@ class ExportSiteDataTests(OfflineTestCase):
         self.assertEqual(snapshot["max_score"], 110)
         self.assertEqual(snapshot["tier_threshold"], 60)
         self.assertEqual(len(snapshot["formula"]), 7)
+        self.assertEqual(len(snapshot["candidate_formula"]), 5)
+        self.assertEqual(snapshot["candidate_max_score"], 65)
+        self.assertEqual(snapshot["candidate_score_version"], "candidate-priority:v1")
+        self.assertEqual(snapshot["candidate_records"][0]["submission_priority"], {"score": 22, "observed": 2, "total": 5})
+        self.assertNotIn("score", {key: value for key, value in snapshot["candidate_records"][0].items() if key != "submission_priority"})
+
+    def test_candidate_priority_uses_probe_fields_not_suggestions(self):
+        candidates = self.candidates([candidate_row(
+            host="signals.example", probe_status="ok", probe_http="200",
+            submit_probe="https://signals.example/submit", probed_date="2026-12-24",
+            suggested_category="launch", suggested_fee="free", suggested_login="none",
+            probe_title="General notes", submit_title="Submit your tool", submit_http="200",
+            submit_lang="en", submit_form="yes", probe_category="directory",
+            probe_fee="paid", probe_login="account", ai_signal="no",
+        )])
+        snapshot = exporter.build_snapshot(self.backlinks([]), candidates)
+        row = snapshot["candidate_records"][0]
+        self.assertEqual(row["submission_priority"], {"score": 30, "observed": 5, "total": 5})
+        self.assertEqual(row["suggested_category"], "launch")
+        self.assertEqual(row["probe_category"], "directory")
+        self.assertEqual(row["submit_form"], "yes")
 
     def test_empty_inputs_have_no_dates_or_division_inputs(self):
         snapshot = exporter.build_snapshot(self.backlinks([]), self.candidates([]))

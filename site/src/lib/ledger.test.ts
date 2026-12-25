@@ -26,10 +26,11 @@ function blobText(blob: Blob) {
 describe('ledger filtering and sorting', () => {
   it('searches candidate host, title and category and combines attributes', () => {
     const records: CandidateRecord[] = [
-      { ...data.candidate_records[0], host: 'alpha.example', suggested_category: 'launch', probe_title: 'AI Launch List', ai_signal: 'yes' },
-      { ...data.candidate_records[1], host: 'beta.example', suggested_category: 'directory', probe_title: 'General List', ai_signal: 'no' },
+      { ...data.candidate_records[0], host: 'alpha.example', probe_category: 'launch', probe_title: 'AI Launch List', submit_title: 'Submit your launch', ai_signal: 'yes' },
+      { ...data.candidate_records[1], host: 'beta.example', probe_category: 'directory', probe_title: 'General List', ai_signal: 'no' },
     ];
     expect(filterCandidateRecords(records, { ...DEFAULT_LEDGER_FILTERS, query: 'launch list', ai: 'yes' }).map((row) => row.host)).toEqual(['alpha.example']);
+    expect(filterCandidateRecords(records, { ...DEFAULT_LEDGER_FILTERS, query: 'submit your launch' }).map((row) => row.host)).toEqual(['alpha.example']);
     expect(filterCandidateRecords(records, { ...DEFAULT_LEDGER_FILTERS, query: 'directory' }).map((row) => row.host)).toEqual(['beta.example']);
   });
 
@@ -41,14 +42,16 @@ describe('ledger filtering and sorting', () => {
     expect(sortLedgerRecords([a, b], 'measured', 'score-desc')).toEqual([a, b]);
   });
 
-  it('sorts candidates by host or probe date without mutating input', () => {
+  it('sorts candidates by priority, coverage, host or probe date without mutating input', () => {
     const records = [
-      { ...data.candidate_records[0], host: 'z.example', probed_date: '2026-01-01' },
-      { ...data.candidate_records[1], host: 'a.example', probed_date: '2026-01-02' },
+      { ...data.candidate_records[0], host: 'z.example', probed_date: '2026-01-01', submission_priority: { score: 30, observed: 2, total: 5 } },
+      { ...data.candidate_records[1], host: 'a.example', probed_date: '2026-01-02', submission_priority: { score: 30, observed: 4, total: 5 } },
+      { ...data.candidate_records[2], host: 'm.example', probed_date: '2026-01-03', submission_priority: { score: 55, observed: 5, total: 5 } },
     ];
-    expect(sortLedgerRecords(records, 'candidate', 'host-asc').map((row) => row.host)).toEqual(['a.example', 'z.example']);
-    expect(sortLedgerRecords(records, 'candidate', 'date-desc').map((row) => row.host)).toEqual(['a.example', 'z.example']);
-    expect(records.map((row) => row.host)).toEqual(['z.example', 'a.example']);
+    expect(sortLedgerRecords(records, 'candidate', 'priority-desc').map((row) => row.host)).toEqual(['m.example', 'a.example', 'z.example']);
+    expect(sortLedgerRecords(records, 'candidate', 'host-asc').map((row) => row.host)).toEqual(['a.example', 'm.example', 'z.example']);
+    expect(sortLedgerRecords(records, 'candidate', 'date-desc').map((row) => row.host)).toEqual(['m.example', 'a.example', 'z.example']);
+    expect(records.map((row) => row.host)).toEqual(['z.example', 'a.example', 'm.example']);
   });
 });
 
@@ -58,13 +61,14 @@ describe('ledger exports', () => {
     const filters = { ...DEFAULT_LEDGER_FILTERS, query: 'ai', ai: 'yes' };
     const records = [data.candidate_records[0]];
     const result = buildLedgerExport({ kind: 'candidate', records, filters, exportedAt });
-    expect(result).toEqual({ schema_version: 2, kind: 'candidate', filters, exported_at: '2026-12-25T10:20:30.000Z', count: 1, records });
+    expect(result).toEqual({ schema_version: 3, kind: 'candidate', filters, exported_at: '2026-12-25T10:20:30.000Z', count: 1, records });
     expect(result.filters).not.toBe(filters);
     const blob = createLedgerExportBlob({ kind: 'candidate', records, filters, exportedAt });
     expect(blob.type).toBe('application/json;charset=utf-8');
     expect(JSON.parse(await blobText(blob))).toEqual(result);
     expect(ledgerExportFilename('candidate', exportedAt)).toBe('backlink-radar-candidate-2026-12-25.json');
-    expect(JSON.stringify(result)).not.toContain('score');
+    expect(result.records[0]).not.toHaveProperty('score');
+    expect(result.records[0]).toHaveProperty('submission_priority');
   });
 
   it('uses a dated download filename and revokes the object URL', () => {

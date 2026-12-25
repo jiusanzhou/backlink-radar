@@ -15,6 +15,12 @@ export type MeasuredRecord = {
   flow_url: string;
 };
 
+export type SubmissionPriority = {
+  score: number;
+  observed: number;
+  total: number;
+};
+
 export type CandidateRecord = {
   host: string;
   added_date: string;
@@ -27,6 +33,14 @@ export type CandidateRecord = {
   ai_signal: string;
   submit_probe: string;
   probed_date: string;
+  submit_http: string;
+  submit_title: string;
+  submit_lang: string;
+  submit_form: string;
+  probe_category: string;
+  probe_fee: string;
+  probe_login: string;
+  submission_priority: SubmissionPriority;
   flow_url: string;
 };
 
@@ -65,4 +79,7 @@ export type RadarSnapshot = {
   formula: FormulaDimension[];
   max_score: number;
   tier_threshold: number;
+  candidate_formula: FormulaDimension[];
+  candidate_max_score: number;
+  candidate_score_version: string;
 };

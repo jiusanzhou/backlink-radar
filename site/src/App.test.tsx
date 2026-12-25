@@ -64,7 +64,9 @@ describe('Chinese-first localization', () => {
     expect(document.title).toBe('backlink-radar — 有证据的外链候选目录');
     expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toContain('外链候选');
     expect(screen.getByRole('radio', { name: `有效候选，${data.candidate_records.length} 条` })).toHaveAttribute('data-state', 'on');
-    expect(screen.getAllByText('无评分').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('初探优先级').length).toBeGreaterThan(0);
+    expect(screen.getByText('候选初探优先级')).toBeInTheDocument();
+    expect(screen.getByText('MAX 65')).toBeInTheDocument();
 
     await user.selectOptions(screen.getByRole('combobox', { name: '界面语言' }), 'en');
     expect(document.documentElement.lang).toBe('en');

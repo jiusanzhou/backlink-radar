@@ -19,6 +19,13 @@ Results are written back into data/candidates.csv columns:
     ai_signal      yes/no/"" (title/meta keywords heuristic)
     submit_probe   absolute URL of a likely submission entry
     probed_date    date of the completed attempt
+    submit_http    final HTTP status from the submission-entry fetch
+    submit_title   <title> text from the entry, trimmed to 120 chars
+    submit_lang    normalized html lang token from the entry
+    submit_form    yes/no/"" for a static form in the fetched HTML
+    probe_category explicit directory/launch/profile/comment text signal
+    probe_fee      free/free_upsell/paid text signal, or "" when unknown
+    probe_login    none/email/account text/form signal, or "" when unknown
 
 Resumable: rows with a non-empty probed_date are skipped by default.
 Use --retry-errors for dated failures or --refresh-all for a complete refresh.
@@ -44,10 +51,12 @@ import stat
 import tempfile
 import time
 from html import unescape
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib import robotparser
 from urllib.parse import urldefrag, urljoin, urlsplit
 
+from candidate_score import infer_category
 from radar_utils import field, host_key, url_hostname, valid_url
 from safe_fetch import fetch as bounded_fetch
 
@@ -64,6 +73,39 @@ SUBMIT_HINTS = re.compile(
     re.I,
 )
 AI_HINTS = re.compile(r"\b(ai|artificial intelligence|agent|agents|gpt|llm|chatbot|machine learning)\b", re.I)
+ACCOUNT_HINTS = re.compile(
+    r"(sign|log) ?in to (submit|continue)|create (an )?account to|"
+    r"(?<!no )(?:account|registration) required|需要.{0,8}(账号|账户)|注册后.{0,8}提交|登录后.{0,8}提交",
+    re.I,
+)
+EMAIL_HINTS = re.compile(
+    r"(verify|confirm) your email|email (verification|confirmation) required|邮箱验证|验证.{0,8}邮箱",
+    re.I,
+)
+NO_ACCOUNT_HINTS = re.compile(
+    r"no (registration|account|sign[- ]?up)( is)? required|"
+    r"without (registration|creating an account)|免注册|无需.{0,8}(账号|账户|登录)",
+    re.I,
+)
+PAID_HINTS = re.compile(
+    r"paid (submission|listing)|submission (fee|cost)|payment required|pay to submit|"
+    r"paid only|requires payment|付费提交|支付.{0,8}提交",
+    re.I,
+)
+FREE_HINTS = re.compile(
+    r"free (submission|listing)|submit( your [a-z]+)? for free|free to submit|免费提交",
+    re.I,
+)
+UPSELL_HINTS = re.compile(
+    r"featured (listing|submission)|promoted listing|premium (listing|plan)|"
+    r"paid (upgrade|promotion)|推广|置顶",
+    re.I,
+)
+PROBE_FIELDS = (
+    "probe_status", "probe_http", "probe_title", "ai_signal", "submit_probe", "probed_date",
+    "submit_http", "submit_title", "submit_lang", "submit_form",
+    "probe_category", "probe_fee", "probe_login",
+)
 
 
 def fetch(url: str) -> tuple[int, str]:
@@ -71,15 +113,89 @@ def fetch(url: str) -> tuple[int, str]:
     return bounded_fetch(url, UA)
 
 
-def robots_allows(host: str, path: str = "/") -> bool:
-    """Fetch robots.txt with a hard timeout (robotparser.read() has none)."""
+class SubmissionPageParser(HTMLParser):
+    """Collect bounded structural signals without executing page content."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.lang = ""
+        self.has_form = False
+        self.has_password = False
+        self._form_depth = 0
+        self._ignored_depth = 0
+        self._text = []
+        self._text_length = 0
+
+    def handle_starttag(self, tag, attrs):
+        attributes = dict(attrs)
+        if tag == "html" and not self.lang:
+            self.lang = attributes.get("lang", "").strip().lower()[:35]
+        if tag in ("script", "style"):
+            self._ignored_depth += 1
+        if tag == "form":
+            self.has_form = True
+            self._form_depth += 1
+        if tag == "input" and self._form_depth and attributes.get("type", "").lower() == "password":
+            self.has_password = True
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style") and self._ignored_depth:
+            self._ignored_depth -= 1
+        if tag == "form" and self._form_depth:
+            self._form_depth -= 1
+
+    def handle_data(self, data):
+        if not self._ignored_depth and self._text_length < 100000:
+            self._text.append(data)
+            self._text_length += len(data)
+
+    def visible_text(self) -> str:
+        return re.sub(r"\s+", " ", " ".join(self._text)).strip()[:100000]
+
+
+def page_signals(html: str, homepage_title: str = "") -> dict:
+    parser = SubmissionPageParser()
+    parser.feed(html)
+    parser.close()
+    title = extract_title(html)
+    text = parser.visible_text()
+    account = parser.has_password or bool(ACCOUNT_HINTS.search(text))
+    email = bool(EMAIL_HINTS.search(text))
+    no_account = bool(NO_ACCOUNT_HINTS.search(text))
+    login = "account" if account else "email" if email else "none" if no_account else ""
+
+    paid = bool(PAID_HINTS.search(text))
+    free = bool(FREE_HINTS.search(text))
+    upsell = bool(UPSELL_HINTS.search(text))
+    fee = "paid" if paid else "free_upsell" if free and upsell else "free" if free else ""
+    lang = parser.lang if re.fullmatch(r"[a-z0-9-]{1,35}", parser.lang) else ""
+    return {
+        "submit_title": title,
+        "submit_lang": lang,
+        "submit_form": "yes" if parser.has_form else "no" if html.strip() else "",
+        "probe_category": infer_category(homepage_title, title),
+        "probe_fee": fee,
+        "probe_login": login,
+    }
+
+
+def robots_rules(host: str):
+    """Fetch robots.txt once with a hard timeout (robotparser.read() has none)."""
     status, body = fetch(f"https://{host}/robots.txt")
     if status != 200 or not body:
+        return None
+    parser = robotparser.RobotFileParser()
+    parser.parse(body.splitlines())
+    return parser
+
+
+def robots_allows(host: str, path: str = "/", rules=None) -> bool:
+    if rules is None:
+        rules = robots_rules(host)
+    if rules is None:
         return True  # no/broken robots.txt -> default allow
-    rp = robotparser.RobotFileParser()
-    rp.parse(body.splitlines())
     try:
-        return rp.can_fetch(UA, path)
+        return rules.can_fetch(UA, path)
     except Exception:
         return True
 
@@ -136,6 +252,8 @@ def probe(host: str) -> dict:
     out = {
         "probe_status": "error", "probe_http": "", "probe_title": "",
         "ai_signal": "", "submit_probe": "", "probed_date": "",
+        "submit_http": "", "submit_title": "", "submit_lang": "", "submit_form": "",
+        "probe_category": "", "probe_fee": "", "probe_login": "",
     }
     today = datetime.date.today().isoformat()
 
@@ -144,7 +262,8 @@ def probe(host: str) -> dict:
         out["probed_date"] = today
         return out
 
-    if not robots_allows(host, "/"):
+    rules = robots_rules(host)
+    if not robots_allows(host, "/", rules):
         return complete("blocked")
 
     base = f"https://{host}/"
@@ -167,8 +286,19 @@ def probe(host: str) -> dict:
 
     link = find_submit_link(html, base)
     if link:
-        submit_status, _ = fetch(link)
-        out["submit_probe"] = link if submit_status and submit_status < 400 else ""
+        parsed = urlsplit(link)
+        entry_path = parsed.path or "/"
+        if parsed.query:
+            entry_path += f"?{parsed.query}"
+        if not robots_allows(host, entry_path, rules):
+            return complete("ok")
+        submit_status, submit_html = fetch(link)
+        out["submit_http"] = str(submit_status)
+        if submit_status in (408, 429) or submit_status >= 500 or submit_status == 0:
+            return complete("error")
+        if submit_status and submit_status < 400:
+            out["submit_probe"] = link
+            out.update(page_signals(submit_html, out["probe_title"]))
     return complete("ok")
 
 
@@ -221,7 +351,7 @@ def main() -> int:
         fieldnames = reader.fieldnames or []
         rows = list(reader)
 
-    for column in ("probe_status", "probe_http", "probe_title", "ai_signal", "submit_probe", "probed_date"):
+    for column in PROBE_FIELDS:
         if column not in fieldnames:
             fieldnames.append(column)
 

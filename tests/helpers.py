@@ -94,6 +94,13 @@ def candidate_row(**overrides):
         "ai_signal": "",
         "submit_probe": "",
         "probed_date": "",
+        "submit_http": "",
+        "submit_title": "",
+        "submit_lang": "",
+        "submit_form": "",
+        "probe_category": "",
+        "probe_fee": "",
+        "probe_login": "",
     }
     row.update(overrides)
     return row

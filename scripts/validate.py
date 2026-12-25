@@ -34,7 +34,8 @@ BL_COLUMNS = ["score", "host", "target_site", "category", "fee", "login", "statu
 CAND_COLUMNS = ["host", "source", "added_date", "status", "suggested_category",
                 "suggested_submit_url", "suggested_fee", "suggested_login", "notes",
                 "probe_status", "probe_http", "probe_title", "ai_signal",
-                "submit_probe", "probed_date"]
+                "submit_probe", "probed_date", "submit_http", "submit_title",
+                "submit_lang", "submit_form", "probe_category", "probe_fee", "probe_login"]
 
 ENUMS = {
     "category": {"launch", "directory", "profile", "comment"},
@@ -51,6 +52,10 @@ CAND_ENUMS = {
     "suggested_fee": ENUMS["fee"] | {""},
     "suggested_login": ENUMS["login"] | {""},
     "ai_signal": {"yes", "no", ""},
+    "submit_form": {"yes", "no", ""},
+    "probe_category": ENUMS["category"] | {""},
+    "probe_fee": ENUMS["fee"] | {""},
+    "probe_login": ENUMS["login"] | {""},
 }
 
 
@@ -156,6 +161,12 @@ def check_rows(path: Path, columns: list[str], enums: dict, label: str, errors: 
                 probe_http = field(row, "probe_http")
                 if probe_http and not _valid_probe_http(probe_http, probe_status):
                     errors.append(f"{where}: probe_http={probe_http!r} is invalid for probe_status={probe_status!r}")
+                submit_http = field(row, "submit_http")
+                if submit_http and not _valid_probe_http(submit_http, probe_status):
+                    errors.append(f"{where}: submit_http={submit_http!r} is invalid for probe_status={probe_status!r}")
+                submit_lang = field(row, "submit_lang")
+                if submit_lang and not re.fullmatch(r"[a-z0-9-]{1,35}", submit_lang):
+                    errors.append(f"{where}: submit_lang={submit_lang!r} is invalid")
     return hosts
 
 

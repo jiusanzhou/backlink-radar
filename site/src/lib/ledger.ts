@@ -20,7 +20,7 @@ export const DEFAULT_LEDGER_FILTERS: LedgerFilters = {
   status: 'all',
 };
 
-export type LedgerSort = 'score-desc' | 'host-asc' | 'date-desc';
+export type LedgerSort = 'score-desc' | 'priority-desc' | 'host-asc' | 'date-desc';
 
 function text(value: unknown) {
   return String(value ?? '').trim().toLocaleLowerCase();
@@ -52,10 +52,10 @@ export function filterMeasuredRecords(records: MeasuredRecord[], filters: Ledger
 
 export function filterCandidateRecords(records: CandidateRecord[], filters: LedgerFilters) {
   return records.filter((record) =>
-    matchesQuery([record.host, record.probe_title, record.suggested_category], filters.query)
-    && matchesChoice(record.suggested_category, filters.category)
-    && matchesChoice(record.suggested_fee, filters.fee)
-    && matchesChoice(record.suggested_login, filters.login)
+    matchesQuery([record.host, record.probe_title, record.submit_title, record.probe_category], filters.query)
+    && matchesChoice(record.probe_category, filters.category)
+    && matchesChoice(record.probe_fee, filters.fee)
+    && matchesChoice(record.probe_login, filters.login)
     && matchesAi(record.ai_signal, filters.ai),
   );
 }
@@ -83,6 +83,10 @@ export function sortLedgerRecords<T extends LedgerRecord>(records: T[], kind: Le
         const aDate = kind === 'measured' ? (a.record as MeasuredRecord).verified_date : (a.record as CandidateRecord).probed_date;
         const bDate = kind === 'measured' ? (b.record as MeasuredRecord).verified_date : (b.record as CandidateRecord).probed_date;
         difference = compareText(bDate, aDate) || compareText(a.record.host, b.record.host);
+      } else if (sort === 'priority-desc' && kind === 'candidate') {
+        const aPriority = (a.record as CandidateRecord).submission_priority;
+        const bPriority = (b.record as CandidateRecord).submission_priority;
+        difference = bPriority.score - aPriority.score || bPriority.observed - aPriority.observed || compareText(a.record.host, b.record.host);
       } else if (kind === 'measured') {
         difference = (b.record as MeasuredRecord).score - (a.record as MeasuredRecord).score || compareText(a.record.host, b.record.host);
       } else {
@@ -96,9 +100,9 @@ export function sortLedgerRecords<T extends LedgerRecord>(records: T[], kind: Le
 export function uniqueFilterValues(records: LedgerRecord[], field: 'category' | 'fee' | 'login') {
   const values = records.map((record) => {
     if ('suggested_category' in record) {
-      if (field === 'category') return record.suggested_category;
-      if (field === 'fee') return record.suggested_fee;
-      return record.suggested_login;
+      if (field === 'category') return record.probe_category;
+      if (field === 'fee') return record.probe_fee;
+      return record.probe_login;
     }
     return record[field];
   });
@@ -106,7 +110,7 @@ export function uniqueFilterValues(records: LedgerRecord[], field: 'category' | 
 }
 
 export type LedgerExport = {
-  schema_version: 2;
+  schema_version: 3;
   kind: LedgerKind;
   filters: LedgerFilters;
   exported_at: string;
@@ -126,7 +130,7 @@ export function buildLedgerExport<T extends LedgerRecord>({
   exportedAt?: Date;
 }): LedgerExport {
   return {
-    schema_version: 2,
+    schema_version: 3,
     kind,
     filters: { ...filters },
     exported_at: exportedAt.toISOString(),

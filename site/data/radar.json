@@ -1,5 +1,5 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "records": [
     {
       "host": "yesaas.com",
@@ -95,6 +95,18 @@
       "ai_signal": "no",
       "submit_probe": "https://247webdirectory.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -109,6 +121,18 @@
       "ai_signal": "no",
       "submit_probe": "https://9sites.net/addurl.php",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -123,6 +147,18 @@
       "ai_signal": "no",
       "submit_probe": "https://ababtools.com/?plugin=emtools&view=submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -137,6 +173,18 @@
       "ai_signal": "no",
       "submit_probe": "https://activesearchresults.com/addwebsite.php",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -151,6 +199,18 @@
       "ai_signal": "no",
       "submit_probe": "https://add-page.com/siteadd/add_0_0.php",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -165,6 +225,18 @@
       "ai_signal": "no",
       "submit_probe": "https://www.admyurl.com/addurl.php",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -179,6 +251,18 @@
       "ai_signal": "no",
       "submit_probe": "https://advancedseodirectory.com/submit.php",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -193,6 +277,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://agentlaunch.tools/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -207,6 +303,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://ahlanai.com/suggest-tool",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -221,6 +329,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://www.ai-appreview.com/submit-your-listing/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -235,6 +355,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://ai-tool.ai/submit-tool",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -249,6 +381,18 @@
       "ai_signal": "no",
       "submit_probe": "https://ai.dreamthere.cn/site/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -263,6 +407,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://aiagentideas.ai/submit/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -277,6 +433,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://aiagentji.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -291,6 +459,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://aiagentsinfo.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -305,6 +485,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://aiappdrop.com/submit/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -319,6 +511,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://aibesttools.org/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -333,6 +537,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://aibloggenerators.com/submit/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -347,6 +563,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://aibookmarks.net/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -361,6 +589,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://aicompare.to/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -375,6 +615,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://aicpb.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -389,6 +641,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://aiforcreativ.es/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -403,6 +667,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://aiforme.wiki/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -417,6 +693,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://aigearbase.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -431,6 +719,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://aigenerator.tools/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -445,6 +745,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://aimadeeasy.app/submit-tool/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -459,6 +771,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://aimarketly.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -473,6 +797,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://ainavdir.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -487,6 +823,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://ainavhub.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -501,6 +849,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://aipikr.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -515,6 +875,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://aisaasradar.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -529,6 +901,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://aisearcher.net/submit.html",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -543,6 +927,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://aiso.blog/submit-ai-tool/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -557,6 +953,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://aisoftalt.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -571,6 +979,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://aisuperpower.cc/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -585,6 +1005,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://aitoolbee.com/submit/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -599,6 +1031,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://aitoolboard.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -613,6 +1057,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://aitoolfinder.org/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -627,6 +1083,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://aitoolfor.org/submit/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -641,6 +1109,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://aitoolindex.io/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -655,6 +1135,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://aitoolpodium.com/submit/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -669,6 +1161,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://www.aitools-directory.com/submit-your-ai-tool-get-listed-on-ai-tools-directory/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -683,6 +1187,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://aitools.sh/submit-a-tool/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -697,6 +1213,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://aitoolsa.com/submit-a-tool/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -711,6 +1239,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://aitoolsclub.com/lovable/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -725,6 +1265,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://aitoolsdirectory.com/submit-tool",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -739,6 +1291,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://aitoolsdirectory.site/submit.html",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -753,6 +1317,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://aitoolshotlist.com/submit-a-tool/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -767,6 +1343,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://aitoolslist.io/submit-ai-tool/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -781,6 +1369,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://aitoolsmagic.com/submit-tool",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -795,6 +1395,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://aitoolsmarketer.com/submit/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -809,6 +1421,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://aitoolsup.com/submit-tool/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -823,6 +1447,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://aitoolsxplorer.in/submit-tool",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -837,6 +1473,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://aitrally.com/submit/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -851,6 +1499,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://aiworkflowcenter.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -865,6 +1525,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://aixplore.in/submit-tool",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -879,6 +1551,18 @@
       "ai_signal": "no",
       "submit_probe": "https://alivelink.org/submit.php",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -893,6 +1577,18 @@
       "ai_signal": "no",
       "submit_probe": "https://alivelinks.org/submit.php",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -907,6 +1603,18 @@
       "ai_signal": "no",
       "submit_probe": "https://alphadigits.com/submit-app-for-review/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -921,6 +1629,18 @@
       "ai_signal": "no",
       "submit_probe": "https://alternatives.tools/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -935,6 +1655,18 @@
       "ai_signal": "no",
       "submit_probe": "https://anoox.com/add_for_indexing_free.php",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -949,6 +1681,18 @@
       "ai_signal": "no",
       "submit_probe": "https://appinquirer.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -963,6 +1707,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://appliedai.tools/submit-ai-tool/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -977,6 +1733,18 @@
       "ai_signal": "no",
       "submit_probe": "https://apprater.net/add",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -991,6 +1759,18 @@
       "ai_signal": "no",
       "submit_probe": "https://aweblist.org/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1005,6 +1785,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://azn8.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1019,6 +1811,18 @@
       "ai_signal": "no",
       "submit_probe": "https://berkeleyfictionreview.org/submit/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1033,6 +1837,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://best-ai-tools.org/submit-tool",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1047,6 +1863,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://best-ai.org/submit-tool",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1061,6 +1889,18 @@
       "ai_signal": "no",
       "submit_probe": "https://bestwebdesigntools.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1075,6 +1915,18 @@
       "ai_signal": "no",
       "submit_probe": "https://blackandbluedirectory.com/submit.php",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1089,6 +1941,18 @@
       "ai_signal": "no",
       "submit_probe": "https://blackgreendirectory.com/submit.php",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1103,6 +1967,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://botai.uno/submit/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1117,6 +1993,18 @@
       "ai_signal": "no",
       "submit_probe": "https://botpages.net/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1131,6 +2019,18 @@
       "ai_signal": "no",
       "submit_probe": "https://brownedgedirectory.com/submit.php",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1145,6 +2045,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://catchaiinfo.com/submit-a-tool/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1159,6 +2071,18 @@
       "ai_signal": "no",
       "submit_probe": "https://chipjourney.com/directory/submit/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1173,6 +2097,18 @@
       "ai_signal": "no",
       "submit_probe": "https://www.cipinet.com/submit.php",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1187,6 +2123,18 @@
       "ai_signal": "no",
       "submit_probe": "https://www.content-and-marketing.com/submit-a-tool/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1201,6 +2149,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://conversiongems.com/submit-your-tool",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1215,6 +2175,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://creatordir-tools.vercel.app/tools/submit-tool.html",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1229,6 +2201,18 @@
       "ai_signal": "no",
       "submit_probe": "https://creatortoolly.com/community-tools/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1243,6 +2227,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://curatahub.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1257,6 +2253,18 @@
       "ai_signal": "no",
       "submit_probe": "https://dailydle.games/submit/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1271,6 +2279,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://daytoday.ai/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1285,6 +2305,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://deekoyaai.in/submit-tool",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1299,6 +2331,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://deeplaunch.io/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1313,6 +2357,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://delv.tools/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1327,6 +2383,18 @@
       "ai_signal": "no",
       "submit_probe": "https://develif.com/add",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1341,6 +2409,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://freeaio.com/submit-ai-tool/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1355,6 +2435,18 @@
       "ai_signal": "no",
       "submit_probe": "https://freeinstead.app/submit/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1369,6 +2461,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://freenosignup.com/submit/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1383,6 +2487,18 @@
       "ai_signal": "no",
       "submit_probe": "https://fruity-directory.com/submit.php",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1397,6 +2513,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://futureaitoolbox.com/new-tool-form/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1411,6 +2539,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://futuretools.io/submit-a-tool",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1425,6 +2565,18 @@
       "ai_signal": "no",
       "submit_probe": "https://gainweb.org/submit.php",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1439,6 +2591,18 @@
       "ai_signal": "no",
       "submit_probe": "https://gamehub.ignlab.net/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1453,6 +2617,18 @@
       "ai_signal": "no",
       "submit_probe": "https://get-seen.live/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "launch",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 40,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1467,6 +2643,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://getaitools.site/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1481,6 +2669,18 @@
       "ai_signal": "no",
       "submit_probe": "https://getandroidstuff.com/submit-app/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1495,6 +2695,18 @@
       "ai_signal": "no",
       "submit_probe": "https://getprojectradar.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1509,6 +2721,18 @@
       "ai_signal": "no",
       "submit_probe": "https://gratistack.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1523,6 +2747,18 @@
       "ai_signal": "no",
       "submit_probe": "https://greenydirectory.com/submit.php",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1537,6 +2773,18 @@
       "ai_signal": "no",
       "submit_probe": "https://groovy-directory.com/submit.php",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1551,6 +2799,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://hau.xyz/directory/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1565,6 +2825,18 @@
       "ai_signal": "no",
       "submit_probe": "https://hawkstartup.com/submit/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1579,6 +2851,18 @@
       "ai_signal": "no",
       "submit_probe": "https://hindimehelp.com/guest-post/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1593,6 +2877,18 @@
       "ai_signal": "no",
       "submit_probe": "https://hotlinks.biz/submit.php",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1607,6 +2903,18 @@
       "ai_signal": "no",
       "submit_probe": "https://huludirectory.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1621,6 +2929,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://huntscreens.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1635,6 +2955,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://hypertools.so/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1649,6 +2981,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://hyzenpro.com/submit-ai-tool/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1663,6 +3007,18 @@
       "ai_signal": "no",
       "submit_probe": "https://idahoindex.com/submit.php",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1677,6 +3033,18 @@
       "ai_signal": "no",
       "submit_probe": "https://informationcrawler.com/submit.php",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1691,6 +3059,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://intelligencefor.me/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1705,6 +3085,18 @@
       "ai_signal": "no",
       "submit_probe": "https://iwouldpay.dev/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1719,6 +3111,18 @@
       "ai_signal": "no",
       "submit_probe": "https://jayde.com/submit.html",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1733,6 +3137,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://jeetro.com/submit-tool.php",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1747,6 +3163,18 @@
       "ai_signal": "no",
       "submit_probe": "https://jerz.setonhill.edu/blog/2026/12/15/fall-2026-final-grades-submitted/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1761,6 +3189,18 @@
       "ai_signal": "no",
       "submit_probe": "https://jorielovesastory.com/category/blog-tour-host/reader-submitted-author-interview/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1775,6 +3215,18 @@
       "ai_signal": "no",
       "submit_probe": "https://junkstartups.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1789,6 +3241,18 @@
       "ai_signal": "no",
       "submit_probe": "https://justdirectory.org/submit.php",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1803,6 +3267,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://justpickai.com/submit-tool",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1817,6 +3293,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://keeltools.com/submit/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1831,6 +3319,18 @@
       "ai_signal": "no",
       "submit_probe": "https://kis.tools/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1845,6 +3345,18 @@
       "ai_signal": "no",
       "submit_probe": "https://launch.ignlab.net/submit.html",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "launch",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 40,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1859,6 +3371,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://launchboosts.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "launch",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 52,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1873,6 +3397,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://launchfree.io/submit.html",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "launch",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 52,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1887,6 +3423,18 @@
       "ai_signal": "no",
       "submit_probe": "https://launchpedia.co/list-my-saas/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "launch",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 40,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1901,6 +3449,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://launchrounds.com/submit/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1915,6 +3475,18 @@
       "ai_signal": "no",
       "submit_probe": "https://learn.rolandojgomez.com/submit/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1929,6 +3501,18 @@
       "ai_signal": "no",
       "submit_probe": "https://lemon-directory.com/submit.php",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1943,6 +3527,18 @@
       "ai_signal": "no",
       "submit_probe": "https://linkdirectorylistings.org/submit-site/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1957,6 +3553,18 @@
       "ai_signal": "no",
       "submit_probe": "https://linkwith.us/submit-website",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1971,6 +3579,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://listedstartups.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1985,6 +3605,18 @@
       "ai_signal": "no",
       "submit_probe": "https://listoffreeware.com/submit-new-freeware/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -1999,6 +3631,18 @@
       "ai_signal": "no",
       "submit_probe": "https://llmstxt.site/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2013,6 +3657,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://llmtools.in/list-your-tool",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2027,6 +3683,18 @@
       "ai_signal": "no",
       "submit_probe": "https://makerhunt.io/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "launch",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 40,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2041,6 +3709,18 @@
       "ai_signal": "no",
       "submit_probe": "https://manytools.com/submit-tool/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2055,6 +3735,18 @@
       "ai_signal": "no",
       "submit_probe": "https://meweblink.com/submit/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2069,6 +3761,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://mossai.org/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2083,6 +3787,18 @@
       "ai_signal": "no",
       "submit_probe": "https://musicianstack.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2097,6 +3813,18 @@
       "ai_signal": "no",
       "submit_probe": "https://musictoolsindex.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2111,6 +3839,18 @@
       "ai_signal": "no",
       "submit_probe": "https://my2077.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2125,6 +3865,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://my9ai.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2139,6 +3891,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://neuronfeed.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2153,6 +3917,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://nextgentools.me/submit-your-tool",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2167,6 +3943,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://nologin.tools/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2181,6 +3969,18 @@
       "ai_signal": "no",
       "submit_probe": "https://www.northeastohiothrive.com/events/community/add",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2195,6 +3995,18 @@
       "ai_signal": "no",
       "submit_probe": "https://nstool.org/submit-website",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2209,6 +4021,18 @@
       "ai_signal": "no",
       "submit_probe": "https://odd-sites.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2223,6 +4047,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://omnitools.ai/launches/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2237,6 +4073,18 @@
       "ai_signal": "no",
       "submit_probe": "https://once.tools/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2251,6 +4099,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://openaitoolshub.org/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2265,6 +4125,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://orbitlist.io/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "launch",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 52,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2279,6 +4151,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://pandaprompts.com/submit/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2293,6 +4177,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://peerpush.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2307,6 +4203,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://postlaunchkit.com/directory/submit/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2321,6 +4229,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://powerfulwebsites.io/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2335,6 +4255,18 @@
       "ai_signal": "no",
       "submit_probe": "https://prkatalog.info/submit-site",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2349,6 +4281,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://www.programmingempire.com/how-to-incorporate-generative-ai-in-teaching/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2363,6 +4307,18 @@
       "ai_signal": "no",
       "submit_probe": "https://prolinkdirectory.com/submit.php",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2377,6 +4333,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://prompthive.pages.dev/submit/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2391,6 +4359,18 @@
       "ai_signal": "no",
       "submit_probe": "https://pz-ai.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2405,6 +4385,18 @@
       "ai_signal": "no",
       "submit_probe": "https://quicklinks.net/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2419,6 +4411,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://qwenai.site/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2433,6 +4437,18 @@
       "ai_signal": "no",
       "submit_probe": "https://realrank.lol/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2447,6 +4463,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://reviewai.net/submit/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2461,6 +4489,18 @@
       "ai_signal": "no",
       "submit_probe": "https://reviewnexa.com/submit-your-tool/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2475,6 +4515,18 @@
       "ai_signal": "no",
       "submit_probe": "https://revolutionarystartups.com/submit/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2489,6 +4541,18 @@
       "ai_signal": "no",
       "submit_probe": "http://www.royallinkup.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2503,6 +4567,18 @@
       "ai_signal": "no",
       "submit_probe": "https://scrappystartups.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2517,6 +4593,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://www.scriptbyai.com/submit-resources/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2531,6 +4619,18 @@
       "ai_signal": "no",
       "submit_probe": "https://serpninja.io/list-your-site/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2545,6 +4645,18 @@
       "ai_signal": "no",
       "submit_probe": "https://shareyourstartup.com/submit.html",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2559,6 +4671,18 @@
       "ai_signal": "no",
       "submit_probe": "https://www.sites-plus.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2573,6 +4697,18 @@
       "ai_signal": "no",
       "submit_probe": "https://somuch.com/submit-links/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2587,6 +4723,18 @@
       "ai_signal": "no",
       "submit_probe": "https://startupalternatives.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2601,6 +4749,18 @@
       "ai_signal": "no",
       "submit_probe": "https://startupbuffer.com/site/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2615,6 +4775,18 @@
       "ai_signal": "no",
       "submit_probe": "https://startupstash.com/submit-your-startup/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2629,6 +4801,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://stckfndr.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2643,6 +4827,18 @@
       "ai_signal": "no",
       "submit_probe": "https://strictlysoundgear.com/submit-a-tip/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2657,6 +4853,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://studio.useai.in/submit-ai-tool",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2671,6 +4879,18 @@
       "ai_signal": "no",
       "submit_probe": "https://submissionwebdirectory.com/submit.php",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2685,6 +4905,18 @@
       "ai_signal": "no",
       "submit_probe": "https://submit.biz/submit_url.php",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2699,6 +4931,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://submitaitools.org/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2713,6 +4957,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://submityouraitool.com/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2727,6 +4983,18 @@
       "ai_signal": "no",
       "submit_probe": "https://tagshub.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2741,6 +5009,18 @@
       "ai_signal": "no",
       "submit_probe": "https://targetlink.biz/submit.php",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2755,6 +5035,18 @@
       "ai_signal": "no",
       "submit_probe": "https://www.techpluto.com/submit-startup/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2769,6 +5061,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://techreel.in/submit-tool/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2783,6 +5087,18 @@
       "ai_signal": "no",
       "submit_probe": "https://thefreetoolsdirectory.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2797,6 +5113,18 @@
       "ai_signal": "no",
       "submit_probe": "https://thelinkssys.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2811,6 +5139,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://thenextai.com/submit-ai-tool/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2825,6 +5165,18 @@
       "ai_signal": "no",
       "submit_probe": "https://thetoolbus.ai/ai-tools/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2839,6 +5191,18 @@
       "ai_signal": "no",
       "submit_probe": "https://thetooldirectory.com/submit-a-tool/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2853,6 +5217,18 @@
       "ai_signal": "no",
       "submit_probe": "https://www.thewebisfree.com/submit-a-tool/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2867,6 +5243,18 @@
       "ai_signal": "no",
       "submit_probe": "https://tinylaunch.com/dashboard/products/new",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "launch",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 40,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2881,6 +5269,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://tipseason.com/ai-tools/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2895,6 +5295,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://toolany.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2909,6 +5321,18 @@
       "ai_signal": "no",
       "submit_probe": "https://toolbird.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2923,6 +5347,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://toolgpt.co/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2937,6 +5373,18 @@
       "ai_signal": "no",
       "submit_probe": "https://toolhunt.net/submit/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2951,6 +5399,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://toollions.com/submit-tool/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2965,6 +5425,18 @@
       "ai_signal": "no",
       "submit_probe": "https://toolomio.de/submit.php",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2979,6 +5451,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://www.tooloso.com/submit-tool/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -2993,6 +5477,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://toolpilot.tools/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3007,6 +5503,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://tools-ai.online/submit-tool",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3021,6 +5529,18 @@
       "ai_signal": "no",
       "submit_probe": "https://tools-hub.sweetai.work/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3035,6 +5555,18 @@
       "ai_signal": "no",
       "submit_probe": "https://toolscase.com/submit-tool",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3049,6 +5581,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://toolsground.io/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3063,6 +5607,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://toolsmap.com/submit/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3077,6 +5633,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://toolspotter.co/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3091,6 +5659,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://tooltrove.net/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3105,6 +5685,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://toolverity.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3119,6 +5711,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://toolverto.com/en/submit-tool",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3133,6 +5737,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://toolwise.ai/submit-tool",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3147,6 +5763,18 @@
       "ai_signal": "no",
       "submit_probe": "https://toools.design/submission",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3161,6 +5789,18 @@
       "ai_signal": "no",
       "submit_probe": "https://topsimilarsites.com/add",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3175,6 +5815,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://totool.cc/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3189,6 +5841,18 @@
       "ai_signal": "no",
       "submit_probe": "https://trafficdirectory.org/submit.php",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3203,6 +5867,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://trendaitools.com/submit-tool/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3217,6 +5893,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://trueaitools.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3231,6 +5919,18 @@
       "ai_signal": "no",
       "submit_probe": "https://turbo0.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3245,6 +5945,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://tuvavo.com/submit-tool",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3259,6 +5971,18 @@
       "ai_signal": "no",
       "submit_probe": "https://twelve.tools/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3273,6 +5997,18 @@
       "ai_signal": "no",
       "submit_probe": "https://undergroundtools.dev/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3287,6 +6023,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://unrola.com/list",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3301,6 +6049,18 @@
       "ai_signal": "no",
       "submit_probe": "https://url.guru/user-suggested-urls/worksheetink/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3315,6 +6075,18 @@
       "ai_signal": "no",
       "submit_probe": "https://usalistingdirectory.com/submit.php",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3329,6 +6101,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://useaiforx.com/submit-tool/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3343,6 +6127,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://vanetools.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3357,6 +6153,18 @@
       "ai_signal": "no",
       "submit_probe": "https://vaultlearninggames.org/submit-a-game",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3371,6 +6179,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://vaultrai.com/submit-tool/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3385,6 +6205,18 @@
       "ai_signal": "no",
       "submit_probe": "https://viesearch.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3399,6 +6231,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://viralgo.lol/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3413,6 +6257,18 @@
       "ai_signal": "no",
       "submit_probe": "https://watercooler.world/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3427,6 +6283,18 @@
       "ai_signal": "no",
       "submit_probe": "https://webapps.directory/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3441,6 +6309,18 @@
       "ai_signal": "no",
       "submit_probe": "https://weblist.dev/submit/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3455,6 +6335,18 @@
       "ai_signal": "no",
       "submit_probe": "https://websitehunt.co/websites/submit/create",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3469,6 +6361,18 @@
       "ai_signal": "no",
       "submit_probe": "https://websiterating.com/pricing/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3483,6 +6387,18 @@
       "ai_signal": "no",
       "submit_probe": "https://websquash.com/freesubmit.php",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3497,6 +6413,18 @@
       "ai_signal": "no",
       "submit_probe": "https://weirdwebtools.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3511,6 +6439,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://whatsthebigdata.com/submit-new-ai-tool/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3525,6 +6465,18 @@
       "ai_signal": "no",
       "submit_probe": "https://whitecoatinvestor.com/contact/guest-post-policy/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3539,6 +6491,18 @@
       "ai_signal": "no",
       "submit_probe": "https://worktoolmap.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3553,6 +6517,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://yaatd.com/submit/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 42,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3567,6 +6543,18 @@
       "ai_signal": "no",
       "submit_probe": "https://www.zanderjaz.com/submit-resource/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 10,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3581,6 +6569,18 @@
       "ai_signal": "no",
       "submit_probe": "https://zearches.com/submit-website-free.php",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3595,6 +6595,18 @@
       "ai_signal": "no",
       "submit_probe": "https://zivkovic.xyz/add.php",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3609,6 +6621,18 @@
       "ai_signal": "yes",
       "submit_probe": "https://zplatform.ai/submit-ai-tool/",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 22,
+        "observed": 2,
+        "total": 5
+      },
       "flow_url": ""
     },
     {
@@ -3623,6 +6647,18 @@
       "ai_signal": "no",
       "submit_probe": "https://zwdh.com/submit",
       "probed_date": "2026-12-25",
+      "submit_http": "",
+      "submit_title": "",
+      "submit_lang": "",
+      "submit_form": "",
+      "probe_category": "directory",
+      "probe_fee": "",
+      "probe_login": "",
+      "submission_priority": {
+        "score": 30,
+        "observed": 3,
+        "total": 5
+      },
       "flow_url": ""
     }
   ],
@@ -3765,5 +6801,82 @@
     }
   ],
   "max_score": 110,
-  "tier_threshold": 60
+  "tier_threshold": 60,
+  "candidate_formula": [
+    {
+      "dimension": "category",
+      "values": [
+        {
+          "value": "launch",
+          "points": 30
+        },
+        {
+          "value": "directory",
+          "points": 20
+        },
+        {
+          "value": "profile",
+          "points": 10
+        },
+        {
+          "value": "comment",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "dimension": "submit_entry",
+      "values": [
+        {
+          "value": "public",
+          "points": 10
+        }
+      ]
+    },
+    {
+      "dimension": "login",
+      "values": [
+        {
+          "value": "none",
+          "points": 8
+        },
+        {
+          "value": "email",
+          "points": 4
+        },
+        {
+          "value": "account",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "dimension": "ai_related",
+      "values": [
+        {
+          "value": "yes",
+          "points": 12
+        }
+      ]
+    },
+    {
+      "dimension": "fee",
+      "values": [
+        {
+          "value": "free",
+          "points": 5
+        },
+        {
+          "value": "free_upsell",
+          "points": 3
+        },
+        {
+          "value": "paid",
+          "points": 0
+        }
+      ]
+    }
+  ],
+  "candidate_max_score": 65,
+  "candidate_score_version": "candidate-priority:v1"
 }

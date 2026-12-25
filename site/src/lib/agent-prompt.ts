@@ -59,6 +59,7 @@ export function buildAgentPrompt({ kind, record, target }: AgentPromptInput, loc
 
   const flow = publicFlowUrl(record.flow_url);
   const targetHost = new URL(targetUrl).hostname;
+  const priority = kind === 'candidate' ? (record as CandidateRecord).submission_priority : null;
 
   if (locale === 'zh-CN') {
     return [
@@ -66,10 +67,10 @@ export function buildAgentPrompt({ kind, record, target }: AgentPromptInput, loc
       '',
       '所选记录',
       `主机: ${record.host}`,
-      `记录类型: ${kind === 'measured' ? '实测（观察到的提交记录）' : '候选（符合条件、未实测、无评分）'}`,
+      `记录类型: ${kind === 'measured' ? '实测（观察到的提交记录）' : '候选（符合条件、未实测、独立初探优先级）'}`,
       `已验证提交入口: ${entry}`,
       `实测流程: ${flow ?? '未提供；不要编造表单映射。'}`,
-      kind === 'candidate' ? '候选语义：仅为探测证据；未实测、无评分，也不是有效外链的证据。' : '实测语义：观察结果仅描述此记录；没有证据时，不得声称出现新的有效外链。',
+      ...(priority ? [`初探优先级: ${priority.score}/65；已探测维度: ${priority.observed}/${priority.total}。`, '候选语义：仅为探测证据；未实测，不是有效外链的证据。初探优先级只用于安排单站人工尝试顺序，不是成功概率或提交许可。'] : ['实测语义：观察结果仅描述此记录；没有证据时，不得声称出现新的有效外链。']),
       '',
       '操作者目标（内存中的值）',
       `目标 URL: ${targetUrl}`,
@@ -90,7 +91,7 @@ export function buildAgentPrompt({ kind, record, target }: AgentPromptInput, loc
     ].join('\n');
   }
 
-  const recordLabel = kind === 'measured' ? 'measured (observed submission record)' : 'candidate (eligible, unmeasured, no score)';
+  const recordLabel = kind === 'measured' ? 'measured (observed submission record)' : 'candidate (eligible, unmeasured, separate probe priority)';
 
   return [
     'Prepare one cautious backlink submission for exactly one host. Do not act until the operator gives explicit approval for this host and target.',
@@ -100,7 +101,7 @@ export function buildAgentPrompt({ kind, record, target }: AgentPromptInput, loc
     `Record type: ${recordLabel}`,
     `Validated submission entry: ${entry}`,
     `Measured flow: ${flow ?? 'None supplied; do not invent form mappings.'}`,
-    kind === 'candidate' ? 'Candidate semantics: probe evidence only; unmeasured, unscored, and not evidence of a live backlink.' : 'Measured semantics: observations describe this record only; do not claim a new live backlink without evidence.',
+    ...(priority ? [`Probe priority: ${priority.score}/65; dimensions probed: ${priority.observed}/${priority.total}.`, 'Candidate semantics: probe evidence only; unmeasured and not evidence of a live backlink. Probe priority only orders single-host manual attempts; it is not success probability or permission to submit.'] : ['Measured semantics: observations describe this record only; do not claim a new live backlink without evidence.']),
     '',
     'OPERATOR TARGET (in-memory values)',
     `Target URL: ${targetUrl}`,

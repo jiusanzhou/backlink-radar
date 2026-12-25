@@ -23,15 +23,23 @@ function candidate({ host, ...partial }: Partial<CandidateRecord> & Pick<Candida
     ai_signal: 'no',
     submit_probe: `https://${host}/submit`,
     probed_date: '2026-12-24',
+    submit_http: '',
+    submit_title: '',
+    submit_lang: '',
+    submit_form: '',
+    probe_category: '',
+    probe_fee: '',
+    probe_login: '',
+    submission_priority: { score: 10, observed: 1, total: 5 },
     flow_url: '',
     ...partial,
   };
 }
 
 const candidates = [
-  candidate({ host: 'zeta.example', probe_title: 'General startup directory', probed_date: '2026-12-22' }),
-  candidate({ host: 'alpha.example', suggested_category: 'launch', suggested_fee: 'free_upsell', suggested_login: 'account', probe_title: 'AI tools for builders', ai_signal: 'yes', probed_date: '2026-12-20', flow_url: '/flows/alpha.example.json' }),
-  candidate({ host: 'beta.example', suggested_fee: 'paid', suggested_login: 'account', probe_title: 'Beta product directory', probed_date: '2026-12-24' }),
+  candidate({ host: 'zeta.example', probe_title: 'General startup directory', probe_category: 'directory', submission_priority: { score: 30, observed: 3, total: 5 }, probed_date: '2026-12-22' }),
+  candidate({ host: 'alpha.example', suggested_category: 'directory', suggested_fee: 'paid', suggested_login: 'none', probe_title: 'AI tools for builders', ai_signal: 'yes', probe_category: 'launch', probe_fee: 'free_upsell', probe_login: 'account', submission_priority: { score: 55, observed: 5, total: 5 }, submit_http: '200', submit_title: 'Submit an AI tool', submit_lang: 'en', submit_form: 'yes', probed_date: '2026-12-20', flow_url: '/flows/alpha.example.json' }),
+  candidate({ host: 'beta.example', probe_title: 'Beta product directory', probe_category: 'directory', probe_fee: 'paid', probe_login: 'account', submission_priority: { score: 30, observed: 4, total: 5 }, probed_date: '2026-12-24' }),
 ];
 
 function fixture(overrides: Partial<RadarSnapshot> = {}): RadarSnapshot {
@@ -68,7 +76,8 @@ describe('candidate directory', () => {
     const { section } = renderLedger();
     expect(within(section).getByRole('status')).toHaveTextContent('Showing 3 of 3 eligible candidates');
     expect(within(section).getAllByRole('heading', { level: 3 }).map((item) => item.textContent)).toEqual(['alpha.example', 'beta.example', 'zeta.example']);
-    expect(within(section).getAllByText('No score')).toHaveLength(3);
+    expect(within(section).getAllByText('Submission priority')).toHaveLength(3);
+    expect(within(section).getByText('5/5 dimensions probed')).toBeInTheDocument();
     expect(within(section).queryByRole('progressbar')).not.toBeInTheDocument();
     expect(within(section).getAllByText('Unmeasured candidate')).toHaveLength(3);
 
@@ -105,6 +114,24 @@ describe('candidate directory', () => {
     unmount();
   });
 
+  it('preserves selected rows across clear and reset, and exposes entry-page signals', async () => {
+    const user = userEvent.setup();
+    renderLedger();
+    await user.click(screen.getByRole('checkbox', { name: 'Select zeta.example' }));
+    await user.type(screen.getByRole('searchbox', { name: 'Search records' }), 'no-such-host.example');
+    await user.click(screen.getByRole('button', { name: 'Clear filters' }));
+    expect(screen.getByRole('checkbox', { name: 'Select zeta.example' })).toBeChecked();
+
+    await selectOption(user, 'Sort records', 'Probe date: newest first');
+    await user.click(screen.getByRole('button', { name: 'Reset record filters' }));
+    expect(screen.getByRole('checkbox', { name: 'Select zeta.example' })).toBeChecked();
+
+    await user.click(screen.getByRole('button', { name: 'Show details for alpha.example' }));
+    expect(screen.getByText('Static form').parentElement).toHaveTextContent('Detected');
+    expect(screen.getByText('Submit an AI tool')).toBeInTheDocument();
+    expect(screen.getByText('Entry HTTP')).toBeInTheDocument();
+  });
+
   it('exports hidden selected rows in stable sort order after changing filters', async () => {
     const user = userEvent.setup();
     const { section } = renderLedger();
@@ -122,7 +149,7 @@ describe('candidate directory', () => {
     await user.click(screen.getByRole('button', { name: 'Export selected (2)' }));
     if (!exportedBlob) throw new Error('Expected an exported Blob.');
     const payload = JSON.parse(await blobText(exportedBlob));
-    expect(payload.schema_version).toBe(2);
+    expect(payload.schema_version).toBe(3);
     expect(payload.kind).toBe('candidate');
     expect(payload.filters.query).toBe('beta.example');
     expect(payload.records.map((row: CandidateRecord) => row.host)).toEqual(['alpha.example', 'zeta.example']);
