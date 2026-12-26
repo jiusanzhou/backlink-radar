@@ -77,6 +77,7 @@ describe('candidate directory', () => {
     expect(within(section).getByRole('status')).toHaveTextContent('Showing 3 of 3 eligible candidates');
     expect(within(section).getAllByRole('heading', { level: 3 }).map((item) => item.textContent)).toEqual(['alpha.example', 'beta.example', 'zeta.example']);
     expect(within(section).getAllByText('Submission priority')).toHaveLength(3);
+    expect(within(section).getAllByText('Category (inferred from page text)')).toHaveLength(3);
     expect(within(section).getByText('5/5 dimensions probed')).toBeInTheDocument();
     expect(within(section).queryByRole('progressbar')).not.toBeInTheDocument();
     expect(within(section).getAllByText('Unmeasured candidate')).toHaveLength(3);
@@ -93,6 +94,15 @@ describe('candidate directory', () => {
     await user.click(screen.getByRole('button', { name: 'Clear filters' }));
     expect(within(section).getByRole('status')).toHaveTextContent('Showing 3 of 3 eligible candidates');
     expect(screen.getByRole('button', { name: 'Reset record filters' })).toBeDisabled();
+  });
+
+  it('labels missing candidate categories as undetected rather than pending', async () => {
+    const user = userEvent.setup();
+    const unknown = candidate({ host: 'unknown.example', probe_title: 'Independent notes for makers' });
+    renderLedger(fixture({ candidate_records: [unknown], candidates: { ...data.candidates, eligible: 1, total: 1 } }));
+    expect(screen.getByText('Category (inferred from page text)').parentElement).toHaveTextContent('Not detected');
+    await selectOption(user, 'Filter records by category', 'Not detected');
+    expect(screen.getByRole('heading', { name: 'unknown.example' })).toBeInTheDocument();
   });
 
   it('sorts candidates by probe date and progressively loads only on request', async () => {

@@ -143,6 +143,29 @@ class TriageTests(OfflineTestCase):
         self.assertNotIn(b"\r\n", data)
         self.assertEqual(data, b"host,source\nnew.example,issue\n")
 
+    def test_backfill_only_uses_saved_titles_without_network_or_guessing(self):
+        path = self.write_csv(self.path("candidates.csv"), CAND_COLUMNS, [
+            candidate_row(host="directory.example", probe_status="ok", probed_date="2026-12-24", probe_title="General Web Directory"),
+            candidate_row(host="entry.example", probe_status="ok", probed_date="2026-12-24", submit_title="A product launch platform"),
+            candidate_row(host="explicit.example", probe_title="Web Directory", probe_category="profile"),
+            candidate_row(host="unknown.example", probe_title="Independent notes for makers"),
+        ])
+        with mock.patch.object(triage, "CANDIDATES", path), mock.patch.object(
+            triage, "probe"
+        ) as probe, mock.patch.object(
+            sys, "argv", ["triage.py", "--backfill-only"]
+        ), redirect_stdout(io.StringIO()) as output:
+            self.assertEqual(triage.main(), 0)
+        probe.assert_not_called()
+        rows = {row["host"]: row for row in self.read_csv(path)}
+        self.assertEqual(rows["directory.example"]["probe_category"], "directory")
+        self.assertEqual(rows["entry.example"]["probe_category"], "launch")
+        self.assertEqual(rows["explicit.example"]["probe_category"], "profile")
+        self.assertEqual(rows["unknown.example"]["probe_category"], "")
+        self.assertEqual(rows["directory.example"]["probed_date"], "2026-12-24")
+        self.assertIn("2 categories inferred", output.getvalue())
+        self.assertIn("no network requests", output.getvalue())
+
     def test_retry_errors_selects_old_errors_and_unprobed_rows_only(self):
         path = self.write_csv(self.path("candidates.csv"), CAND_COLUMNS, [
             candidate_row(host="old-error.example", probe_status="error", probe_http="0", probed_date="2026-12-24"),

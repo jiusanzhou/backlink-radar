@@ -102,7 +102,7 @@
 
 <!-- END CANDIDATES -->
 
-候选池字段：`host, source, added_date, status, suggested_category, suggested_submit_url, suggested_fee, suggested_login, notes` + 基础探测字段 `probe_status, probe_http, probe_title, ai_signal, submit_probe, probed_date` + 提交页信号 `submit_http, submit_title, submit_lang, submit_form, probe_category, probe_fee, probe_login`（由 `scripts/triage.py` 礼貌探测回填：存活、标题、AI 主题信号、疑似提交入口及该入口现有响应中的静态表单和文本信号——**探测不是提交，启发式不是人工实测**）。来源（`source`）：
+候选池字段：`host, source, added_date, status, suggested_category, suggested_submit_url, suggested_fee, suggested_login, notes` + 基础探测字段 `probe_status, probe_http, probe_title, ai_signal, submit_probe, probed_date` + 提交页信号 `submit_http, submit_title, submit_lang, submit_form, probe_category, probe_fee, probe_login`（由 `scripts/triage.py` 礼貌探测回填：存活、标题、AI 主题信号、疑似提交入口及该入口现有响应中的静态表单和文本信号——**探测不是提交，启发式不是人工实测**）。缺失分类可用 `python3 scripts/triage.py --backfill-only` 从已保存标题离线回填；公开导出采用同样的保守回退规则，普通或含义不明的文案保持未知，不强行猜测。来源（`source`）：
 
 - `bluescorpio`——2026-12-24 从公开仓库 bluescorpio/seo-backlinks 提取的**站点域名名单**（826 条主清单 ∪ 其 verified 集净增 host）。该仓库**无 LICENSE**，因此我们只提取了事实性的域名本身作为待实测候选：它的实测字段（提交入口、fee、rel、验证日期等）一概未搬运，一切都以我们自己的实测为准。仓库转公开前会对这批数据再行取舍。
 - `issue`——通过「New site suggestion」issue 模板提交的建议站。

@@ -37,6 +37,7 @@ Usage:
     python3 scripts/triage.py --refresh-all    # refresh every pending row
     python3 scripts/triage.py --refresh-all --resume-refresh
     python3 scripts/triage.py --host example.com
+    python3 scripts/triage.py --backfill-only  # offline: infer missing categories from saved titles
 """
 
 from __future__ import annotations
@@ -302,6 +303,19 @@ def probe(host: str) -> dict:
     return complete("ok")
 
 
+def backfill_categories(rows: list[dict]) -> int:
+    """Fill only blank categories from cached titles, without network access."""
+    changed = 0
+    for row in rows:
+        if field(row, "probe_category"):
+            continue
+        category = infer_category(field(row, "probe_title"), field(row, "submit_title"))
+        if category:
+            row["probe_category"] = category
+            changed += 1
+    return changed
+
+
 def save_rows(rows: list[dict], fieldnames: list[str]) -> None:
     """Atomically save the queue so an interrupted write keeps the old CSV."""
     temporary = None
@@ -341,9 +355,15 @@ def main() -> int:
     ap.add_argument("--max-seconds", type=float, default=0.0, help="stop between hosts after this time budget")
     ap.add_argument("--max-error-rate", type=float, default=0.25, help="abort a full refresh above this error fraction")
     ap.add_argument("--delay", type=float, default=0.0, help="extra fixed delay (seconds)")
+    ap.add_argument("--backfill-only", action="store_true", help="offline: fill missing categories from saved titles and exit")
     args = ap.parse_args()
     if args.resume_refresh and (not args.refresh_all or args.host):
         ap.error("--resume-refresh requires --refresh-all and cannot be combined with --host")
+    if args.backfill_only and (
+        args.host or args.retry_errors or args.refresh_all or args.resume_refresh
+        or args.limit or args.max_seconds
+    ):
+        ap.error("--backfill-only cannot be combined with network probe options")
     today = datetime.date.today().isoformat()
 
     with CANDIDATES.open(newline="", encoding="utf-8") as f:
@@ -351,9 +371,18 @@ def main() -> int:
         fieldnames = reader.fieldnames or []
         rows = list(reader)
 
+    fields_added = False
     for column in PROBE_FIELDS:
         if column not in fieldnames:
             fieldnames.append(column)
+            fields_added = True
+
+    if args.backfill_only:
+        backfilled = backfill_categories(rows)
+        if backfilled or fields_added:
+            save_rows(rows, fieldnames)
+        print(f"backfill: {backfilled} categories inferred from saved titles; no network requests", flush=True)
+        return 0
 
     if args.host:
         wanted = host_key(args.host)

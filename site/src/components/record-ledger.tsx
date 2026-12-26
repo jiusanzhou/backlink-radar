@@ -179,8 +179,9 @@ function CandidateRow({ record, selected, onSelect, onPrepare, maxScore }: {
           <p className="mt-3 font-mono text-[10px] uppercase tracking-wide text-muted-foreground">HTTP {record.probe_http || t('ledger.httpUnrecorded')} · {formatDate(record.probed_date, locale)}</p>
           <div className="mt-4 border-y border-border py-4">
             <CandidatePriority record={record} maxScore={maxScore} />
-            <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+            <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
               <Fact label={t('ledger.aiSignal')}>{record.ai_signal === 'yes' ? t('common.yes') : record.ai_signal === 'no' ? t('ledger.aiNotDetected') : t('common.unknown')}</Fact>
+              <Fact label={t('ledger.inferredCategory')}>{record.probe_category ? formatLabel(record.probe_category, locale) : t('ledger.categoryUnknown')}</Fact>
               <Fact label={t('ledger.fee')}>{record.probe_fee ? formatLabel(record.probe_fee, locale) : t('ledger.pendingSignal')}</Fact>
               <Fact label={t('ledger.login')}>{record.probe_login ? formatLabel(record.probe_login, locale) : t('ledger.pendingSignal')}</Fact>
             </dl>
@@ -201,7 +202,7 @@ function CandidateRow({ record, selected, onSelect, onPrepare, maxScore }: {
               <Fact label={t('ledger.added')}>{formatDate(record.added_date, locale)}</Fact>
               <Fact label={t('ledger.probed')}>{formatDate(record.probed_date, locale)}</Fact>
               <Fact label={t('ledger.probeStatus')}>{formatLabel(record.probe_status, locale)}</Fact>
-              <Fact label={t('ledger.category')}>{record.probe_category ? formatLabel(record.probe_category, locale) : t('ledger.pendingSignal')}</Fact>
+              <Fact label={t('ledger.inferredCategory')}>{record.probe_category ? formatLabel(record.probe_category, locale) : t('ledger.categoryUnknown')}</Fact>
               <Fact label={t('ledger.homepageHttp')}>{record.probe_http || t('ledger.httpUnrecorded')}</Fact>
               <Fact label={t('ledger.entryHttp')}>{record.submit_http || t('ledger.httpUnrecorded')}</Fact>
               <Fact label={t('ledger.staticForm')}>{record.submit_form === 'yes' ? t('ledger.formDetected') : record.submit_form === 'no' ? t('ledger.formNotDetected') : t('ledger.pendingSignal')}</Fact>
@@ -311,7 +312,7 @@ export function RecordLedger({ data }: { data: RadarSnapshot }) {
                 <SelectTrigger id={`${field}-filter`} aria-label={t(ariaKey)} className="w-full rounded-md bg-background text-xs"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">{t(allKey)}</SelectItem>
-                  {filterOptions(field).map((value) => <SelectItem key={value} value={value}>{value === 'unknown' ? t('ledger.unspecified') : formatLabel(value, locale)}</SelectItem>)}
+                  {filterOptions(field).map((value) => <SelectItem key={value} value={value}>{value === 'unknown' ? t(kind === 'candidate' && field === 'category' ? 'ledger.categoryUnknown' : 'ledger.unspecified') : formatLabel(value, locale)}</SelectItem>)}
                 </SelectContent>
               </Select>
             </div>
