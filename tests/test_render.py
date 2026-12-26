@@ -18,17 +18,19 @@ class RenderTests(OfflineTestCase):
             candidate_row(host="candidate.example"),
         ])
         self.readme = self.path("README.md")
-        self.readme.write_text(
+        self.chinese_readme = self.path("README.zh-CN.md")
+        content = (
             "before\n" + render.BEGIN + "\nold table\n" + render.END
-            + "\nmiddle\n" + render.CAND_BEGIN + "\nold stats\n" + render.CAND_END + "\nafter\n",
-            encoding="utf-8",
+            + "\nmiddle\n" + render.CAND_BEGIN + "\nold stats\n" + render.CAND_END + "\nafter\n"
         )
+        self.readme.write_text(content, encoding="utf-8")
+        self.chinese_readme.write_text(content, encoding="utf-8")
 
     def run_main(self, *args):
         output = io.StringIO()
         with mock.patch.object(render, "CSV_PATH", self.csv), mock.patch.object(
             render, "CANDIDATES_PATH", self.candidates
-        ), mock.patch.object(render, "README_PATH", self.readme), mock.patch.object(
+        ), mock.patch.object(render, "README_PATHS", (self.readme, self.chinese_readme)), mock.patch.object(
             sys, "argv", ["render.py", *args]
         ), redirect_stdout(output):
             result = render.main()
@@ -40,10 +42,14 @@ class RenderTests(OfflineTestCase):
         ):
             table = render.render_table()
             stats = render.render_candidates_stats()
+            english_stats = render.render_candidates_stats(language="en")
+            chinese_stats = render.render_candidates_stats(language="zh")
         self.assertIn("### Launch boards", table)
         self.assertIn("example.com", table)
         self.assertIn("Candidate queue: **1** hosts", stats)
         self.assertIn("pending: 1", stats)
+        self.assertNotIn("候选池", english_stats)
+        self.assertNotIn("Candidate queue", chinese_stats)
 
     def test_check_detects_stale_then_generation_repairs_it(self):
         result, _ = self.run_main("--check")
@@ -51,6 +57,9 @@ class RenderTests(OfflineTestCase):
         result, _ = self.run_main()
         self.assertEqual(result, 0)
         self.assertIn("### Launch boards", self.readme.read_text(encoding="utf-8"))
+        self.assertIn("Candidate queue", self.readme.read_text(encoding="utf-8"))
+        self.assertIn("候选池", self.chinese_readme.read_text(encoding="utf-8"))
+        self.assertNotIn("Candidate queue", self.chinese_readme.read_text(encoding="utf-8"))
         result, output = self.run_main("--check")
         self.assertEqual(result, 0, output)
 

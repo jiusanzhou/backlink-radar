@@ -58,6 +58,7 @@ DECLARATION_COUNT = 3
 
 COMMON_PAYLOAD_PATHS = {
     "README.md",
+    "README.zh-CN.md",
     "site/data/radar.json",
     "site/public/backlinks.json",
     "site/public/llms.txt",
@@ -450,11 +451,15 @@ def _prepare_payload(root: Path, output: Path, kind: str, issue: int, transforma
         if errors:
             raise ValueError("transformed data failed validation")
 
-        readme = render.render_document(
-            (root / "README.md").read_text(encoding="utf-8"),
-            backlinks_path=staged_backlinks,
-            candidates_path=staged_candidates,
-        )
+        documents = {}
+        for name, language in render.README_LANGUAGES.items():
+            documents[name] = render.render_document(
+                (root / name).read_text(encoding="utf-8"),
+                backlinks_path=staged_backlinks,
+                candidates_path=staged_candidates,
+                language=language,
+                document_name=name,
+            )
         snapshot = exporter.build_snapshot(staged_backlinks, staged_candidates, root / "data" / "submit-flows")
         generated = {
             path.relative_to(exporter.ROOT).as_posix(): content
@@ -465,7 +470,7 @@ def _prepare_payload(root: Path, output: Path, kind: str, issue: int, transforma
                 flows_dir=root / "data" / "submit-flows",
             ).items()
         }
-        generated["README.md"] = readme
+        generated.update(documents)
 
         bundle = stage / "bundle"
         payload = bundle / "payload"

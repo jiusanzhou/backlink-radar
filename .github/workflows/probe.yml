@@ -60,7 +60,7 @@ jobs:
           cd .refresh-output/payload
           mkdir -p data site/data site/public/flows site/public/skill
           cp "$GITHUB_WORKSPACE/data/candidates.csv" data/
-          cp "$GITHUB_WORKSPACE/README.md" .
+          cp "$GITHUB_WORKSPACE/README.md" "$GITHUB_WORKSPACE/README.zh-CN.md" .
           cp "$GITHUB_WORKSPACE/site/data/radar.json" site/data/
           cp "$GITHUB_WORKSPACE/site/public/backlinks.json" "$GITHUB_WORKSPACE/site/public/llms.txt" "$GITHUB_WORKSPACE/site/public/agent-protocol.md" site/public/
           cp "$GITHUB_WORKSPACE/site/public/skill/SKILL.md" site/public/skill/
@@ -114,8 +114,8 @@ jobs:
       - name: Commit only allowlisted paths when changed
         shell: bash
         run: |
-          git add data/candidates.csv README.md site/data/radar.json site/public
-          unexpected=$(git diff --cached --name-only | grep -Ev '^(data/candidates\.csv|README\.md|site/data/radar\.json|site/public/(backlinks\.json|llms\.txt|agent-protocol\.md|skill/SKILL\.md|flows/[^/]+\.json))$' || true)
+          git add data/candidates.csv README.md README.zh-CN.md site/data/radar.json site/public
+          unexpected=$(git diff --cached --name-only | grep -Ev '^(data/candidates\.csv|README(\.zh-CN)?\.md|site/data/radar\.json|site/public/(backlinks\.json|llms\.txt|agent-protocol\.md|skill/SKILL\.md|flows/[^/]+\.json))$' || true)
           test -z "$unexpected" || { echo "Unexpected staged paths:"; echo "$unexpected"; exit 1; }
           if git diff --cached --quiet; then
             echo "No candidate changes to publish"
