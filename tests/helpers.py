@@ -43,11 +43,11 @@ class OfflineTestCase(unittest.TestCase):
         path.parent.mkdir(parents=True, exist_ok=True)
         with path.open("w", newline="", encoding="utf-8") as f:
             if rows and isinstance(rows[0], dict):
-                writer = csv.DictWriter(f, fieldnames=columns)
+                writer = csv.DictWriter(f, fieldnames=columns, lineterminator="\n")
                 writer.writeheader()
                 writer.writerows(rows)
             else:
-                writer = csv.writer(f)
+                writer = csv.writer(f, lineterminator="\n")
                 writer.writerow(columns)
                 writer.writerows(rows)
         return path
@@ -106,27 +106,69 @@ def candidate_row(**overrides):
     return row
 
 
-ISSUE_BODY = """### Host / 域名
+ISSUE_BODY = """### 站点域名 / Host
 Example.COM
 
-### Submit URL / 提交入口
+### 提交入口 / Submit URL
 https://example.com/submit
 
-### Category / 类型
+### 站点类型 / Category
 directory
 
-### Fee / 费用
+### 费用 / Fee
 free
 
-### Login / 注册门槛
+### 注册门槛 / Login
 none
 
-### Evidence / 实测证据
-2026-12-24: submitted
-Live proof: https://example.com/wuma
-rel=dofollow
+### 补充说明 / Additional notes
+Observed directly
+Second line without live evidence claims
 
-### Declaration / 声明
+### 声明 / Declaration
 - [x] I observed this myself
+- [x] Any submission was manual
+- [x] I understand this is public
+"""
+
+MEASURED_ISSUE_BODY = """### 站点域名 / Host
+Example.COM
+
+### 目标站点 / Target site
+https://wuma.dev
+
+### 提交入口 / Submit URL
+https://example.com/submit
+
+### 站点类型 / Category
+directory
+
+### 费用 / Fee
+free
+
+### 注册门槛 / Login
+none
+
+### 实测状态 / Status
+live
+
+### 链接属性 / rel
+dofollow
+
+### 实测日期 / Verified date
+2026-12-24
+
+### 上线证据 URL / Evidence URL
+https://example.com/wuma
+
+### AI 相关性 / AI related
+yes
+
+### 回执与备注 / Receipt and notes
+Observed the live link myself
+
+### 声明 / Declaration
+- [x] I measured this myself
 - [x] I submitted manually
+- [x] I understand this is public
 """

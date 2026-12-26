@@ -1,0 +1,427 @@
+name: issue-intake
+
+on:
+  issues:
+    types: [opened, edited, reopened, labeled]
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: Approved issue number to retry
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: issue-intake-${{ github.event.issue.number || inputs.issue_number }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: >-
+      ${{ github.event_name == 'workflow_dispatch' || github.event.action != 'labeled' ||
+          github.event.label.name == 'ready-to-intake' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: write
+    outputs:
+      outcome: ${{ steps.finalize.outputs.outcome }}
+      kind: ${{ steps.finalize.outputs.kind }}
+      issue: ${{ steps.finalize.outputs.issue }}
+      host: ${{ steps.finalize.outputs.host }}
+      branch: ${{ steps.finalize.outputs.branch }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch the current issue without interpolating its content
+        id: fetch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_ACTION: ${{ github.event.action }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$ISSUE_NUMBER" =~ ^[1-9][0-9]*$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE_NUMBER" > "$RUNNER_TEMP/issue.json"
+          ISSUE_JSON="$RUNNER_TEMP/issue.json" ISSUE_BODY="$RUNNER_TEMP/issue.md" python3 -I -c '
+          import json, os
+          from pathlib import Path
+          issue = json.loads(Path(os.environ["ISSUE_JSON"]).read_text(encoding="utf-8"))
+          Path(os.environ["ISSUE_BODY"]).write_text(issue.get("body") or "", encoding="utf-8")
+          '
+          mapfile -t kinds < <(jq -r '.labels[]?.name | select(. == "site-suggestion" or . == "measured-report")' "$RUNNER_TEMP/issue.json")
+          approval=false
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] || [ "$EVENT_ACTION" = "labeled" ]; then
+            approval=true
+          fi
+          echo "approval=$approval" >> "$GITHUB_OUTPUT"
+          echo "issue=$ISSUE_NUMBER" >> "$GITHUB_OUTPUT"
+          if [ "${#kinds[@]}" -eq 0 ]; then
+            jq -n '{schema_version:1,kind:"",issue:'"$ISSUE_NUMBER"',outcome:"skip",host:"",score:null,errors:[],files:[]}' > "$RUNNER_TEMP/intake-result.json"
+            exit 0
+          fi
+          if [ "${#kinds[@]}" -ne 1 ]; then
+            kind=invalid
+            outcome=invalid
+          elif [ "${kinds[0]}" = "site-suggestion" ]; then
+            kind=candidate
+            outcome=pending
+          else
+            kind=measured
+            outcome=pending
+          fi
+          echo "kind=$kind" >> "$GITHUB_OUTPUT"
+          if [ "$kind" = "invalid" ]; then
+            jq -n --argjson issue "$ISSUE_NUMBER" '{schema_version:1,kind:"",issue:$issue,outcome:"invalid",host:"",score:null,errors:[{field:"labels",code:"invalid_kind",message:"Use exactly one recognized issue template / 请使用一种受支持的 Issue 表单"}],files:[]}' > "$RUNNER_TEMP/intake-result.json"
+            printf '%s\n\n%s\n' '<!-- backlink-radar-intake -->' '❌ Use exactly one recognized issue template / 请使用一种受支持的 Issue 表单。' > "$RUNNER_TEMP/intake-comment.md"
+            exit 0
+          fi
+          if [ "$EVENT_ACTION" = "edited" ] && jq -e '.labels[]?.name == "ready-to-intake"' "$RUNNER_TEMP/issue.json" > /dev/null; then
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/issues/$ISSUE_NUMBER/labels/ready-to-intake" > /dev/null
+          fi
+          if [ "$approval" = true ] && ! jq -e '.labels[]?.name == "ready-to-intake"' "$RUNNER_TEMP/issue.json" > /dev/null; then
+            jq -n --arg kind "$kind" --argjson issue "$ISSUE_NUMBER" '{schema_version:1,kind:$kind,issue:$issue,outcome:"invalid",host:"",score:null,errors:[{field:"labels",code:"approval_required",message:"Maintainer approval is required / 需要维护者重新审核"}],files:[]}' > "$RUNNER_TEMP/intake-result.json"
+            printf '%s\n\n%s\n' '<!-- backlink-radar-intake -->' '❌ Maintainer approval is required. Re-review the current issue and apply `ready-to-intake` / 请重新审核当前 Issue 并添加 `ready-to-intake`。' > "$RUNNER_TEMP/intake-comment.md"
+          fi
+
+      - name: Detect an existing automation PR
+        if: steps.fetch.outputs.kind == 'candidate' || steps.fetch.outputs.kind == 'measured'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ steps.fetch.outputs.issue }}
+          APPROVAL: ${{ steps.fetch.outputs.approval }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [ "$APPROVAL" = true ] || exit 0
+          [ ! -f "$RUNNER_TEMP/intake-result.json" ] || exit 0
+          gh pr list --state open --app github-actions --limit 100 --json body,number,url,author > "$RUNNER_TEMP/open-prs.json"
+          marker="<!-- backlink-radar-intake:$ISSUE_NUMBER -->"
+          url=$(jq -r --arg marker "$marker" '[.[] | select(.author.login == "github-actions[bot]" and ((.body // "") | contains($marker)))] | .[0].url // empty' "$RUNNER_TEMP/open-prs.json")
+          [ -n "$url" ] || exit 0
+          kind=$(jq -r '.labels[]?.name | select(. == "site-suggestion" or . == "measured-report")' "$RUNNER_TEMP/issue.json")
+          [ "$kind" = "site-suggestion" ] && kind=candidate || kind=measured
+          jq -n --arg kind "$kind" --argjson issue "$ISSUE_NUMBER" '{schema_version:1,kind:$kind,issue:$issue,outcome:"existing-pr",host:"",score:null,errors:[],files:[]}' > "$RUNNER_TEMP/intake-result.json"
+          printf '%s\n\nExisting automation PR: %s\n\n已有自动化 PR；编辑 Issue 不会自动更新该 PR，请先由维护者处理。\n' '<!-- backlink-radar-intake -->' "$url" > "$RUNNER_TEMP/intake-comment.md"
+
+      - name: Validate or prepare the isolated data payload
+        if: steps.fetch.outputs.kind == 'candidate' || steps.fetch.outputs.kind == 'measured'
+        env:
+          KIND: ${{ steps.fetch.outputs.kind }}
+          ISSUE_NUMBER: ${{ steps.fetch.outputs.issue }}
+          APPROVAL: ${{ steps.fetch.outputs.approval }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [ ! -f "$RUNNER_TEMP/intake-result.json" ] || exit 0
+          created_at=$(jq -r '.created_at' "$RUNNER_TEMP/issue.json")
+          if [ "$APPROVAL" = true ]; then
+            digest=$(shasum -a 256 "$RUNNER_TEMP/issue.md" | cut -d' ' -f1)
+            python3 scripts/intake.py prepare \
+              --kind "$KIND" --body "$RUNNER_TEMP/issue.md" --issue "$ISSUE_NUMBER" \
+              --created-at "$created_at" --expected-body-sha256 "$digest" \
+              --output-dir "$RUNNER_TEMP/issue-intake-bundle" \
+              --result "$RUNNER_TEMP/intake-result.json" --comment "$RUNNER_TEMP/intake-comment.md"
+          else
+            python3 scripts/intake.py validate \
+              --kind "$KIND" --body "$RUNNER_TEMP/issue.md" --issue "$ISSUE_NUMBER" \
+              --created-at "$created_at" --result "$RUNNER_TEMP/intake-result.json" \
+              --comment "$RUNNER_TEMP/intake-comment.md"
+          fi
+
+      - name: Expose only sanitized outcomes
+        id: finalize
+        shell: bash
+        run: |
+          set -euo pipefail
+          outcome=$(jq -r '.outcome' "$RUNNER_TEMP/intake-result.json")
+          kind=$(jq -r '.kind' "$RUNNER_TEMP/intake-result.json")
+          host=$(jq -r '.host' "$RUNNER_TEMP/intake-result.json")
+          issue=$(jq -r '.issue' "$RUNNER_TEMP/intake-result.json")
+          [[ "$outcome" =~ ^(invalid|duplicate|valid|existing-pr|skip)$ ]]
+          [[ "$kind" =~ ^(candidate|measured)?$ ]]
+          if [ -n "$host" ]; then [[ "$host" =~ ^[a-z0-9][a-z0-9.-]*\.[a-z0-9-]+$ ]]; fi
+          [[ "$issue" =~ ^[1-9][0-9]*$ ]]
+          {
+            echo "outcome=$outcome"
+            echo "kind=$kind"
+            echo "host=$host"
+            echo "issue=$issue"
+            echo "branch=automation/issue-$issue-$kind-${{ github.run_id }}"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Add publication metadata and checksums
+        if: steps.finalize.outputs.outcome == 'valid' && steps.fetch.outputs.approval == 'true'
+        env:
+          ISSUE_NUMBER: ${{ steps.finalize.outputs.issue }}
+          BRANCH: ${{ steps.finalize.outputs.branch }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          base_sha=$(git rev-parse HEAD)
+          updated_at=$(jq -r '.updated_at' "$RUNNER_TEMP/issue.json")
+          [[ "$base_sha" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$updated_at" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$ ]]
+          digest=$(shasum -a 256 "$RUNNER_TEMP/issue.md" | cut -d' ' -f1)
+          MANIFEST="$RUNNER_TEMP/issue-intake-bundle/manifest.json" BASE_SHA="$base_sha" UPDATED_AT="$updated_at" BODY_SHA="$digest" BRANCH="$BRANCH" python3 -I -c '
+          import json, os
+          from pathlib import Path
+          path = Path(os.environ["MANIFEST"])
+          data = json.loads(path.read_text(encoding="utf-8"))
+          data.update(base_sha=os.environ["BASE_SHA"], issue_updated_at=os.environ["UPDATED_AT"], body_sha256=os.environ["BODY_SHA"], branch=os.environ["BRANCH"])
+          path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          '
+          mkdir -p "$RUNNER_TEMP/issue-intake-artifact"
+          cp -R "$RUNNER_TEMP/issue-intake-bundle/payload" "$RUNNER_TEMP/issue-intake-artifact/payload"
+          cp "$RUNNER_TEMP/issue-intake-bundle/manifest.json" "$RUNNER_TEMP/issue-intake-artifact/manifest.json"
+          cd "$RUNNER_TEMP/issue-intake-artifact"
+          { find payload -type f -print0; printf 'manifest.json\0'; } | sort -z | xargs -0 shasum -a 256 > checksums.txt
+
+      - name: Apply and fully verify the proposed changes
+        if: steps.finalize.outputs.outcome == 'valid' && steps.fetch.outputs.approval == 'true'
+        env:
+          KIND: ${{ steps.finalize.outputs.kind }}
+          ISSUE_NUMBER: ${{ steps.finalize.outputs.issue }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/intake.py verify-payload \
+            --payload "$RUNNER_TEMP/issue-intake-artifact/payload" \
+            --manifest "$RUNNER_TEMP/issue-intake-artifact/manifest.json" \
+            --root "$GITHUB_WORKSPACE" --kind "$KIND" --issue "$ISSUE_NUMBER" --apply
+          python3 -m unittest discover -s tests -p 'test_*.py' -v
+          python3 scripts/score.py --check
+          python3 scripts/render.py --check
+          python3 scripts/validate.py
+          python3 scripts/export_site_data.py --check
+
+      - uses: pnpm/action-setup@v4
+        if: steps.finalize.outputs.outcome == 'valid' && steps.fetch.outputs.approval == 'true'
+        with:
+          version: 10.29.2
+          run_install: false
+      - uses: actions/setup-node@v4
+        if: steps.finalize.outputs.outcome == 'valid' && steps.fetch.outputs.approval == 'true'
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: site/pnpm-lock.yaml
+      - name: Test and build the static presentation
+        if: steps.finalize.outputs.outcome == 'valid' && steps.fetch.outputs.approval == 'true'
+        run: |
+          pnpm --dir site install --frozen-lockfile
+          pnpm --dir site test
+          pnpm --dir site build
+
+      - uses: actions/upload-artifact@v4
+        if: steps.finalize.outputs.outcome == 'valid' && steps.fetch.outputs.approval == 'true'
+        with:
+          name: issue-intake-${{ github.run_id }}
+          path: ${{ runner.temp }}/issue-intake-artifact
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 7
+
+      - name: Upsert sanitized validation feedback
+        if: >-
+          ${{ steps.finalize.outputs.outcome != 'skip' &&
+              (steps.fetch.outputs.approval != 'true' || steps.finalize.outputs.outcome != 'valid') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ steps.fetch.outputs.issue }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f "$RUNNER_TEMP/intake-comment.md"
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/issues/$ISSUE_NUMBER/comments" > "$RUNNER_TEMP/issue-comments.json"
+          comment_id=$(jq -r '[.[][] | select(.user.login == "github-actions[bot]" and ((.body // "") | contains("<!-- backlink-radar-intake -->")))] | .[0].id // empty' "$RUNNER_TEMP/issue-comments.json")
+          jq -Rs '{body:.}' "$RUNNER_TEMP/intake-comment.md" > "$RUNNER_TEMP/comment-payload.json"
+          if [ -n "$comment_id" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$comment_id" --input "$RUNNER_TEMP/comment-payload.json" > /dev/null
+          else
+            gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$ISSUE_NUMBER/comments" --input "$RUNNER_TEMP/comment-payload.json" > /dev/null
+          fi
+
+      - name: Report preparation failure without exposing issue content
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$ISSUE_NUMBER" =~ ^[1-9][0-9]*$ ]]
+          printf '%s\n\n%s\n' '<!-- backlink-radar-intake -->' '❌ Intake preparation failed before publication. Check the workflow log and retry after maintainer review / 收录准备失败，未创建 PR；请检查工作流并在人工审核后重试。' > "$RUNNER_TEMP/intake-comment.md"
+          gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$ISSUE_NUMBER/comments" --input <(jq -Rs '{body:.}' "$RUNNER_TEMP/intake-comment.md") > /dev/null
+
+  publish:
+    needs: prepare
+    if: >-
+      ${{ needs.prepare.result == 'success' && needs.prepare.outputs.outcome == 'valid' &&
+          (github.event_name == 'workflow_dispatch' ||
+           (github.event_name == 'issues' && github.event.action == 'labeled' && github.event.label.name == 'ready-to-intake')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: issue-intake-${{ github.run_id }}
+          path: ${{ runner.temp }}/issue-intake-artifact
+
+      - name: Verify approval, issue version, base SHA, checksums, and existing PR
+        id: guard
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ needs.prepare.outputs.issue }}
+          KIND: ${{ needs.prepare.outputs.kind }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/issue-intake-artifact"
+          shasum -a 256 -c checksums.txt
+          cd "$GITHUB_WORKSPACE"
+          python3 scripts/intake.py verify-payload \
+            --payload "$RUNNER_TEMP/issue-intake-artifact/payload" \
+            --manifest "$RUNNER_TEMP/issue-intake-artifact/manifest.json" \
+            --root "$GITHUB_WORKSPACE" --kind "$KIND" --issue "$ISSUE_NUMBER"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$(jq -r '.base_sha' "$RUNNER_TEMP/issue-intake-artifact/manifest.json")"
+          gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE_NUMBER" > "$RUNNER_TEMP/current-issue.json"
+          test "$(jq -r '.updated_at' "$RUNNER_TEMP/current-issue.json")" = "$(jq -r '.issue_updated_at' "$RUNNER_TEMP/issue-intake-artifact/manifest.json")"
+          test "$(jq -r '[.labels[]?.name | select(. == "ready-to-intake")] | length' "$RUNNER_TEMP/current-issue.json")" = 1
+          test "$(jq -r '[.labels[]?.name | select(. == "site-suggestion" or . == "measured-report")] | length' "$RUNNER_TEMP/current-issue.json")" = 1
+          if [ "$KIND" = candidate ]; then expected_label=site-suggestion; else expected_label=measured-report; fi
+          jq -e --arg label "$expected_label" '.labels[]?.name == $label' "$RUNNER_TEMP/current-issue.json" > /dev/null
+          ISSUE_JSON="$RUNNER_TEMP/current-issue.json" ISSUE_BODY="$RUNNER_TEMP/current-issue.md" python3 -I -c '
+          import json, os
+          from pathlib import Path
+          issue = json.loads(Path(os.environ["ISSUE_JSON"]).read_text(encoding="utf-8"))
+          Path(os.environ["ISSUE_BODY"]).write_text(issue.get("body") or "", encoding="utf-8")
+          '
+          test "$(shasum -a 256 "$RUNNER_TEMP/current-issue.md" | cut -d' ' -f1)" = "$(jq -r '.body_sha256' "$RUNNER_TEMP/issue-intake-artifact/manifest.json")"
+          gh pr list --state open --app github-actions --limit 100 --json body,number,url,author > "$RUNNER_TEMP/current-open-prs.json"
+          marker="<!-- backlink-radar-intake:$ISSUE_NUMBER -->"
+          url=$(jq -r --arg marker "$marker" '[.[] | select(.author.login == "github-actions[bot]" and ((.body // "") | contains($marker)))] | .[0].url // empty' "$RUNNER_TEMP/current-open-prs.json")
+          if [ -n "$url" ]; then
+            printf '%s' "$url" > "$RUNNER_TEMP/existing-pr-url"
+            echo "existing_pr=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "existing_pr=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Apply the allowlisted artifact and revalidate
+        if: steps.guard.outputs.existing_pr == 'false'
+        env:
+          KIND: ${{ needs.prepare.outputs.kind }}
+          ISSUE_NUMBER: ${{ needs.prepare.outputs.issue }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/intake.py verify-payload \
+            --payload "$RUNNER_TEMP/issue-intake-artifact/payload" \
+            --manifest "$RUNNER_TEMP/issue-intake-artifact/manifest.json" \
+            --root "$GITHUB_WORKSPACE" --kind "$KIND" --issue "$ISSUE_NUMBER" --apply
+          python3 -m unittest discover -s tests -p 'test_*.py' -v
+          python3 scripts/score.py --check
+          python3 scripts/render.py --check
+          python3 scripts/validate.py
+          python3 scripts/export_site_data.py --check
+
+      - name: Commit and push only the automation branch
+        if: steps.guard.outputs.existing_pr == 'false'
+        id: commit
+        env:
+          KIND: ${{ needs.prepare.outputs.kind }}
+          ISSUE_NUMBER: ${{ needs.prepare.outputs.issue }}
+          HOST: ${{ needs.prepare.outputs.host }}
+          BRANCH: ${{ needs.prepare.outputs.branch }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git checkout -b "$BRANCH"
+          while IFS= read -r path; do git add -- "$path"; done < <(jq -r '.files[].path' "$RUNNER_TEMP/issue-intake-artifact/manifest.json")
+          jq -r '.files[].path' "$RUNNER_TEMP/issue-intake-artifact/manifest.json" | sort > "$RUNNER_TEMP/expected-paths"
+          git diff --cached --name-only | sort > "$RUNNER_TEMP/staged-paths"
+          diff -u "$RUNNER_TEMP/expected-paths" "$RUNNER_TEMP/staged-paths"
+          test -z "$(git diff --cached --diff-filter=D --name-only)"
+          ! git diff --cached --quiet
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Intake $KIND $HOST from issue #$ISSUE_NUMBER"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$(jq -r '.base_sha' "$RUNNER_TEMP/issue-intake-artifact/manifest.json")"
+          git push origin "HEAD:refs/heads/$BRANCH"
+
+      - name: Create a sanitized pull request without auto-merge
+        if: steps.guard.outputs.existing_pr == 'false'
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KIND: ${{ needs.prepare.outputs.kind }}
+          ISSUE_NUMBER: ${{ needs.prepare.outputs.issue }}
+          HOST: ${{ needs.prepare.outputs.host }}
+          BRANCH: ${{ needs.prepare.outputs.branch }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            printf '<!-- backlink-radar-intake:%s -->\n\n' "$ISSUE_NUMBER"
+            printf 'Closes #%s\n\n' "$ISSUE_NUMBER"
+            printf -- '- Record type: `%s`\n- Host: `%s`\n' "$KIND" "$HOST"
+            score=$(jq -r '.score // empty' "$RUNNER_TEMP/issue-intake-artifact/manifest.json")
+            if [ -n "$score" ]; then printf -- '- Recomputed measured score: `%s/110`\n' "$score"; fi
+            printf '\nValidation and generation ran in prepare and publish. Review the linked issue evidence and exact CSV diff before merging.\n\n'
+            printf 'Automation prepared data only; it did not submit to an external site. No auto-merge is enabled.\n'
+          } > "$RUNNER_TEMP/pr-body.md"
+          if [ "$KIND" = candidate ]; then title="Intake candidate $HOST from issue #$ISSUE_NUMBER"; else title="Intake measured $HOST from issue #$ISSUE_NUMBER"; fi
+          url=$(gh pr create --base main --head "$BRANCH" --title "$title" --body-file "$RUNNER_TEMP/pr-body.md")
+          printf '%s' "$url" > "$RUNNER_TEMP/created-pr-url"
+          echo "pr_url=$url" >> "$GITHUB_OUTPUT"
+
+      - name: Mark approval consumed and link the pull request
+        if: steps.guard.outputs.existing_pr == 'true' || steps.pr.outputs.pr_url != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ needs.prepare.outputs.issue }}
+          PR_URL: ${{ steps.pr.outputs.pr_url }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -f "$RUNNER_TEMP/existing-pr-url" ]; then url=$(cat "$RUNNER_TEMP/existing-pr-url"); else url=$(cat "$RUNNER_TEMP/created-pr-url"); fi
+          gh api -X DELETE "repos/$GITHUB_REPOSITORY/issues/$ISSUE_NUMBER/labels/ready-to-intake" > /dev/null
+          printf '%s\n\n✅ Automation PR: %s\n\n人工证据审核和合并仍是必需步骤；自动化没有执行真实外链提交。\n' '<!-- backlink-radar-intake -->' "$url" > "$RUNNER_TEMP/intake-comment.md"
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/issues/$ISSUE_NUMBER/comments" > "$RUNNER_TEMP/publish-comments.json"
+          comment_id=$(jq -r '[.[][] | select(.user.login == "github-actions[bot]" and ((.body // "") | contains("<!-- backlink-radar-intake -->")))] | .[0].id // empty' "$RUNNER_TEMP/publish-comments.json")
+          jq -Rs '{body:.}' "$RUNNER_TEMP/intake-comment.md" > "$RUNNER_TEMP/publish-comment-payload.json"
+          if [ -n "$comment_id" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$comment_id" --input "$RUNNER_TEMP/publish-comment-payload.json" > /dev/null
+          else
+            gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$ISSUE_NUMBER/comments" --input "$RUNNER_TEMP/publish-comment-payload.json" > /dev/null
+          fi
+
+      - name: Report publication failure without exposing issue content
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ needs.prepare.outputs.issue }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '%s\n\n%s\n' '<!-- backlink-radar-intake -->' '❌ Publication did not finish cleanly. Check whether the automation branch or PR already exists before retrying. No main-branch write or auto-merge was attempted / 发布未完成；重试前请检查自动化分支或 PR 是否已存在，并重新核对审核、Issue 编辑和 main 并发状态。' > "$RUNNER_TEMP/intake-comment.md"
+          gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$ISSUE_NUMBER/comments" --input <(jq -Rs '{body:.}' "$RUNNER_TEMP/intake-comment.md") > /dev/null

@@ -1,0 +1,122 @@
+name: 实测报告 / Measured report
+description: 报告一次真实、手动的单站提交或复测，经人工审核后生成晋升 PR / Report a real manual single-site submission or recheck for maintainer-reviewed promotion
+title: "[measured] "
+labels: ["measured-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **校验不等于证据审核。** 维护者必须打开并核对证据，添加 `ready-to-intake` 后 CI 才生成 PR；PR 仍需人工合并。
+        **Validation is not evidence approval.** A maintainer must inspect the evidence and apply `ready-to-intake` before CI prepares a PR. A human must merge it.
+
+        本表单只记录真实操作，不会执行外链提交。Issue、CSV 和公开产物可能被公开；请勿上传密码、Cookie、Token、私人邮箱内容或敏感截图。
+        This form only records real operations; it never submits to external sites. Do not include credentials, tokens, private mailbox contents, or sensitive screenshots.
+
+  - type: input
+    id: host
+    attributes:
+      label: 站点域名 / Host
+      placeholder: example.com
+    validations:
+      required: true
+
+  - type: input
+    id: target_site
+    attributes:
+      label: 目标站点 / Target site
+      description: 本次提交服务于哪个站点；同一 host 的不同目标不会被自动合并 / Which site this submission serves; conflicting targets are rejected
+      placeholder: https://your-site.example
+    validations:
+      required: true
+
+  - type: input
+    id: submit_url
+    attributes:
+      label: 提交入口 / Submit URL
+      placeholder: https://example.com/submit
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: 站点类型 / Category
+      options: [launch, directory, profile, comment]
+    validations:
+      required: true
+
+  - type: dropdown
+    id: fee
+    attributes:
+      label: 费用 / Fee
+      options: [free, free_upsell, paid]
+    validations:
+      required: true
+
+  - type: dropdown
+    id: login
+    attributes:
+      label: 注册门槛 / Login
+      options: [none, email, account]
+    validations:
+      required: true
+
+  - type: dropdown
+    id: status
+    attributes:
+      label: 实测状态 / Status
+      description: live=已观察到外链；submitted=真实提交后待审；dead=路线不可用或失败 / live = observed backlink; submitted = pending after a real submission; dead = unusable or failed route
+      options: [live, submitted, dead]
+    validations:
+      required: true
+
+  - type: dropdown
+    id: rel
+    attributes:
+      label: 链接属性 / rel
+      description: live 必须填写实测值；其他状态未测时选择 not_measured / Required for live; use not_measured when unverified
+      options: [not_measured, dofollow, nofollow]
+    validations:
+      required: true
+
+  - type: input
+    id: verified_date
+    attributes:
+      label: 实测日期 / Verified date
+      placeholder: "2026-12-26"
+    validations:
+      required: true
+
+  - type: input
+    id: evidence_url
+    attributes:
+      label: 上线证据 URL / Evidence URL
+      description: live 必填，必须是能直接观察到目标外链的公开页面 / Required for live; link to the public page containing the observed backlink
+      placeholder: https://example.com/page-with-backlink
+
+  - type: dropdown
+    id: ai_related
+    attributes:
+      label: AI 相关性 / AI related
+      options: [yes, no]
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: 回执与备注 / Receipt and notes
+      description: submitted 填写真实提交回执或确认说明；dead 填写失败原因；可附公开回执 URL。不要填写敏感信息 / submitted requires receipt details; dead requires the measured reason. Public receipt URLs are allowed; sensitive data is not.
+      placeholder: |
+        2026-12-26 submitted manually; confirmation: https://example.com/receipt/123
+        Result: pending review
+
+  - type: checkboxes
+    id: declaration
+    attributes:
+      label: 声明 / Declaration
+      options:
+        - label: 我确认以上字段来自我自己的真实提交或复测，证据可被维护者核查 / I confirm these fields come from my own real submission or recheck and the evidence can be inspected
+          required: true
+        - label: 所有提交均为手动单站操作，没有批量提交或绕过验证码 / Every submission was manual and single-site, without bulk submission or captcha bypass
+          required: true
+        - label: 我理解以上信息会进入公开 Issue、CSV 和公开产物，且不包含敏感信息 / I understand this information becomes public and contains no sensitive data
+          required: true

@@ -40,8 +40,8 @@ CATEGORY_TITLES = {
 }
 
 
-def render_table() -> str:
-    with CSV_PATH.open(newline="", encoding="utf-8") as f:
+def render_table(backlinks_path=None) -> str:
+    with (backlinks_path or CSV_PATH).open(newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     for row in rows:
         row["_score"] = score_row(row)
@@ -74,8 +74,8 @@ def render_table() -> str:
     return "\n".join(out)
 
 
-def render_candidates_stats() -> str:
-    with CANDIDATES_PATH.open(newline="", encoding="utf-8") as f:
+def render_candidates_stats(candidates_path=None) -> str:
+    with (candidates_path or CANDIDATES_PATH).open(newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     if not rows:
         return "候选池为空。 / The candidate queue is empty."
@@ -89,39 +89,39 @@ def render_candidates_stats() -> str:
     )
 
 
+def render_document(readme: str, backlinks_path=None, candidates_path=None) -> str:
+    """Return README content with both generated sections refreshed."""
+    updated = readme
+    if BEGIN not in updated or END not in updated:
+        raise ValueError("README.md is missing the BEGIN/END markers")
+    head, rest = updated.split(BEGIN, 1)
+    _, tail = rest.split(END, 1)
+    updated = head + BEGIN + "\n\n" + render_table(backlinks_path) + "\n" + END + tail
+
+    if CAND_BEGIN not in updated or CAND_END not in updated:
+        raise ValueError("README.md is missing the CANDIDATES markers")
+    head, rest = updated.split(CAND_BEGIN, 1)
+    _, tail = rest.split(CAND_END, 1)
+    return head + CAND_BEGIN + "\n\n" + render_candidates_stats(candidates_path) + "\n\n" + CAND_END + tail
+
+
 def main() -> int:
     check_only = "--check" in sys.argv
     readme = README_PATH.read_text(encoding="utf-8")
 
-    ok = True
-    updated = readme
-    if BEGIN in updated and END in updated:
-        head, rest = updated.split(BEGIN, 1)
-        _, tail = rest.split(END, 1)
-        updated = head + BEGIN + "\n\n" + render_table() + "\n" + END + tail
-    else:
-        print("README.md is missing the BEGIN/END markers")
-        ok = False
-
-    if CAND_BEGIN in updated and CAND_END in updated:
-        head, rest = updated.split(CAND_BEGIN, 1)
-        _, tail = rest.split(CAND_END, 1)
-        updated = head + CAND_BEGIN + "\n\n" + render_candidates_stats() + "\n\n" + CAND_END + tail
-    else:
-        print("README.md is missing the CANDIDATES markers")
-        ok = False
+    try:
+        updated = render_document(readme)
+    except ValueError as error:
+        print(str(error))
+        return 1
 
     if check_only:
-        if not ok:
-            return 1
         if updated != readme:
             print("README.md is out of date — run scripts/render.py")
             return 1
         print("OK: README.md matches data/backlinks.csv + data/candidates.csv")
         return 0
 
-    if not ok:
-        return 1
     README_PATH.write_text(updated, encoding="utf-8")
     print("README.md table regenerated")
     return 0

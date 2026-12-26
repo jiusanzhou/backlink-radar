@@ -1,13 +1,22 @@
 name: 新站点建议 / New site suggestion
-description: 推荐一个可提交的外链站点（附实测证据者优先合并）/ Suggest a backlink target site (evidence-backed suggestions are merged first)
+description: 推荐一个尚未实测的候选站点；不需要已经提交 / Suggest an unmeasured candidate; prior submission is not required
 title: "[site] "
 labels: ["site-suggestion"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Issue、候选 CSV 和公开产物可能被公开。请勿填写密码、Cookie、Token、私人邮箱内容或敏感截图链接。
+        Issues, CSV data, and generated artifacts may be public. Do not include passwords, cookies, tokens, private mailbox contents, or sensitive screenshot links.
+
+        CI 会先校验并评论；维护者人工添加 `ready-to-intake` 后才会生成 PR，最终仍需人工合并。
+        CI validates first. A maintainer must apply `ready-to-intake` before a PR is prepared, and every PR is merged manually.
+
   - type: input
     id: host
     attributes:
       label: 站点域名 / Host
-      description: 例如 example.com，一个 issue 一个站点 / e.g. example.com — one site per issue
+      description: 例如 example.com，一个 Issue 一个站点 / e.g. example.com — one site per issue
       placeholder: example.com
     validations:
       required: true
@@ -36,7 +45,7 @@ body:
     id: fee
     attributes:
       label: 费用 / Fee
-      description: 你实际遇到的收费情况 / What you actually met in the flow
+      description: 已知则选择，不确定请保留 unknown / Select a value only when known; otherwise keep unknown
       options:
         - unknown
         - free
@@ -61,18 +70,18 @@ body:
   - type: textarea
     id: evidence
     attributes:
-      label: 实测证据 / Measured evidence
-      description: 提交日期、提交结果（成功/待审/被拒/跳过原因）、live 链接、实测 rel 值。无实测也可以提交建议，但实测过的优先处理。/ Submission date, outcome, live link, measured rel. Unverified suggestions are accepted but evidence-backed ones are prioritized.
-      placeholder: |
-        2026-12-24: submitted via https://example.com/submit (free, no account)
-        pending review
+      label: 补充说明 / Additional notes
+      description: 可说明你如何发现该站点；无需填写 live 链接或 rel，实测请改用 Measured report 表单 / Explain how you found the site. Use the Measured report form for live links and measured rel.
+      placeholder: 我在浏览……时发现了这个站点 / I observed this site while…
 
   - type: checkboxes
     id: declaration
     attributes:
       label: 声明 / Declaration
       options:
-        - label: 以上信息来自我自己的真实操作/观察，不是从其他清单转抄的 / The information above comes from my own actions or observation, not copied from another list
+        - label: 以上信息来自我自己的真实观察，不是从其他清单转抄的 / The information comes from my own observation and is not copied from another list
           required: true
-        - label: 我手动提交，理解本仓库反对批量脚本提交 / I submitted manually and understand this project forbids bulk submission scripts
+        - label: 若我进行过提交，均为手动单站操作，没有批量提交或绕过验证码 / Any submission I made was manual and single-site, without bulk submission or captcha bypass
+          required: true
+        - label: 我理解以上信息会进入公开 Issue 和候选数据，且不包含敏感信息 / I understand this information is public and contains no sensitive data
           required: true

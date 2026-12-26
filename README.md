@@ -109,11 +109,14 @@ Candidate queue: **1094** hosts (pending: 1094); by source — bluescorpio: 1094
 - `bluescorpio`——2026-12-24 从公开仓库 bluescorpio/seo-backlinks 提取的**站点域名名单**（826 条主清单 ∪ 其 verified 集净增 host）。该仓库**无 LICENSE**，因此我们只提取了事实性的域名本身作为待实测候选：它的实测字段（提交入口、fee、rel、验证日期等）一概未搬运，一切都以我们自己的实测为准。仓库转公开前会对这批数据再行取舍。
 - `issue`——通过「New site suggestion」issue 模板提交的建议站。
 
-候选池晋升路径：`pending` →（实测 fee/login/category）→ `data/backlinks.csv` 一行实测数据，或标 `skipped` 并写明原因。
+候选池晋升路径：`pending` →（实测 fee/login/category）→ `data/backlinks.csv` 一行实测数据，同时从候选 CSV 删除该 host；无法实测的候选可标 `skipped` 并写明原因。
 
-## 提交候选站点（Issue 通道）
+## 提交候选或实测报告（Issue 通道）
 
-不想走 PR？用 [issue 模板](https://github.com/jiusanzhou/backlink-radar/issues/new?template=new-site.yml) 建议新站点：填域名、提交入口、类型、费用和注册门槛，附实测证据的优先合并。维护者会实测后晋升进正式清单。
+- [New site suggestion](https://github.com/jiusanzhou/backlink-radar/issues/new?template=new-site.yml)：未实测也可建议新站点，只进入候选池。
+- [Measured report](https://github.com/jiusanzhou/backlink-radar/issues/new?template=measured-report.yml)：报告真实、手动的单站提交或复测；`live` 要 evidence URL 和实测 `rel`，`submitted` 要真实回执，`dead` 要失败原因。
+
+CI 会先校验并评论。维护者人工核查证据后添加 `ready-to-intake`，CI 才生成数据 PR；编辑 Issue 会使未执行的审核失效，已有 PR 不会随编辑自动刷新。实测晋升会在同一个 PR 中删除对应候选，分数只由公式复算，PR 最终人工合并。自动化不执行真实外链提交、不批量操作、不处理验证码，也不自动合并。详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 使用方法
 
@@ -157,8 +160,10 @@ python3 scripts/triage.py --refresh-all --resume-refresh
 # 存活监测：重测 backlinks.csv，live 的复验 rel，submitted 的查入口，漂移即报警
 python3 scripts/check.py
 
-# 维护者处理「新站点建议」issue：解析 issue 表单体 → 追加候选行
-gh issue view 42 --json body -q .body | python3 scripts/intake.py --issue 42
+# 维护者本地校验 Issue（created-at 使用真实 createdAt；实测用 --kind measured）
+gh issue view 42 --json body -q .body > /tmp/backlink-radar-42.md
+python3 scripts/intake.py validate --kind candidate --body /tmp/backlink-radar-42.md \
+  --issue 42 --created-at 2026-12-26T00:00:00Z --result /tmp/backlink-radar-42-result.json
 ```
 
 核心脚本依赖 Python 3.8+，无第三方库。展示应用使用 Node 22 与 pnpm 10；字体本地打包，构建为纯静态文件，无后端或运行时数据 API。`site/wrangler.jsonc` 指向 `site/dist`，部署前先构建。
@@ -183,9 +188,11 @@ gh issue view 42 --json body -q .body | python3 scripts/intake.py --issue 42
 
 Cloudflare 发布保持独立。需要自动部署时，配置 `CLOUDFLARE_DEPLOY_ENABLED=true` 仓库变量，以及 `CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID` secrets；未配置时只更新数据，使用本文的手动 build/deploy 命令发布。
 
+`issue-intake` 与每周探测分开：prepare 只有内容只读和 Issue 评论权限，publish 才获得分支/PR 写入权限。它使用同 run artifact、SHA-256、base-SHA、Issue `updated_at` 与正文摘要防竞态，只推送自动化分支，不直接写 main。由 `GITHUB_TOKEN` 创建的 PR 可能不会自动触发原生 PR checks，因此 prepare 和 publish 会自行运行数据校验与离线测试；人工合并到 main 后仍由现有 `check.yml` 再验收。
+
 ## 贡献
 
-欢迎补充新站点或更新状态，但**必须附实测证据**：提交日期、live 链接、实测的 rel 值。无证据不合并。详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+欢迎通过两种 Issue 补充候选或实测状态，也可直接发 PR。实测记录必须附证据：提交日期、live 链接、实测 rel；未实测建议只会进入候选池。所有自动化 PR 均需人工审核合并。详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## Agent 提交协议
 
@@ -287,11 +294,14 @@ Fields: `host, source, added_date, status, suggested_category, suggested_submit_
 - `bluescorpio` — 2026-12-24: the list of **domain names** extracted from the public repo bluescorpio/seo-backlinks (826-entry main list ∪ net-new hosts from its verified sets). That repo has **no LICENSE**, so only the factual domain names were extracted as candidates: none of its measured fields (submit URLs, fee, rel, dates) were copied — every measurement is ours. This batch will be revisited before this repo goes public.
 - `issue` — suggestions submitted via the "New site suggestion" issue template.
 
-Promotion path: `pending` → (measure fee/login/category) → one measured row in `data/backlinks.csv`, or mark `skipped` with the reason.
+Promotion path: `pending` → (measure fee/login/category) → one measured row in `data/backlinks.csv`, with the matching host removed from the candidate CSV in the same change. Candidates that cannot be measured may instead be marked `skipped` with the reason.
 
-## Suggesting a site via Issue
+## Suggesting a candidate or reporting a measurement
 
-Don't want to send a PR? Use the [issue template](https://github.com/jiusanzhou/backlink-radar/issues/new?template=new-site.yml) to suggest a site: fill in the host, submit URL, category, fee, and login barrier — evidence-backed suggestions are merged first. Maintainers measure the site before promoting it into the scored list.
+- [New site suggestion](https://github.com/jiusanzhou/backlink-radar/issues/new?template=new-site.yml): suggest an unmeasured host for the candidate queue.
+- [Measured report](https://github.com/jiusanzhou/backlink-radar/issues/new?template=measured-report.yml): report a real, manual, single-site submission or recheck. `live` requires an evidence URL and measured `rel`; `submitted` requires real receipt details; `dead` requires the failure reason.
+
+CI validates and comments first. A maintainer inspects the evidence and applies `ready-to-intake`; only then can CI prepare a data PR. Editing invalidates an unexecuted approval, and existing PRs are not automatically refreshed. Measured promotion removes the matching candidate in the same PR, scores come only from the formula, and a human merges. Automation never submits to external sites, performs bulk actions, handles captchas, or auto-merges. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Usage
 
@@ -317,8 +327,10 @@ pnpm --dir site test
 pnpm --dir site build                     # outputs site/dist for deploy
 pnpm --dir site run deploy                    # publish using site/wrangler.jsonc
 
-# maintainer handling a "New site suggestion" issue:
-gh issue view 42 --json body -q .body | python3 scripts/intake.py --issue 42
+# local maintainer validation (use the real createdAt; use --kind measured for reports)
+gh issue view 42 --json body -q .body > /tmp/backlink-radar-42.md
+python3 scripts/intake.py validate --kind candidate --body /tmp/backlink-radar-42.md \
+  --issue 42 --created-at 2026-12-26T00:00:00Z --result /tmp/backlink-radar-42-result.json
 ```
 
 Core scripts require Python 3.8+ with no third-party dependencies. The presentation requires Node 22 and pnpm 10, and builds to static files in `site/dist`; fonts are bundled locally and no backend or runtime data API is used. Build before deploying the existing Cloudflare assets configuration.
@@ -341,6 +353,8 @@ Tests use synthetic fixtures and temporary directories; they never access the ne
 
 Scheduled data commits do not deploy Cloudflare by themselves. To enable the separate deploy workflow, set repository variable `CLOUDFLARE_DEPLOY_ENABLED=true` and configure `CLOUDFLARE_API_TOKEN` plus `CLOUDFLARE_ACCOUNT_ID`; otherwise use the manual build/deploy commands above.
 
+`issue-intake` is separate from weekly probing. Prepare has read-only content access plus Issue feedback permission; only publish receives branch/PR write access. Same-run artifacts, SHA-256, base-SHA, Issue `updated_at`, and body-digest guards prevent stale publication. It pushes only automation branches, never main. Token-created PRs may not trigger native PR checks, so prepare and publish run the data audits and offline tests themselves; merging into main still runs the existing `check.yml`.
+
 ## Agent submission protocol
 
 Want your agent (OpenClaw / Claude Code / any browser agent) to execute submissions with discipline? See [docs/AGENT-PROTOCOL.md](docs/AGENT-PROTOCOL.md): data and protocols are open, execution stays on the user side — **this project never submits on anyone's behalf, and never will sell that**. Sites successfully submitted by humans are recorded as machine-readable flows in `data/submit-flows/<host>.json`; agents read the flow, act for their own operator, and report back per the evidence standard. Discipline is built in: daily caps, intervals, stop-at-captcha, no bulk mode.
@@ -356,7 +370,7 @@ Other compatible agents can download the same `SKILL.md`; installation never sub
 
 ## Contributing
 
-Two channels: open an issue with the [site suggestion template](../../issues/new?template=new-site.yml) (maintainers measure and promote), or send a PR — **must attach measured evidence**: submission date, live link, measured rel value. No evidence, no merge. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Use the candidate or measured Issue forms, or send a manual PR. Measured rows require evidence: submission date, live link, and measured rel; unmeasured suggestions enter only the candidate queue. Every automation PR requires human evidence review and merge. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Disclaimer
 
