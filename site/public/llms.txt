@@ -7,5 +7,5 @@ Measured backlink observations and eligible submission candidates. Candidate pub
 - Agent protocol: https://backlink.wencai.app/agent-protocol.md
 - Agent Skill: https://backlink.wencai.app/skill/SKILL.md
 - Measured rows: 5 (live: 1)
-- Eligible candidates: 253 of 1094 queue rows
+- Eligible candidates: 256 of 1094 queue rows
 - Scoring formula: https://backlink.wencai.app/#scoring
